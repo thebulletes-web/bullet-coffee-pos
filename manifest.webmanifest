@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f5f3ed",
-  "theme_color": "#b84a0b",
+  "theme_color": "#f26b1d",
   "lang": "es",
   "launch_handler": { "client_mode": ["focus-existing", "auto"] },
   "related_applications": [
