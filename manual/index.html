@@ -13,14 +13,24 @@
     <style>
       :root {
         --ink: #20312d;
-        --muted: #66756f;
-        --green: #173c35;
-        --green2: #28584d;
+        --muted: #71807a;
+        --green: #2f8057;
+        --green2: #286b49;
+        --brand: #f26b1d;
+        --brand-strong: #b84a0b;
+        --brand-soft: #fff0e6;
+        --info: #286a7a;
+        --info-soft: #e8f3f6;
+        --warning: #805018;
+        --warning-soft: #fff4df;
+        --disabled: #68736f;
+        --disabled-soft: #edf0ee;
         --cream: #f5f3ed;
         --paper: #fffefa;
-        --line: #e4e2d8;
+        --line: #e6e5dc;
         --orange: #d98245;
         --red: #b94b42;
+        --shadow: 0 8px 26px #20312d12;
         --soft: #eef3ef;
       }
       * { box-sizing: border-box; }
@@ -158,7 +168,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.11.4</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.12.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -373,9 +383,21 @@
             <li><b>Si algún equipo no ha terminado de enviar</b>, aparece <b>Esperar sincronización</b> con el estado de cada equipo y cuántas ventas le faltan por enviar. Se revisa sola y pasa al cierre en cuanto todo llega. Si no puedes esperar, <span class="btnname">Cerrar con advertencias</span>: las ventas que lleguen después quedan como <b>ventas tardías</b> para conciliar, y el cierre queda marcado.</li>
             <li><b>Cuenta todo el efectivo del cajón, incluida la base.</b> Puedes contar por denominaciones. Si el valor que escribes se parece al efectivo <i>sin</i> la base, la app pregunta <b>«¿Olvidaste sumar la base?»</b>: <span class="btnname">Sumar la base</span> la agrega; <span class="btnname">Está bien así</span> deja el valor (queda registrado).</li>
             <li><b>Datáfono y transferencias</b> vienen <b>llenos con lo registrado en las ventas</b>. Compáralos con el cierre del datáfono y con tus cuentas, y corrígelos si no coinciden: la app muestra la diferencia.</li>
-            <li>Revisa esperado, contado y diferencia; si es grande, escribe una observación.</li>
-            <li><span class="btnname">Imprimir cierre</span>: incluye base, ventas por medio de pago, propinas, cada movimiento de caja, la diferencia y la firma.</li>
+          <li>Revisa esperado, contado y diferencia; si es grande, escribe una observación.</li>
+          <div class="warn"><b>Faltante al cerrar:</b> si el efectivo contado difiere del esperado por un monto grande, la app muestra una advertencia antes de confirmar el cierre. El cierre puede continuar, pero la diferencia queda registrada en el cierre y en la auditoría para conciliar después.</div>
+          <li><span class="btnname">Imprimir cierre</span>: incluye base, ventas por medio de pago, propinas, cada movimiento de caja, la diferencia y la firma.</li>
           </ol>
+
+          <h3>Correcciones contables (append-only)</h3>
+          <p>Si un movimiento de caja quedó mal (ingreso o egreso con importe errado), no se borra: se crea una <b>corrección</b> vinculada al movimiento original. La corrección registra el nuevo importe, el motivo (obligatorio), quién la hizo y cuándo. El movimiento original nunca desaparece, y la auditoría conserva ambas versiones.</p>
+          <ul>
+            <li>Desde el Historial de caja o del movimiento, pulsa <span class="btnname">Corregir movimiento de caja</span>.</li>
+            <li>Elige el tipo corregido (Ingreso de efectivo o Egreso de efectivo), escribe el nuevo importe y el motivo.</li>
+            <li>La app crea una nueva entrada tipo «corrección» con <span class="btnname">Guardar corrección</span>. Queda vinculada al movimiento original mediante su ID.</li>
+            <li>Si el movimiento original ya tiene correcciones previas, la nueva se encadena sobre la última (corrección de corrección). La secuencia se lleva en Firestore con <code>correctionSeq</code> y <code>closedAfterSeq</code> para que un cierre remoto no sobreescriba uno más nuevo.</li>
+          </ul>
+          <div class="tip">Nada se elimina: el historial de caja es inmutable. Una corrección agrega, no reemplaza.</div>
+
           <div class="two">
             <figure><img src="img/cierre_base.jpg" alt="¿Olvidaste sumar la base?" /><figcaption>«¿Olvidaste sumar la base?» y datáfono y transferencias prellenados</figcaption></figure>
             <figure><img src="img/esperar_sync.jpg" alt="Esperar sincronización" /><figcaption>Esperar sincronización: el estado de cada equipo antes de cerrar</figcaption></figure>
@@ -721,6 +743,7 @@
           <figure><img src="img/ajustes_equipos.jpg" alt="Equipos y personal" /><figcaption>Dispositivos: de quién es cada turno y una solicitud pendiente con su código</figcaption></figure>
           <ul>
             <li><b>Dispositivos:</b> Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
+            <li><b>Invitaciones de dispositivos (2.12.0):</b> para vincular un equipo nuevo de forma segura, el PC Main genera una invitación con un código de 8 letras y un token criptográfico. El equipo reclamante muestra el código y su huella de clave pública; el Main lo escribe en <span class="btnname">Ajustes → Equipos y personal → Dispositivos → Agregar un dispositivo nuevo</span>, verifica la huella y la firma del desafío, y aprueba con su contraseña administrativa. La invitación expira a las 24 horas. Puede <span class="btnname">Revocar</span> una invitación pendiente, <span class="btnname">Reportar perdido</span> un equipo autorizado o <span class="btnname">Eliminar</span> uno que ya no se use.</li>
             <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>.</li>
             <li><b>Administración principal:</b> cambiar la contraseña y administrar el segundo PC Main.</li>
           </ul>
@@ -860,6 +883,7 @@
           <details class="faq"><summary>Aparece «Equipo eliminado (…)» con un turno abierto</summary><p>Es un turno que quedó abierto de un equipo que ya se eliminó. Ciérralo con «Cerrar turno administrativamente» desde Caja → Turnos o desde el reinicio global.</p></details>
           <details class="faq"><summary>«Este PC Main no tiene permiso para…»</summary><p>Es el segundo PC Main y el Main principal no le habilitó esa función. El dueño la habilita en Ajustes → Equipos y personal → Permisos.</p></details>
           <details class="faq"><summary>Cambié de celular</summary><p>Instala la app en el nuevo con el link de activación y pide que lo autoricen. Al viejo, revócalo o usa «Quitar Bullet POS de este equipo».</p></details>
+          <details class="faq"><summary>¿Cómo funcionan las invitaciones de dispositivos?</summary><p>El PC Main genera una invitación con código de 8 letras y token criptográfico (vence a las 24 h). El equipo reclamante muestra su código y huella de clave pública. El Main lo escribe en Ajustes → Equipos y personal → Dispositivos → «Agregar un dispositivo nuevo», verifica la huella y la firma del desafío, y aprueba con su contraseña administrativa. Solo un PC Main puede aprobar, y la licencia limita la cantidad de dispositivos activos.</p></details>
         </section>
 
         <section class="sec" id="glosario">
@@ -886,7 +910,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.11.4 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.12.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
