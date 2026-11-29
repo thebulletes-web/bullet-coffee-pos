@@ -13,7 +13,7 @@
     <meta property="og:description" content="Vende aunque se caiga el internet. Caja, mesas, meseros, inventario y costos en un solo lugar." />
     <meta property="og:image" content="https://thebulletes-web.github.io/bullet-coffee-pos/presentacion/img/venta.jpg" />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#173c35" />
+    <meta name="theme-color" content="#20312d" />
     <style>
       :root {
         --ink: #20312d;
@@ -41,9 +41,9 @@
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      a { color: var(--green2); }
+      a { color: var(--brand); }
       img { max-width: 100%; }
-      header.top { position: sticky; top: 0; z-index: 20; background: var(--green); color: #fff; box-shadow: 0 4px 18px #0002; }
+      header.top { position: sticky; top: 0; z-index: 20; background: var(--brand); color: #fff; box-shadow: 0 4px 18px #0002; }
       .bar { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 11px 20px; }
       .brand { font-weight: 900; letter-spacing: 0.02em; font-size: 20px; white-space: nowrap; }
       .brand span { color: #e9b07d; }
@@ -58,7 +58,7 @@
       .btn.small { padding: 8px 14px; font-size: 14.5px; }
       .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
       /* Portada */
-      .hero { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; padding: 56px 0 70px; }
+      .hero { background: linear-gradient(135deg, var(--brand), var(--brand-strong)); color: #fff; padding: 56px 0 70px; }
       .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
       .hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.01em; }
       .hero h1 em { font-style: normal; color: #f0c08f; }
@@ -88,7 +88,7 @@
       /* Recorrido */
       .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
       .tabs button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
-      .tabs button[aria-selected="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+      .tabs button[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
       .tour { display: grid; grid-template-columns: 1.45fr 1fr; gap: 30px; align-items: center; }
       .tour figure { margin: 0; }
       .tour img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 34px #20312d22; cursor: zoom-in; display: block; background: #fff; }
@@ -96,20 +96,20 @@
       .tour h3 { font-size: 25px; margin: 0 0 10px; }
       .tour ul { padding: 0; margin: 0; list-style: none; }
       .tour li { padding: 9px 0 9px 32px; position: relative; border-bottom: 1px dashed var(--line); }
-      .tour li:before { content: "✓"; position: absolute; left: 4px; top: 8px; color: #fff; background: var(--green2); border-radius: 50%; width: 21px; height: 21px; font-size: 13px; display: grid; place-items: center; font-weight: 900; }
+      .tour li:before { content: "✓"; position: absolute; left: 4px; top: 8px; color: #fff; background: var(--brand); border-radius: 50%; width: 21px; height: 21px; font-size: 13px; display: grid; place-items: center; font-weight: 900; }
       .panel { display: none; }
       .panel.on { display: grid; animation: fade 0.25s ease; }
       @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
       /* Perfiles */
       .profile h3 { font-size: 21px; }
       .profile ul { padding-left: 20px; margin: 10px 0 0; color: var(--ink); font-size: 15.5px; }
-      .profile .tag { display: inline-block; background: var(--soft); color: var(--green); border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 800; }
+      .profile .tag { display: inline-block; background: var(--soft); color: var(--brand); border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 800; }
       /* Pasos */
       .steps { counter-reset: s; }
       .step { position: relative; padding-top: 52px; }
       .step:before { counter-increment: s; content: counter(s); position: absolute; top: 18px; left: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 900; display: grid; place-items: center; }
       /* Precio */
-      .price { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; border-radius: 24px; padding: 38px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
+      .price { background: linear-gradient(135deg, var(--brand), var(--brand-strong)); color: #fff; border-radius: 24px; padding: 38px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
       .price h2 { color: #fff; }
       .price p { opacity: 0.92; margin: 0 0 10px; }
       .price ul { margin: 0; padding-left: 20px; opacity: 0.95; }
@@ -251,6 +251,7 @@
               <li>Antes de cerrar espera a que todos los equipos envíen sus ventas, y avisa si olvidaste sumar la base.</li>
               <li>Datáfono y transferencias prellenados con lo registrado, para comparar en segundos.</li>
               <li>Cuadre diario y exportación a Excel para tu contador.</li>
+              <li><b>Caja exclusiva del dueño:</b> solo el PC Main principal abre y cierra la caja. El segundo PC Main no la ve ni la opera.</li>
             </ul>
           </div>
         </div>
@@ -291,6 +292,7 @@
             <ul>
               <li>Tú autorizas cada equipo con su código; si uno se pierde, lo bloqueas al instante.</li>
               <li>Un segundo PC para tu administrador, con los permisos que tú elijas.</li>
+              <li>La caja es tuya: solo el PC Main principal la abre, cierra y opera. El segundo Main no la ve.</li>
               <li>Las acciones delicadas piden contraseña y quedan registradas: quién, qué y cuándo.</li>
               <li>Historial completo, anulaciones con motivo y respaldos cuando quieras.</li>
             </ul>

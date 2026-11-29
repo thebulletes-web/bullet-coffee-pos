@@ -36,8 +36,8 @@
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      a { color: var(--green2); }
-      header.top { position: sticky; top: 0; z-index: 20; background: var(--green); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; box-shadow: 0 4px 18px #0002; }
+      a { color: var(--brand); }
+      header.top { position: sticky; top: 0; z-index: 20; background: var(--brand); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; box-shadow: 0 4px 18px #0002; }
       .brand { font-weight: 900; letter-spacing: 0.02em; font-size: 19px; white-space: nowrap; }
       .brand span { color: #e9b07d; }
       .top .search { flex: 1; max-width: 520px; margin-left: auto; position: relative; }
@@ -50,10 +50,10 @@
       nav.side { position: sticky; top: 58px; align-self: start; height: calc(100vh - 58px); overflow: auto; padding: 22px 10px 40px 18px; }
       nav.side a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: 14.5px; }
       nav.side a:hover { background: #fff; }
-      nav.side a.on { background: var(--green); color: #fff; font-weight: 700; }
+      nav.side a.on { background: var(--brand); color: #fff; font-weight: 700; }
       nav.side .grp { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 12px 4px; font-weight: 800; }
       main { padding: 24px 28px 80px; min-width: 0; }
-      .hero { background: linear-gradient(135deg, var(--green), var(--green2)); color: #fff; border-radius: 22px; padding: 30px 32px; margin-bottom: 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+      .hero { background: linear-gradient(135deg, var(--brand), var(--brand-strong)); color: #fff; border-radius: 22px; padding: 30px 32px; margin-bottom: 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
       .hero h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; }
       .hero p { margin: 0 0 14px; opacity: 0.92; }
       .hero img { width: 100%; border-radius: 14px; box-shadow: 0 14px 40px #0006; }
@@ -61,13 +61,13 @@
       .chip { background: #ffffff22; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; }
       section.sec { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px 30px; margin-bottom: 20px; scroll-margin-top: 76px; }
       section.sec h2 { margin: 0 0 4px; font-size: 25px; display: flex; gap: 10px; align-items: center; }
-      section.sec h2 .n { background: var(--soft); color: var(--green); border-radius: 10px; font-size: 15px; padding: 3px 10px; }
+      section.sec h2 .n { background: var(--soft); color: var(--brand); border-radius: 10px; font-size: 15px; padding: 3px 10px; }
       section.sec .lead { color: var(--muted); margin: 0 0 14px; }
       h3 { margin: 22px 0 6px; font-size: 18px; }
       h3[id] { scroll-margin-top: 80px; }
       ol, ul { padding-left: 22px; }
       li { margin: 4px 0; }
-      .btnname { background: var(--soft); color: var(--green); border-radius: 7px; padding: 1px 7px; font-weight: 700; font-size: 0.93em; white-space: nowrap; }
+      .btnname { background: var(--soft); color: var(--brand); border-radius: 7px; padding: 1px 7px; font-weight: 700; font-size: 0.93em; white-space: nowrap; }
       figure { margin: 16px 0; }
       figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 10px 30px #20312d18; cursor: zoom-in; display: block; background: #fff; }
       figcaption { font-size: 13.5px; color: var(--muted); margin-top: 7px; text-align: center; }
@@ -76,12 +76,12 @@
       .phones img { border-radius: 26px; border: 7px solid #1b2522; box-shadow: 0 10px 26px #0003; }
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .tip, .warn, .note { border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
-      .tip { background: #edf6ef; border-left: 5px solid #3f8f63; }
+      .tip { background: var(--brand-soft); border-left: 5px solid var(--brand); }
       .warn { background: #fdf3e8; border-left: 5px solid var(--orange); }
       .note { background: #fbeceb; border-left: 5px solid var(--red); }
       table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
       th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
-      th { background: var(--soft); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--green); }
+      th { background: var(--soft); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand); }
       .tw { overflow-x: auto; }
       details.faq { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0; background: #fff; }
       details.faq summary { cursor: pointer; font-weight: 700; }
@@ -239,7 +239,7 @@
             <tr><td>Productos</td><td>Catálogo y precios</td><td>PC Main</td></tr>
             <tr><td>Inventario</td><td>Materia prima, recetas y costos</td><td>PC Main</td></tr>
             <tr><td>Historial</td><td>Ventas, anulaciones y archivos</td><td>Todos (el secundario ve solo las suyas)</td></tr>
-            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>PC Main</td></tr>
+            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>Main principal (el segundo PC Main no la ve ni la opera)</td></tr>
             <tr><td>Ajustes</td><td>Negocio, equipos, personal y seguridad</td><td>PC Main</td></tr>
           </table></div>
           <h3>Indicadores de arriba</h3>
@@ -454,7 +454,7 @@
         <section class="sec" id="inventario">
           <h2><span class="n">13</span> Inventario y costos: guía del administrador</h2>
           <p class="lead">Opcional y solo en el PC Main. Cada venta descuenta su receta y te dice cuánto ganas de verdad.</p>
-          <div class="note" style="background:#eef3ef;border-left-color:#28584d"><b>En esta sección:</b> <a href="#inv-idea">La idea clave</a> · <a href="#inv-tipos">Los cinco tipos</a> · <a href="#inv-unidades">Las dos unidades</a> · <a href="#inv-crear">Crear un elemento</a> · <a href="#inv-compras">Registrar compras</a> · <a href="#inv-lotes">Preparaciones y lotes</a> · <a href="#inv-recetas">Recetas</a> · <a href="#inv-control">Mermas, ajustes y conteos</a> · <a href="#inv-rutina">Rutina</a> · <a href="#inv-errores">Errores comunes</a> · <a href="#inv-producto">Por producto (tiendas)</a></div>
+          <div class="note" style="background:var(--brand-soft);border-left-color:var(--brand)"><b>En esta sección:</b> <a href="#inv-idea">La idea clave</a> · <a href="#inv-tipos">Los cinco tipos</a> · <a href="#inv-unidades">Las dos unidades</a> · <a href="#inv-crear">Crear un elemento</a> · <a href="#inv-compras">Registrar compras</a> · <a href="#inv-lotes">Preparaciones y lotes</a> · <a href="#inv-recetas">Recetas</a> · <a href="#inv-control">Mermas, ajustes y conteos</a> · <a href="#inv-rutina">Rutina</a> · <a href="#inv-errores">Errores comunes</a> · <a href="#inv-producto">Por producto (tiendas)</a></div>
           <figure><img src="img/inventario.jpg" alt="Inventario" /><figcaption>Elementos por tipo, stock, costo, alertas y el filtro «Archivados»</figcaption></figure>
 
           <h3 id="inv-idea">La idea clave</h3>
@@ -752,8 +752,9 @@
           <p>El primer PC Main es el <b>Main principal (dueño)</b>. Desde él se decide qué puede hacer el segundo, para que uno sea del dueño y el otro de un administrador. Abre <span class="btnname">Permisos de «…»</span>, marca o desmarca y pulsa <span class="btnname">Guardar permisos</span> (pide la contraseña).</p>
           <ul>
             <li><span class="btnname">Administrador (recomendado)</span>: todo lo del día a día, sin Equipos, Negocio y seguridad, Zona de riesgo.</li>
-            <li><span class="btnname">Solo operación</span>: caja y turnos. <span class="btnname">Todo permitido</span>: como antes.</li>
+            <li><span class="btnname">Solo operación</span>: turnos (sin Caja: el segundo Main no ve ni opera la caja). <span class="btnname">Todo permitido</span>: como antes.</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
+            <li><b>Caja es exclusiva del Main principal:</b> el segundo PC Main no visualiza la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja. El Main principal lo controla desde <span class="btnname">Permisos de «…»</span>, desmarcando «Caja» en los permisos del segundo.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
             <li>Mientras no guardes permisos, el segundo Main puede todo, <b>menos actuar sobre el Main principal</b>: nunca puede revocarlo, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
           </ul>
