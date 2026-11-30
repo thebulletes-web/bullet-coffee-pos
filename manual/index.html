@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.1</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.2</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -854,6 +854,25 @@
             <figure><img src="img/espacio_equipo.jpg" alt="Espacio y respaldo de este equipo" /><figcaption>Uso, protección y recordatorio de respaldo</figcaption></figure>
             <figure><img src="img/avisos_almacenamiento.jpg" alt="Avisos arriba" /><figcaption>Avisos de espacio (70 %) y de respaldo</figcaption></figure>
           </div>
+          <h3 id="carpeta-respaldos">Carpeta de respaldos (2.14.2)</h3>
+          <p>En un PC Main con Chrome o Edge, los respaldos, los Excel y los cierres de caja se guardan <b>solos</b>, sin internet, en una carpeta visible del computador. Además se hace un <b>respaldo automático</b> cada día (la primera vez que abres la app) y después de cada cierre de caja.</p>
+          <ol>
+            <li>Crea una carpeta llamada <b>Bullet POS</b> en tu Escritorio.</li>
+            <li>En <span class="btnname">Ajustes → Datos y respaldos → Carpeta de respaldos</span>, pulsa <span class="btnname">Elegir carpeta de respaldos</span>, selecciónala y acepta el permiso. Si el navegador no deja usar el Escritorio completo, elige o crea una carpeta <b>dentro</b> del Escritorio.</li>
+            <li>La app crea dentro <code>Respaldos JSON\Automáticos</code>, <code>Excel</code>, <code>Cierres de caja</code> y <code>Antes de reinicio</code>, con nombres como <code>respaldo_2026-11-30_1830.json</code>. Conserva los últimos 30 respaldos automáticos y borra solo los más viejos de esa carpeta.</li>
+          </ol>
+          <div class="two">
+            <figure><img src="img/carpeta_elegir.jpg" alt="Elegir la carpeta de respaldos" /><figcaption>Antes de elegir: instrucciones y botón</figcaption></figure>
+            <figure><img src="img/carpeta_configurada.jpg" alt="Carpeta de respaldos configurada" /><figcaption>Con la carpeta: último respaldo y archivos guardados</figcaption></figure>
+          </div>
+          <div class="tip"><b>Copia en la nube con Google Drive para escritorio:</b> elige una carpeta dentro de Google Drive (por ejemplo <code>G:\Mi unidad\Bullet POS</code>) o activa en Drive la copia de seguridad del Escritorio. Drive sube los archivos cuando hay internet; la app no necesita conexión.</div>
+          <ul>
+            <li><b>Permiso:</b> el navegador puede volver a pedir permiso al reabrir la app. Si pasa, arriba aparece <span class="btnname">Toca para reactivar la carpeta de respaldos</span> y el indicador dice «Carpeta sin permiso»: tócalo, elige «Permitir» y la app guarda lo pendiente. Si ofrece «Permitir en cada visita», elígelo.</li>
+            <li><b>Indicador:</b> «Último respaldo: hoy 6:30 p. m. ✔»; si pasan 7 días o más, «hace N días ⚠» y al tocarlo respalda.</li>
+            <li><b>Sin carpeta, en tabletas, celulares, iPad o Firefox:</b> todo se descarga a <b>Descargas</b> con nombres ordenados (<code>BulletPOS_respaldo_…</code>). El respaldo automático solo funciona en el PC Main con carpeta.</li>
+            <li>En <span class="btnname">Caja → Imprimir cierre</span>, <span class="btnname">Guardar Excel</span> guarda el cierre elegido en «Cierres de caja».</li>
+            <li>Estos archivos tienen datos de tu negocio y de tus clientes: <b>no uses una carpeta compartida</b>.</li>
+          </ul>
           <h3>Opciones avanzadas y zona de riesgo</h3>
           <ul>
             <li><b>Correo con Gmail</b> (opcional).</li>
@@ -965,7 +984,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.1 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.2 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
