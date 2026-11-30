@@ -12,37 +12,41 @@
     <meta name="description" content="Manual de usuario de Bullet POS: cómo vender, atender mesas, manejar la caja, los turnos, el inventario y los ajustes." />
     <style>
       :root {
-        --ink: #20312d;
-        --muted: #71807a;
-        --green: #2f8057;
-        --green2: #286b49;
-        --brand: #f26b1d;
-        --brand-strong: #b84a0b;
-        --brand-soft: #fff0e6;
-        --info: #286a7a;
-        --info-soft: #e8f3f6;
-        --warning: #805018;
-        --warning-soft: #fff4df;
-        --disabled: #68736f;
-        --disabled-soft: #edf0ee;
-        --cream: #f5f3ed;
-        --paper: #fffefa;
-        --line: #e6e5dc;
-        --orange: #d98245;
-        --red: #b94b42;
-        --shadow: 0 8px 26px #20312d12;
-        --soft: #eef3ef;
+        --ink: #161d2e;
+        --muted: #5c6475;
+        --green: #1f7a4d;
+        --green2: #18633e;
+        --brand: #2f5bd3;
+        --brand-strong: #2549b0;
+        --brand-soft: #e9effc;
+        --info: #2549b0;
+        --info-soft: #e9effc;
+        --warning: #8a5300;
+        --warning-soft: #fff2d9;
+        --disabled: #5c6475;
+        --disabled-soft: #eef1f6;
+        --cream: #f7f8fb;
+        --paper: #ffffff;
+        --line: #dde2ea;
+        --orange: #8a5300;
+        --red: #b42318;
+        --shadow: 0 1px 2px rgba(22, 29, 46, 0.06), 0 4px 14px rgba(22, 29, 46, 0.05);
+        --chrome: #1b2232;
+        --soft: #eef1f6;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       a { color: var(--brand); }
-      header.top { position: sticky; top: 0; z-index: 20; background: var(--brand); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; box-shadow: 0 4px 18px #0002; }
+      header.top { position: sticky; top: 0; z-index: 20; background: var(--chrome); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; box-shadow: 0 4px 18px #0002; }
       .brand { font-weight: 900; letter-spacing: 0.02em; font-size: 19px; white-space: nowrap; }
-      .brand span { color: #e9b07d; }
+      .brand span { color: #9db6f5; }
       .top .search { flex: 1; max-width: 520px; margin-left: auto; position: relative; }
       .top input { width: 100%; border: 0; border-radius: 999px; padding: 10px 16px 10px 38px; font: inherit; font-size: 15px; outline: none; }
-      .top .search:before { content: "🔍"; position: absolute; left: 13px; top: 8px; font-size: 15px; }
+      .top .search:before { content: ""; position: absolute; left: 14px; top: 12px; width: 16px; height: 16px; background: var(--muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+      .d-ico { display: inline-block; width: 1.1em; height: 1.1em; margin-right: 0.35em; vertical-align: -0.18em; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+      .d-menu { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E"); }
+      .d-down { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5'/%3E%3Cpath d='M4.5 19.5h15'/%3E%3C/svg%3E"); }
       .top button { border: 0; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #ffffff1f; color: #fff; white-space: nowrap; }
       .top button:hover { background: #ffffff33; }
       #menuBtn { display: none; }
@@ -53,7 +57,7 @@
       nav.side a.on { background: var(--brand); color: #fff; font-weight: 700; }
       nav.side .grp { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 12px 4px; font-weight: 800; }
       main { padding: 24px 28px 80px; min-width: 0; }
-      .hero { background: linear-gradient(135deg, var(--brand), var(--brand-strong)); color: #fff; border-radius: 22px; padding: 30px 32px; margin-bottom: 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+      .hero { background: var(--chrome); color: #fff; border-radius: 22px; padding: 30px 32px; margin-bottom: 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
       .hero h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; }
       .hero p { margin: 0 0 14px; opacity: 0.92; }
       .hero img { width: 100%; border-radius: 14px; box-shadow: 0 14px 40px #0006; }
@@ -73,12 +77,12 @@
       figcaption { font-size: 13.5px; color: var(--muted); margin-top: 7px; text-align: center; }
       .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin: 16px 0; }
       .phones figure { margin: 0; }
-      .phones img { border-radius: 26px; border: 7px solid #1b2522; box-shadow: 0 10px 26px #0003; }
+      .phones img { border-radius: 26px; border: 7px solid #1b2232; box-shadow: 0 10px 26px #0003; }
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .tip, .warn, .note { border-radius: 14px; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
       .tip { background: var(--brand-soft); border-left: 5px solid var(--brand); }
-      .warn { background: #fdf3e8; border-left: 5px solid var(--orange); }
-      .note { background: #fbeceb; border-left: 5px solid var(--red); }
+      .warn { background: #fff2d9; border-left: 5px solid var(--orange); }
+      .note { background: #fde8e6; border-left: 5px solid var(--red); }
       table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
       th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
       th { background: var(--soft); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand); }
@@ -87,7 +91,7 @@
       details.faq summary { cursor: pointer; font-weight: 700; }
       .empty { display: none; text-align: center; color: var(--muted); padding: 40px; }
       mark { background: #ffe39a; border-radius: 3px; }
-      #lb { position: fixed; inset: 0; background: #0c1513e8; display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; cursor: zoom-out; }
+      #lb { position: fixed; inset: 0; background: rgba(17, 22, 34, 0.92); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; cursor: zoom-out; }
       #lb.show { display: flex; }
       #lb img { max-width: 100%; max-height: 92vh; border-radius: 12px; box-shadow: 0 20px 60px #000; }
       #lb p { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; margin: 0; font-size: 14px; }
@@ -128,10 +132,10 @@
   </head>
   <body>
     <header class="top">
-      <button id="menuBtn" onclick="toggleMenu()" aria-label="Abrir el menú">☰ Menú</button>
+      <button id="menuBtn" onclick="toggleMenu()" aria-label="Abrir el menú"><i class="d-ico d-menu" aria-hidden="true"></i>Menú</button>
       <div class="brand">BULLET <span>POS</span> · Manual</div>
       <div class="search"><input id="q" type="search" placeholder="Buscar en el manual: caja, turno, PIN, mesa…" oninput="filter(this.value)" aria-label="Buscar en el manual" /></div>
-      <button class="pdf" onclick="printPdf()">⬇ Guardar como PDF</button>
+      <button class="pdf" onclick="printPdf()"><i class="d-ico d-down" aria-hidden="true"></i>Guardar como PDF</button>
     </header>
     <div class="layout">
       <nav class="side" id="side">
@@ -168,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.12.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.13.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -196,7 +200,7 @@
           <ol>
             <li>Abre el <b>link de activación</b> que te envió el proveedor. En iPhone, ábrelo en <b>Safari</b>.</li>
             <li>Acepta <span class="btnname">Activar este equipo para…</span></li>
-            <li>Instala la app: en PC o Android pulsa <span class="btnname">Instalar Bullet POS</span>; en iPhone sigue los pasos de Compartir ⬆ → «Agregar a inicio». «Usar sin instalar» aparece después de unos segundos y no se recomienda.</li>
+            <li>Instala la app: en PC o Android pulsa <span class="btnname">Instalar Bullet POS</span>; en iPhone sigue los pasos de Compartir (el cuadro con la flecha hacia arriba) → «Agregar a inicio». «Usar sin instalar» aparece después de unos segundos y no se recomienda.</li>
             <li>Abre Bullet POS desde el ícono. El equipo espera hasta que el PC Main lo autorice.</li>
           </ol>
           <div class="phones">
@@ -230,7 +234,7 @@
 
         <section class="sec" id="pantalla">
           <h2><span class="n">3</span> La pantalla principal</h2>
-          <p class="lead">Pestañas arriba, contenido en el centro y la orden actual a la derecha (abajo en el celular).</p>
+          <p class="lead">Pestañas arriba, contenido en el centro y la orden actual a la derecha (abajo en el celular). Cada pestaña lleva su ícono; la que está abierta se ve en azul.</p>
           <figure><img src="img/venta.jpg" alt="Pantalla principal en el PC Main" /><figcaption>PC Main: pestañas, productos y la orden actual</figcaption></figure>
           <div class="tw"><table>
             <tr><th>Pestaña</th><th>Para qué sirve</th><th>Quién la ve</th></tr>
@@ -368,11 +372,31 @@
           <figure><img src="img/caja.jpg" alt="Control de caja" /><figcaption>Control de caja: base, efectivo esperado, cobrado por medio de pago y cuadre en vivo</figcaption></figure>
           <h3>Durante el día</h3>
           <ul>
-            <li><span class="btnname">Abrir caja</span> con la base del día. Sin caja abierta no se vende.</li>
+            <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre. Los abonos de clientes y las entregas a caja sí exigen la caja abierta.</li>
             <li><b>Movimientos de caja:</b> ingresos y salidas con motivo, con contraseña.</li>
             <li><span class="btnname">Arqueo parcial</span>: cuenta el efectivo sin cerrar.</li>
             <li><span class="btnname">Corte X</span>: imprime el estado actual sin cerrar.</li>
           </ul>
+          <h3 id="caja-modulo">Usar o no la Caja (módulo Caja)</h3>
+          <p>Hay negocios que trabajan sin abrir ni cerrar caja, por ejemplo una tienda pequeña atendida por su dueño. Para ellos, la Caja se puede apagar.</p>
+          <ul>
+            <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación</span>, casilla <b>«Activar el módulo Caja»</b>.</li>
+            <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja. Pide la contraseña. Si el negocio sincroniza con la nube, necesita conexión; en modo local no. En el segundo PC Main la casilla se ve, pero no se puede cambiar. El cambio queda en la auditoría.</li>
+            <li><b>Cuándo no se puede apagar:</b> con una caja abierta en el negocio, o con operaciones de caja todavía sin sincronizar. Primero se cierra la caja y se espera a que todo se envíe.</li>
+            <li><b>Con la Caja apagada:</b>
+              <ul>
+                <li>se vende, se cobran las solicitudes y se reciben abonos sin abrir caja; nada de eso queda asociado a una caja;</li>
+                <li>los cobros de los meseros ya no quedan pendientes de entrega a caja;</li>
+                <li>la pestaña Caja desaparece en todos los equipos, y con ella sus tarjetas: <b>Turnos de meseros</b>, <b>Cobros pendientes de entrega a caja</b>, <b>Cuadre diario</b>, <b>Historial de cajas</b> y <b>Configuración de caja</b>;</li>
+                <li>no hay apertura, movimientos, arqueos ni cierre, así que nadie compara el efectivo contado con el esperado: un faltante no se detecta;</li>
+                <li>los meseros siguen iniciando y cerrando su turno en su equipo si la política lo exige; lo que se pierde es la vista de turnos del PC Main;</li>
+                <li>las ventas siguen en <span class="btnname">Historial</span> y en <span class="btnname">Exportar Excel</span>.</li>
+                <li>si otro equipo tenía operaciones de caja sin enviar, quedan guardadas en ese equipo y no se envían mientras la Caja esté apagada.</li>
+              </ul>
+            </li>
+            <li><b>Para volver a usarla:</b> se marca otra vez la casilla en Ajustes. Desde ese momento hay que abrir la caja con la base del día. Las ventas hechas con la Caja apagada no entran en ninguna caja. Con la caja cerrada, la app avisa en Venta y, al aceptar una solicitud de cobro, pregunta si cobrar de todas formas: esa venta queda sin caja.</li>
+          </ul>
+          <div class="warn">Apágala solo si el negocio no usa meseros con turnos ni entregas a caja, y si aceptas no controlar el efectivo con un cierre. En cafeterías, restaurantes y negocios con varios vendedores, déjala encendida.</div>
           <h3>Cerrar caja</h3>
           <div class="two">
             <figure><img src="img/cerrar_caja.jpg" alt="Cerrar caja" /><figcaption>Cierre con conteo de efectivo</figcaption></figure>
@@ -384,14 +408,14 @@
             <li><b>Cuenta todo el efectivo del cajón, incluida la base.</b> Puedes contar por denominaciones. Si el valor que escribes se parece al efectivo <i>sin</i> la base, la app pregunta <b>«¿Olvidaste sumar la base?»</b>: <span class="btnname">Sumar la base</span> la agrega; <span class="btnname">Está bien así</span> deja el valor (queda registrado).</li>
             <li><b>Datáfono y transferencias</b> vienen <b>llenos con lo registrado en las ventas</b>. Compáralos con el cierre del datáfono y con tus cuentas, y corrígelos si no coinciden: la app muestra la diferencia.</li>
           <li>Revisa esperado, contado y diferencia; si es grande, escribe una observación.</li>
-          <div class="warn"><b>Faltante al cerrar:</b> si el efectivo contado difiere del esperado por un monto grande, la app muestra una advertencia antes de confirmar el cierre. El cierre puede continuar, pero la diferencia queda registrada en el cierre y en la auditoría para conciliar después.</div>
+          <div class="warn"><b>Diferencia grande al cerrar:</b> si la diferencia entre lo contado y lo esperado llega al monto de <b>«Observación obligatoria si la diferencia de caja es de»</b> (Ajustes → Seguridad y operación; viene en $5.000), la app no deja cerrar hasta que escribas una observación. La diferencia queda registrada en el cierre.</div>
           <li><span class="btnname">Imprimir cierre</span>: incluye base, ventas por medio de pago, propinas, cada movimiento de caja, la diferencia y la firma.</li>
           </ol>
 
           <h3>Correcciones contables (append-only)</h3>
           <p>Si un movimiento de caja quedó mal (ingreso o egreso con importe errado), no se borra: se crea una <b>corrección</b> vinculada al movimiento original. La corrección registra el nuevo importe, el motivo (obligatorio), quién la hizo y cuándo. El movimiento original nunca desaparece, y la auditoría conserva ambas versiones.</p>
           <ul>
-            <li>Desde el Historial de caja o del movimiento, pulsa <span class="btnname">Corregir movimiento de caja</span>.</li>
+            <li>En la lista de movimientos de la <b>caja abierta</b>, pulsa <span class="btnname">Editar</span> en el movimiento y escribe la contraseña. Se abre <b>Corregir movimiento de caja</b>. Los movimientos de cajas ya cerradas no se corrigen.</li>
             <li>Elige el tipo corregido (Ingreso de efectivo o Egreso de efectivo), escribe el nuevo importe y el motivo.</li>
             <li>La app crea una nueva entrada tipo «corrección» con <span class="btnname">Guardar corrección</span>. Queda vinculada al movimiento original mediante su ID.</li>
             <li>Si el movimiento original ya tiene correcciones previas, la nueva se encadena sobre la última (corrección de corrección). La secuencia se lleva en Firestore con <code>correctionSeq</code> y <code>closedAfterSeq</code> para que un cierre remoto no sobreescriba uno más nuevo.</li>
@@ -420,7 +444,7 @@
             <li><span class="btnname">Comprobante</span>: reimprimir o compartir.</li>
             <li><span class="btnname">Anular</span> (PC Main): con motivo; la venta queda marcada y deja de sumar. Si descontó inventario, se devuelve.</li>
             <li><span class="btnname">Corregir pago</span> (PC Main): cambia el medio de pago, con registro.</li>
-            <li><b>Archivar mes</b> y <b>Exportar Excel</b>. El respaldo JSON y «Restaurar» están en <span class="btnname">Ajustes → 💾 Datos y respaldos</span> (desde la 2.11.2). Haz un respaldo cada semana.</li>
+            <li><b>Archivar mes</b> y <b>Exportar Excel</b>. El respaldo JSON y «Restaurar» están en <span class="btnname">Ajustes → Datos y respaldos</span> (desde la 2.11.2). Haz un respaldo cada semana.</li>
           </ul>
         </section>
 
@@ -440,7 +464,7 @@
               </ul>
               En Tienda y Minimercado los productos nuevos vienen «Por unidad»; en los demás tipos, «Sin control». Los productos que ya existían conservan su comportamiento. Una cafetería puede mezclar: el café «Por receta» y la botella de agua «Por unidad».
             </li>
-            <li><b>Agregar productos desde Excel (recomendado):</b> el botón está en Productos (junto a «＋ Nuevo producto»), en Inventario de una tienda o minimercado (junto a «＋ Producto») y en Ajustes → Datos y respaldos, cada uno con <span class="btnname">Descargar plantilla</span>. Descarga la plantilla (Nombre, Categoría, Precio, Costo, Stock inicial, Stock mínimo, Código, Proveedor), llénala y elige el archivo. La <b>vista previa</b> muestra los que se agregan, los duplicados (por nombre o código) y las filas con error; no borra ni reemplaza nada y crea el inventario inicial.</li>
+            <li><b>Agregar productos desde Excel (recomendado):</b> el botón está en Productos (junto a «+ Nuevo producto»), en Inventario de una tienda o minimercado (junto a «+ Producto») y en Ajustes → Datos y respaldos, cada uno con <span class="btnname">Descargar plantilla</span>. Descarga la plantilla (Nombre, Categoría, Precio, Costo, Stock inicial, Stock mínimo, Código, Proveedor), llénala y elige el archivo. La <b>vista previa</b> muestra los que se agregan, los duplicados (por nombre o código) y las filas con error; no borra ni reemplaza nada y crea el inventario inicial.</li>
             <li><b>Reemplazar todo el catálogo (avanzado):</b> la importación de siempre (columnas Producto, Categoria, Precio_COP y Codigo_barras). Antes descarga un respaldo, avisa cuántas recetas y productos por unidad pierden su relación y pide escribir <b>REEMPLAZAR</b>.</li>
             <li>Cada tamaño es un producto aparte; las adiciones van en una categoría «Adiciones».</li>
             <li>Los cambios llegan solos a todos los equipos.</li>
@@ -499,7 +523,7 @@
           <h3 id="inv-crear">Crear un elemento</h3>
           <p>Antes de crear uno, búscalo en el buscador por si ya existe. Si escribes un nombre igual o muy parecido a otro (aunque esté archivado), la app te muestra los parecidos y pide confirmar.</p>
           <ol>
-            <li><span class="btnname">Inventario y costos → ＋ Elemento</span>.</li>
+            <li><span class="btnname">Inventario y costos → + Elemento</span>.</li>
             <li><b>Nombre:</b> claro y único. Ejemplo: «Leche entera», no «Leche 2».</li>
             <li><b>Tipo:</b> según la tabla de los cinco tipos.</li>
             <li><b>Categoría:</b> la misma que usan en el menú (Cafés, Bebidas frías…).</li>
@@ -557,7 +581,7 @@
           <ol>
             <li><b>Elegir ingrediente…</b>: fíjate en el tipo entre paréntesis (Materia prima, Preparación…).</li>
             <li><b>Cantidad</b> en la unidad pequeña que aparece a la derecha (g, ml o unidad). Lo de un vaso, nunca el paquete completo. Debajo de cada línea verás su cuenta: <b>«150 ml × $ 9/ml = $ 1.350»</b>.</li>
-            <li><span class="btnname">＋ Ingrediente</span> para cada elemento adicional.</li>
+            <li><span class="btnname">+ Ingrediente</span> para cada elemento adicional.</li>
             <li><b>Nota del cambio:</b> por qué se crea o se cambia. Ejemplo: «café de 20 g a 18 g».</li>
             <li>Revisa los recuadros (abajo) y pulsa <span class="btnname">Guardar nueva versión</span>.</li>
           </ol>
@@ -572,7 +596,7 @@
           </ul>
           <ul>
             <li><b>Versiones:</b> cada vez que guardas se crea una versión nueva. Las ventas desde ese momento usan la nueva; las pasadas conservan la receta y el costo con que se vendieron. No hace falta crear otro producto para corregir una receta.</li>
-            <li><b>Quitar la receta:</b> borra todas las líneas (✕) y guarda. El producto se sigue vendiendo, pero no descuenta inventario.</li>
+            <li><b>Quitar la receta:</b> quita todas las líneas con «Quitar línea» y guarda. El producto se sigue vendiendo, pero no descuenta inventario.</li>
             <li><b>Adiciones</b> (shot extra, cambio de leche): pueden usar cantidades negativas para restar un ingrediente. Ejemplo: «Leche de almendras» resta 200 ml de leche entera y suma 200 ml de leche de almendras.</li>
           </ul>
 
@@ -615,11 +639,11 @@
             <tr><td>«Equivale a» no acepta 0</td><td>Es el contenido de la unidad de compra, no el precio</td><td>Poner 1000 (L o kg), 50 (paquete)…; el 0 va en el costo</td></tr>
           </table></div>
           <div class="tip"><b>Regla de oro:</b> antes de guardar una receta, mira el costo y el margen. Si algo no tiene sentido, casi siempre es una cantidad mal escrita.</div>
-          <p>En <span class="btnname">Reportes</span> verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes y devoluciones al proveedor, con exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">🧮 Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
+          <p>En <span class="btnname">Reportes</span> verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes y devoluciones al proveedor, con exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
           <h3 id="inv-producto">Inventario por producto (tiendas y minimercados)</h3>
           <p>En una tienda de ropa o un minimercado no hay recetas: <b>cada producto es su propio inventario</b>, en unidades. Desde la 2.10.0 todo se maneja desde la ficha del producto, sin crear elementos aparte.</p>
           <ol>
-            <li><b>Crear el producto:</b> en <span class="btnname">Productos</span> (o con <span class="btnname">＋ Producto</span> desde Inventario), con «Control de inventario: Por unidad» (en Tienda y Minimercado viene así). Pon costo, stock inicial, mínimo y proveedor. Si tienes muchos, usa <span class="btnname">Importar → Agregar productos</span> con la plantilla de Excel (sección 12).</li>
+            <li><b>Crear el producto:</b> en <span class="btnname">Productos</span> (o con <span class="btnname">+ Producto</span> desde Inventario), con «Control de inventario: Por unidad» (en Tienda y Minimercado viene así). Pon costo, stock inicial, mínimo y proveedor. Si tienes muchos, usa <span class="btnname">Importar → Agregar productos</span> con la plantilla de Excel (sección 12).</li>
             <li><b>Ver el inventario:</b> en <span class="btnname">Inventario</span> la pantalla dice «Tus productos y sus unidades en stock». Arriba ves el valor a costo, el valor a precio de venta, los agotados, los que están bajo el mínimo y los negativos. Los problemas salen primero: negativos, agotados y bajo el mínimo.</li>
             <li><b>Filtrar y buscar:</b> Todos los productos, Agotados, Bajo el mínimo, Negativos y Archivados. El buscador encuentra por nombre o por código de barras.</li>
             <li><b>Tarjetas o lista:</b> la vista de <b>Lista</b> muestra nombre, categoría, código, stock, mínimo, costo, precio, valor, margen y estado; toca un encabezado para ordenar (y otra vez para invertir). El equipo recuerda la vista elegida.</li>
@@ -629,7 +653,7 @@
             <figure><img src="img/inventario_tienda.jpg" alt="Inventario de una tienda en tarjetas" /><figcaption>Tienda: indicadores arriba y los problemas primero</figcaption></figure>
             <figure><img src="img/inventario_lista.jpg" alt="Inventario en vista de lista" /><figcaption>Vista de lista, ordenable por cualquier columna</figcaption></figure>
           </div>
-          <p><b>Casillas por categoría (2.10.2):</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">⚙ Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con ▲ ▼ y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al reconfigurar el negocio desde cero se vuelve a empezar sin casillas.</p>
+          <p><b>Casillas por categoría (2.10.2):</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con «Subir» y «Bajar» y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al reconfigurar el negocio desde cero se vuelve a empezar sin casillas.</p>
           <div class="two">
             <figure><img src="img/casillas_config.jpg" alt="Personalizar casillas" /><figcaption>Elegir categorías, orden y color</figcaption></figure>
             <figure><img src="img/inventario_casillas.jpg" alt="Casillas por categoría" /><figcaption>La casilla «Camisetas» filtra el inventario</figcaption></figure>
@@ -638,7 +662,7 @@
           <ol>
             <li>Pulsa <span class="btnname">Compra de varios</span> en Inventario.</li>
             <li>Escribe el proveedor y el número de factura.</li>
-            <li>En cada línea, el producto (por nombre o código de barras), la cantidad y el costo por unidad. <span class="btnname">＋ Agregar línea</span> agrega otra. Si el producto se compra por caja («Se compra por caja de N»), la app convierte las cajas a unidades.</li>
+            <li>En cada línea, el producto (por nombre o código de barras), la cantidad y el costo por unidad. <span class="btnname">+ Agregar línea</span> agrega otra. Si el producto se compra por caja («Se compra por caja de N»), la app convierte las cajas a unidades.</li>
             <li>Revisa el total y confirma. Cada línea sube el stock y actualiza el costo promedio.</li>
           </ol>
           <figure><img src="img/compra_varios.jpg" alt="Compra de varias líneas" /><figcaption>Una factura con varios productos</figcaption></figure>
@@ -653,20 +677,20 @@
           <figure><img src="img/clientes_lista.jpg" alt="Clientes y fiado" /><figcaption>Pestaña Clientes: lo que se debe, con su color</figcaption></figure>
           <h3>Clientes</h3>
           <ul>
-            <li><b>Crear un cliente:</b> <span class="btnname">＋ Cliente</span> en la pestaña Clientes, o desde el cobro con <span class="btnname">👤 Asignar cliente</span> → <span class="btnname">＋ Nuevo cliente</span>, sin salir de la venta. Nombre, celular, apodo o referencia («Doña Rosa, la del 3er piso»), nota y, si quieres, un <b>cupo máximo</b> de fiado.</li>
+            <li><b>Crear un cliente:</b> <span class="btnname">+ Cliente</span> en la pestaña Clientes, o desde el cobro con <span class="btnname">Asignar cliente</span> → <span class="btnname">+ Nuevo cliente</span>, sin salir de la venta. Nombre, celular, apodo o referencia («Doña Rosa, la del 3er piso»), nota y, si quieres, un <b>cupo máximo</b> de fiado.</li>
             <li><b>Asignar un cliente a cualquier venta</b> (también de contado) guarda su historial de compras completo.</li>
             <li><b>Buscar</b> por nombre, apodo o celular, en el cobro y en la pestaña Clientes. La lista se ordena por saldo, antigüedad de la deuda, última compra o nombre, y se filtra por color.</li>
             <li><b>Privacidad:</b> el celular completo solo se ve en los PC Main. En los demás equipos aparece enmascarado (300 *** 4567).</li>
           </ul>
           <h3>Colores</h3>
           <ul>
-            <li>🟢 <b>A paz y salvo:</b> saldo 0.</li>
-            <li>🟡 <b>Con saldo:</b> debe, pero está dentro del plazo.</li>
-            <li>🔴 <b>En rojo:</b> pasó el plazo sin abonar o superó su cupo. El plazo (15 días si no lo cambias) cuenta desde el último abono o, si no ha abonado, desde la venta fiada más antigua que sigue pendiente.</li>
+            <li><b>A paz y salvo</b> (marca verde): saldo 0.</li>
+            <li><b>Con saldo</b> (marca ámbar): debe, pero está dentro del plazo.</li>
+            <li><b>En rojo</b> (marca roja): pasó el plazo sin abonar o superó su cupo. El plazo (15 días si no lo cambias) cuenta desde el último abono o, si no ha abonado, desde la venta fiada más antigua que sigue pendiente.</li>
           </ul>
           <h3>Vender fiado</h3>
           <ol>
-            <li>Asigna el cliente con <span class="btnname">👤 Asignar cliente</span>. Aparecen <span class="btnname">Fiar todo</span> y <span class="btnname">Fiar una parte (efectivo + fiado)</span>, y el medio de pago se llama <b>«Fiado · nombre»</b>. También puedes tocar <span class="btnname">Fiado</span> primero: si no hay cliente, la app te pide elegirlo.</li>
+            <li>Asigna el cliente con <span class="btnname">Asignar cliente</span>. Aparecen <span class="btnname">Fiar todo</span> y <span class="btnname">Fiar una parte (efectivo + fiado)</span>, y el medio de pago se llama <b>«Fiado · nombre»</b>. También puedes tocar <span class="btnname">Fiado</span> primero: si no hay cliente, la app te pide elegirlo.</li>
             <li>Si el cliente está en rojo o la venta supera su cupo, la app avisa. Fiar igual solo lo puede hacer un PC Main con permiso, con la contraseña; queda en la auditoría.</li>
             <li>La venta fiada no suma efectivo a la caja. En el Historial aparece con la marca <b>FIADO</b> y el nombre del cliente. Si se anula, el saldo del cliente baja.</li>
           </ol>
@@ -704,22 +728,22 @@
           <h2><span class="n">15</span> Ajustes</h2>
           <p class="lead">Solo en el PC Main, en 5 secciones con resumen.</p>
           <figure><img src="img/ajustes.jpg" alt="Ajustes" /><figcaption>Las 5 secciones de Ajustes</figcaption></figure>
-          <h3>🏪 Negocio</h3>
+          <h3>Negocio</h3>
           <p>Los datos del comprobante (nombre, NIT, dirección, teléfono), la licencia y el negocio al que está activado el equipo, con el link para otro equipo.</p>
-          <h3 id="modulos">🧩 Tipo de negocio y módulos</h3>
+          <h3 id="modulos">Tipo de negocio y módulos</h3>
           <figure><img src="img/ajustes_modulos.jpg" alt="Tipo de negocio y módulos" /><figcaption>El tipo de negocio queda fijo; sus módulos se encienden o apagan</figcaption></figure>
           <p>En <b>Negocio</b>, debajo de la licencia. Bullet POS tiene un <b>núcleo</b> que siempre funciona (venta, caja, turnos, productos, reportes, respaldos, equipos y licencia) y seis <b>módulos</b>: Mesas, Solicitudes de cobro, Propinas, Inventario básico, Recetas y preparaciones (necesita Inventario) y Clientes y fiado (2.11).</p>
           <p><b>Cada negocio funciona con un solo tipo de negocio</b> (desde la 2.9.4). Se elige en el asistente al configurar el primer PC Main y queda <b>fijo</b>. Los negocios que ya existían quedaron con el tipo que tenían (sin tipo guardado: Cafetería).</p>
           <div class="tw"><table>
             <thead><tr><th>Tipo</th><th>Mesas</th><th>Solicitudes de cobro</th><th>Propinas</th><th>Inventario</th><th>Recetas</th><th>Clientes y fiado</th></tr></thead>
             <tbody>
-              <tr><td>Cafetería · Restaurante</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
-              <tr><td>Otro</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⚪</td></tr>
-              <tr><td>Bar</td><td>✅</td><td>⚪</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
-              <tr><td>Tienda de ropa / retail · Minimercado</td><td>—</td><td>⚪</td><td>—</td><td>✅</td><td>—</td><td>✅</td></tr>
+              <tr><td>Cafetería · Restaurante</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>—</td></tr>
+              <tr><td>Otro</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Apagado</td></tr>
+              <tr><td>Bar</td><td>Encendido</td><td>Apagado</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>—</td></tr>
+              <tr><td>Tienda de ropa / retail · Minimercado</td><td>—</td><td>Apagado</td><td>—</td><td>Encendido</td><td>—</td><td>Encendido</td></tr>
             </tbody>
           </table></div>
-          <p class="sub">✅ viene encendido (se puede apagar) · ⚪ viene apagado (se puede encender) · — no pertenece a ese tipo.</p>
+          <p class="sub">«Encendido»: viene encendido (se puede apagar). «Apagado»: viene apagado (se puede encender). «—»: no pertenece a ese tipo.</p>
           <ul>
             <li><b>Encender o apagar módulos de tu tipo:</b> marca o desmarca y pulsa <span class="btnname">Guardar módulos</span> (pide la contraseña y queda en la auditoría). Nada se borra: lo apagado se oculta en todos los equipos, sin reiniciarlos, y reaparece al encenderlo.</li>
             <li><b>Lo que está en curso se termina primero:</b> no se puede apagar Mesas con mesas abiertas, Solicitudes de cobro con solicitudes pendientes ni Clientes y fiado con clientes con saldo.</li>
@@ -728,7 +752,7 @@
             <li><b>Versión de los equipos:</b> la tarjeta avisa qué equipos todavía no tienen la 2.9.0, o dice «Todos los equipos tienen la 2.9.0 o superior».</li>
             <li><b>Textos según tu negocio:</b> sin Mesas, la app dice «vendedor» en lugar de «mesero»; sin Propinas, se ocultan las propinas en cero. Lo que tiene valor siempre se muestra.</li>
           </ul>
-          <h3 id="reconfigurar">🔄 Reconfigurar el negocio desde cero</h3>
+          <h3 id="reconfigurar">Reconfigurar el negocio desde cero</h3>
           <p>Para cambiar de tipo (por ejemplo, de Tienda a Bar) hay que empezar desde cero. Lo hace <b>solo el Main principal</b>, con el botón <span class="btnname">Reconfigurar negocio desde cero</span> de esta tarjeta.</p>
           <ol>
             <li>Si hay caja abierta, turnos o mesas abiertas, solicitudes pendientes u operaciones sin sincronizar, la app lo dice: resuélvelo primero.</li>
@@ -739,28 +763,28 @@
           </ol>
           <div class="note"><b>El respaldo solo se restaura en un negocio del mismo tipo.</b> Guarda todo: catálogo, inventario, historial, caja y tipo de negocio. Si cambias de tipo, ya no podrás restaurarlo en este negocio (solo si vuelves a reconfigurar con el tipo anterior).</div>
           <div class="warn"><b>Se borra en todos los equipos:</b> el catálogo de productos, el inventario (elementos, movimientos, recetas y preparaciones), el historial de ventas, las cajas y los cierres, los turnos, las mesas y las solicitudes de cobro. <b>No se borra:</b> la auditoría, la licencia, la contraseña ni los PC Main. Los equipos reciben el cambio solos; si alguno tenía ventas sin enviar de antes, quedan aparte y ofrece descargarlas a Excel.</div>
-          <h3>👥 Equipos y personal</h3>
+          <h3>Equipos y personal</h3>
           <figure><img src="img/ajustes_equipos.jpg" alt="Equipos y personal" /><figcaption>Dispositivos: de quién es cada turno y una solicitud pendiente con su código</figcaption></figure>
           <ul>
             <li><b>Dispositivos:</b> Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
-            <li><b>Invitaciones de dispositivos (2.12.0):</b> para vincular un equipo nuevo de forma segura, el PC Main genera una invitación con un código de 8 letras y un token criptográfico. El equipo reclamante muestra el código y su huella de clave pública; el Main lo escribe en <span class="btnname">Ajustes → Equipos y personal → Dispositivos → Agregar un dispositivo nuevo</span>, verifica la huella y la firma del desafío, y aprueba con su contraseña administrativa. La invitación expira a las 24 horas. Puede <span class="btnname">Revocar</span> una invitación pendiente, <span class="btnname">Reportar perdido</span> un equipo autorizado o <span class="btnname">Eliminar</span> uno que ya no se use.</li>
+            <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría.</li>
             <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>.</li>
             <li><b>Administración principal:</b> cambiar la contraseña y administrar el segundo PC Main.</li>
           </ul>
-          <h3>🔑 Permisos del segundo PC Main</h3>
+          <h3>Permisos del segundo PC Main</h3>
           <figure><img src="img/ajustes_permisos.jpg" alt="Permisos del segundo PC Main" /><figcaption>El Main principal elige qué puede hacer el segundo (aquí, con el perfil Administrador)</figcaption></figure>
           <p>El primer PC Main es el <b>Main principal (dueño)</b>. Desde él se decide qué puede hacer el segundo, para que uno sea del dueño y el otro de un administrador. Abre <span class="btnname">Permisos de «…»</span>, marca o desmarca y pulsa <span class="btnname">Guardar permisos</span> (pide la contraseña).</p>
           <ul>
             <li><span class="btnname">Administrador (recomendado)</span>: todo lo del día a día, sin Equipos, Negocio y seguridad, Zona de riesgo.</li>
-            <li><span class="btnname">Solo operación</span>: turnos (sin Caja: el segundo Main no ve ni opera la caja). <span class="btnname">Todo permitido</span>: como antes.</li>
+            <li><span class="btnname">Solo operación</span>: marca caja y turnos; como la Caja es solo del Main principal, en el segundo Main eso deja los turnos. <span class="btnname">Todo permitido</span>: como antes.</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
-            <li><b>Caja es exclusiva del Main principal:</b> el segundo PC Main no visualiza la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja. El Main principal lo controla desde <span class="btnname">Permisos de «…»</span>, desmarcando «Caja» en los permisos del segundo.</li>
+            <li><b>Caja es exclusiva del Main principal:</b> el segundo PC Main no visualiza la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja. No depende de los permisos: aunque tenga marcado «Caja», el segundo Main no la ve.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
             <li>Mientras no guardes permisos, el segundo Main puede todo, <b>menos actuar sobre el Main principal</b>: nunca puede revocarlo, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
           </ul>
           <div class="tip">La contraseña administrativa la cambia solo el Main principal (2.9.3). Si se daña o se pierde el PC del dueño, contacta a soporte: el proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos.</div>
           <div class="note"><b>Cuando un PC Main deja de serlo (2.9.2).</b> Si el dueño le quita los permisos de Main, ese equipo lo nota al instante y se reinicia como equipo de operación. Si lo revoca, queda bloqueado con una sola opción: <span class="btnname">Restablecer este equipo</span>, que borra sus datos y lo deja como equipo nuevo para pedir acceso otra vez. Si le quedan ventas sin enviar, antes ofrece descargarlas a Excel.</div>
-          <h3>🛡️ Seguridad y operación</h3>
+          <h3>Seguridad y operación</h3>
           <figure><img src="img/ajustes_seguridad.jpg" alt="Seguridad y operación" /><figcaption>Perfiles rápidos y política del negocio</figcaption></figure>
           <div class="tw"><table>
             <tr><th></th><th>Negocio pequeño (2 a 4 personas)</th><th>Negocio con meseros</th></tr>
@@ -771,7 +795,8 @@
             <tr><td>PIN</td><td colspan="2">Solo en los PC Main. Los equipos de los meseros no usan PIN.</td></tr>
             <tr><td>Bloqueo del PC Main</td><td>5 min</td><td>2 min</td></tr>
           </table></div>
-          <h3>💬 Ayuda y app</h3>
+          <p>En esta misma sección está la casilla <b>«Activar el módulo Caja»</b>: solo la cambia el Main principal. Antes de apagarla, lee <a href="#caja-modulo">Usar o no la Caja</a>.</p>
+          <h3>Ayuda y app</h3>
           <div class="two">
             <figure><img src="img/soporte.jpg" alt="Reportar un problema" /><figcaption>Reportar un problema con diagnóstico</figcaption></figure>
             <ul>
@@ -780,7 +805,7 @@
               <li>Instalar como app, y el estado de la sincronización con <span class="btnname">Reparar sincronización</span>.</li>
             </ul>
           </div>
-          <h3>💾 Datos y respaldos (2.11.2)</h3>
+          <h3>Datos y respaldos (2.11.2)</h3>
           <p>Todo lo de importar, exportar y respaldar está aquí, en este orden. La pestaña Venta ya no tiene estos botones: es solo para vender.</p>
           <ol>
             <li><span class="btnname">Agregar productos desde Excel</span> y <span class="btnname">Descargar plantilla</span>. Al final de esa ventana está la opción avanzada «Reemplazar todo el catálogo», con sus advertencias (respaldo previo y escribir REEMPLAZAR).</li>
@@ -790,9 +815,9 @@
             <li><span class="btnname">Restaurar respaldo JSON…</span>, al final y con su advertencia: agrega lo que falte del respaldo (no borra ni reemplaza) y solo funciona con un respaldo del mismo tipo de negocio.</li>
           </ol>
           <figure><img src="img/datos_ajustes.jpg" alt="Datos y respaldos" /><figcaption>Ajustes → Datos y respaldos: importar, exportar, respaldar y, al final, restaurar</figcaption></figure>
-          <h3>💾 Espacio y respaldo de este equipo</h3>
+          <h3>Espacio y respaldo de este equipo</h3>
           <ul>
-            <li><b>Uso y disponible:</b> cuánto espacio usa la app en este equipo, con una barra. Al <b>70 %</b> aparece un aviso naranja arriba y al <b>90 %</b> uno rojo, con <span class="btnname">Descargar respaldo</span>. Si sale, descarga el respaldo y archiva los meses viejos (Historial → Archivar mes).</li>
+            <li><b>Uso y disponible:</b> cuánto espacio usa la app en este equipo, con una barra. Al <b>70 %</b> aparece un aviso ámbar arriba y al <b>90 %</b> uno rojo, con <span class="btnname">Descargar respaldo</span>. Si sale, descarga el respaldo y archiva los meses viejos (Historial → Archivar mes).</li>
             <li><b>Protegido contra borrado automático:</b> si dice «no», pulsa <span class="btnname">Proteger los datos de este equipo</span>. Si el navegador no lo permite, instala la app («Instalar como app») e inténtalo de nuevo.</li>
             <li><b>Recordatorio de respaldo</b> (PC Main): si pasan más días de los elegidos (1, 3, 7 o 14; viene en 7) sin descargar un respaldo en este equipo, aparece un aviso arriba con <span class="btnname">Descargar respaldo</span> o <span class="btnname">Mañana</span>. «Nunca» lo apaga.</li>
           </ul>
@@ -800,7 +825,7 @@
             <figure><img src="img/espacio_equipo.jpg" alt="Espacio y respaldo de este equipo" /><figcaption>Uso, protección y recordatorio de respaldo</figcaption></figure>
             <figure><img src="img/avisos_almacenamiento.jpg" alt="Avisos arriba" /><figcaption>Avisos de espacio (70 %) y de respaldo</figcaption></figure>
           </div>
-          <h3>⚠️ Opciones avanzadas y zona de riesgo</h3>
+          <h3>Opciones avanzadas y zona de riesgo</h3>
           <ul>
             <li><b>Correo con Gmail</b> (opcional).</li>
             <li><b>Reinicio global de historial:</b> borra ventas, cajas y turnos en todos los equipos. Pide escribir REINICIAR y la contraseña, y permite cerrar turnos abiertos de equipos apagados. No se puede deshacer: haz un respaldo antes.</li>
@@ -884,7 +909,7 @@
           <details class="faq"><summary>Aparece «Equipo eliminado (…)» con un turno abierto</summary><p>Es un turno que quedó abierto de un equipo que ya se eliminó. Ciérralo con «Cerrar turno administrativamente» desde Caja → Turnos o desde el reinicio global.</p></details>
           <details class="faq"><summary>«Este PC Main no tiene permiso para…»</summary><p>Es el segundo PC Main y el Main principal no le habilitó esa función. El dueño la habilita en Ajustes → Equipos y personal → Permisos.</p></details>
           <details class="faq"><summary>Cambié de celular</summary><p>Instala la app en el nuevo con el link de activación y pide que lo autoricen. Al viejo, revócalo o usa «Quitar Bullet POS de este equipo».</p></details>
-          <details class="faq"><summary>¿Cómo funcionan las invitaciones de dispositivos?</summary><p>El PC Main genera una invitación con código de 8 letras y token criptográfico (vence a las 24 h). El equipo reclamante muestra su código y huella de clave pública. El Main lo escribe en Ajustes → Equipos y personal → Dispositivos → «Agregar un dispositivo nuevo», verifica la huella y la firma del desafío, y aprueba con su contraseña administrativa. Solo un PC Main puede aprobar, y la licencia limita la cantidad de dispositivos activos.</p></details>
+          <details class="faq"><summary>¿Cómo se vincula un equipo nuevo?</summary><p>El equipo nuevo muestra un código de 8 letras. En el PC Main: Ajustes → Equipos y personal → Dispositivos, escribe ese código en «Agregar un dispositivo nuevo», ponle un nombre y autorízalo. Solo un PC Main puede autorizar, y la licencia limita la cantidad de dispositivos activos.</p></details>
         </section>
 
         <section class="sec" id="glosario">
@@ -911,7 +936,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.12.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.13.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
