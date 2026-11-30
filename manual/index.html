@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.13.1</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -328,12 +328,14 @@
             <figure><img src="img/comprobante.jpg" alt="Comprobante de venta" /><figcaption>Comprobante después de cobrar</figcaption></figure>
             <div>
               <ul>
-                <li><span class="btnname">Imprimir</span>: ticket de 58 mm, 80 mm, hoja carta o A4.</li>
+                <li><span class="btnname">Imprimir</span>: ticket de 58 mm, 80 mm, hoja carta o A4, con el logo del negocio si lo cargaste.</li>
                 <li><span class="btnname">Compartir PDF</span>: por WhatsApp, correo u otra app.</li>
+                <li><span class="btnname">Enviar por WhatsApp</span>: abre WhatsApp con el mensaje del negocio (Ajustes → WhatsApp). Si la venta tiene un cliente con celular, va directo a su chat; si no, eliges el contacto. Necesita internet.</li>
                 <li><span class="btnname">Enviar por correo</span>: abre tu app de correo con el comprobante.</li>
                 <li>Desde el Historial puedes reimprimir el de cualquier venta.</li>
               </ul>
-              <div class="note"><b>Importante:</b> el comprobante de Bullet POS <b>no es una factura electrónica de la DIAN</b>.</div>
+              <p>Todos los comprobantes (impreso, PDF, correo y WhatsApp) llevan el título <b>COMPROBANTE DE VENTA</b>, los datos del negocio de Ajustes → Negocio y, al final, la línea «Generado con Bullet POS» con la versión.</p>
+              <div class="note"><b>Importante:</b> el comprobante de Bullet POS <b>no es una factura</b>. Siempre lleva la leyenda «Documento no fiscal. No es factura de venta ni documento equivalente electrónico.», que no se puede quitar.</div>
             </div>
           </div>
         </section>
@@ -726,10 +728,28 @@
 
         <section class="sec" id="ajustes">
           <h2><span class="n">15</span> Ajustes</h2>
-          <p class="lead">Solo en el PC Main, en 5 secciones con resumen.</p>
-          <figure><img src="img/ajustes.jpg" alt="Ajustes" /><figcaption>Las 5 secciones de Ajustes</figcaption></figure>
+          <p class="lead">Solo en el PC Main, en 7 secciones con resumen.</p>
+          <figure><img src="img/ajustes.jpg" alt="Ajustes" /><figcaption>Las 7 secciones de Ajustes</figcaption></figure>
           <h3>Negocio</h3>
-          <p>Los datos del comprobante (nombre, NIT, dirección, teléfono), la licencia y el negocio al que está activado el equipo, con el link para otro equipo.</p>
+          <p>Los datos del comprobante, la licencia y el negocio al que está activado el equipo, con el link para otro equipo.</p>
+          <h3 id="datos-comprobante">Datos del negocio en el comprobante</h3>
+          <figure><img src="img/ajustes_comprobante.jpg" alt="Datos del negocio en el comprobante" /><figcaption>Nombre comercial, identificación, contacto, eslogan, agradecimiento y logo</figcaption></figure>
+          <ul>
+            <li><b>Nombre comercial</b> (obligatorio), razón social, dirección, teléfono, correo, web o red social, eslogan y mensaje de agradecimiento.</li>
+            <li><b>Identificación:</b> NIT o C.C. El NIT se escribe con su dígito de verificación (por ejemplo 900.123.456-8) y la app lo revisa; si no coincide, te dice cuál es el correcto.</li>
+            <li><b>Logo:</b> PNG, JPG o WebP. La app lo reduce a 400 px de ancho y unos 100 KB y lo pone en el ticket y el PDF.</li>
+            <li>Los cambia el PC Main principal, o un segundo PC Main con el permiso «Negocio y seguridad».</li>
+          </ul>
+          <div class="note"><b>Solo en este equipo:</b> en la 2.14.0 los datos del comprobante, el logo y el mensaje de WhatsApp se guardan solo en el equipo donde los configuras; no se copian a los demás equipos.</div>
+          <h3 id="whatsapp">WhatsApp</h3>
+          <figure><img src="img/ajustes_whatsapp.jpg" alt="Mensaje de WhatsApp del comprobante" /><figcaption>Editor del mensaje con vista previa y avisos</figcaption></figure>
+          <p>El mensaje que se envía con «Enviar por WhatsApp». Toca una variable para insertarla: {cliente}, {negocio}, {fecha}, {hora}, {total} y {asesor}; {mesa} en negocios con mesas y {saldo} en negocios con fiado.</p>
+          <ul>
+            <li><b>{saldo}</b> viene apagado: el saldo es información privada del cliente. Márcalo solo si el cliente acepta recibirlo.</li>
+            <li>Si una venta no tiene un dato (por ejemplo, sin cliente), la variable se quita y la línea que quede vacía no se envía. Nunca salen llaves.</li>
+            <li>La vista previa usa datos de ejemplo y avisa si escribiste una variable que no existe. El mensaje no puede quedar vacío.</li>
+            <li><span class="btnname">Restaurar predeterminado</span> vuelve al mensaje original. El título y la leyenda no fiscal se agregan siempre.</li>
+          </ul>
           <h3 id="modulos">Tipo de negocio y módulos</h3>
           <figure><img src="img/ajustes_modulos.jpg" alt="Tipo de negocio y módulos" /><figcaption>El tipo de negocio queda fijo; sus módulos se encienden o apagan</figcaption></figure>
           <p>En <b>Negocio</b>, debajo de la licencia. Bullet POS tiene un <b>núcleo</b> que siempre funciona (venta, caja, turnos, productos, reportes, respaldos, equipos y licencia) y seis <b>módulos</b>: Mesas, Solicitudes de cobro, Propinas, Inventario básico, Recetas y preparaciones (necesita Inventario) y Clientes y fiado (2.11).</p>
@@ -936,7 +956,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.13.1 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
