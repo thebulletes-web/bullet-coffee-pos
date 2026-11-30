@@ -134,6 +134,8 @@
       .final { text-align: center; }
       .final .lead { margin: 0 auto 26px; }
       footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 26px 20px 90px; }
+      footer .privacy-note { max-width: 760px; margin: 0 auto 10px; line-height: 1.5; }
+      footer a { color: var(--brand-strong); }
       .fab { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: 0 10px 26px #0004; }
       #lb { position: fixed; inset: 0; background: rgba(17, 22, 34, 0.92); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; cursor: zoom-out; }
       #lb.show { display: flex; }
@@ -420,7 +422,10 @@
       </div>
     </section>
 
-    <footer>Bullet POS · © 2025-2026 thebulletes-web. Todos los derechos reservados. · Contacto: WhatsApp 302 412 3271</footer>
+    <footer>
+      <p class="privacy-note">Privacidad: Bullet POS (responsable: Lukas Gutiérrez Montoya, Manizales) usa los datos que nos das, por ejemplo al escribirnos por WhatsApp o al contratar, solo para atenderte, prestar el servicio, facturar y gestionar tu licencia; no los vende. Puedes conocerlos, corregirlos o pedir que se borren escribiendo a thebulletes@gmail.com o al WhatsApp 302 412 3271.</p>
+      Bullet POS · © 2025-2026 thebulletes-web. Todos los derechos reservados. · Contacto: WhatsApp 302 412 3271 · <a href="../legal/politica-datos-v1.0.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>
+    </footer>
     <a class="btn wa fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><i class="ico ic-chat" aria-hidden="true"></i>WhatsApp</a>
     <div id="lb" onclick="this.classList.remove('show')"><img alt="" /></div>
 
