@@ -656,7 +656,7 @@
             <figure><img src="img/inventario_tienda.jpg" alt="Inventario de una tienda en tarjetas" /><figcaption>Tienda: indicadores arriba y los problemas primero</figcaption></figure>
             <figure><img src="img/inventario_lista.jpg" alt="Inventario en vista de lista" /><figcaption>Vista de lista, ordenable por cualquier columna</figcaption></figure>
           </div>
-          <p><b>Casillas por categoría (2.10.2):</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con «Subir» y «Bajar» y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al reconfigurar el negocio desde cero se vuelve a empezar sin casillas.</p>
+          <p><b>Casillas por categoría (2.10.2):</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con «Subir» y «Bajar» y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al cambiar el tipo de negocio se vuelve a empezar sin casillas.</p>
           <div class="two">
             <figure><img src="img/casillas_config.jpg" alt="Personalizar casillas" /><figcaption>Elegir categorías, orden y color</figcaption></figure>
             <figure><img src="img/inventario_casillas.jpg" alt="Casillas por categoría" /><figcaption>La casilla «Camisetas» filtra el inventario</figcaption></figure>
@@ -724,7 +724,7 @@
           </ul>
           <h3>Datos personales (Ley 1581)</h3>
           <p>Si un cliente lo pide, en su ficha abre <b>Más opciones</b> (abajo, lejos de «Registrar abono»). <span class="btnname">Eliminar</span>: si no tiene ninguna compra, abono ni deuda, se borra por completo (necesita internet, pide la contraseña, no se puede deshacer y queda en la auditoría); si tiene compras y saldo 0, no se borra y la app ofrece <span class="btnname">Anonimizar</span> (borra nombre, apodo, celular y nota; los montos se conservan para la contabilidad); con saldo, no se puede.</p>
-          <div class="tip"><b>Las deudas no se pierden:</b> el reinicio global no toca los clientes ni su cuenta. La reconfiguración del negocio desde cero se bloquea mientras haya clientes con saldo (con el botón «Exportar cartera a Excel»), y apagar el módulo también. El respaldo JSON, la restauración y el Excel incluyen los clientes y sus movimientos.</div>
+          <div class="tip"><b>Las deudas quedan en Excel antes de un reinicio:</b> reiniciar o cambiar el tipo de negocio conserva los clientes, pero deja sus saldos en cero; antes guarda el <b>Excel de cartera</b> (cliente, teléfono, saldo, última compra y último abono) para que sigas cobrando (ver <a href="#reconfigurar">Reiniciar o cambiar el tipo de negocio</a>). Apagar el módulo con clientes con saldo no se permite. El respaldo JSON, la restauración y el Excel incluyen los clientes y sus movimientos.</div>
         </section>
 
         <section class="sec" id="ajustes">
@@ -782,17 +782,27 @@
             <li><b>Versión de los equipos:</b> la tarjeta avisa qué equipos todavía no tienen la 2.9.0, o dice «Todos los equipos tienen la 2.9.0 o superior».</li>
             <li><b>Textos según tu negocio:</b> sin Mesas, la app dice «vendedor» en lugar de «mesero»; sin Propinas, se ocultan las propinas en cero. Lo que tiene valor siempre se muestra.</li>
           </ul>
-          <h3 id="reconfigurar">Reconfigurar el negocio desde cero</h3>
-          <p>Para cambiar de tipo (por ejemplo, de Tienda a Bar) hay que empezar desde cero. Lo hace <b>solo el Main principal</b>, con el botón <span class="btnname">Reconfigurar negocio desde cero</span> de esta tarjeta.</p>
+          <h3 id="reconfigurar">Reiniciar o cambiar el tipo de negocio</h3>
+          <p>El tipo de negocio queda fijo al configurarlo. La única forma de cambiarlo es <b>reiniciar las operaciones</b>: botón <span class="btnname">Cambiar el tipo de negocio…</span> de esta tarjeta (solo el Main principal). Para empezar de nuevo sin cambiar el tipo usa <span class="btnname">Reiniciar datos de operación…</span> en Ajustes → Zona de riesgo (el Main principal o un Main con el permiso «Zona de riesgo»). Los dos siguen la misma tabla:</p>
+          <div class="tw"><table>
+            <thead><tr><th>Se borra</th><th>Se conserva</th></tr></thead>
+            <tbody>
+              <tr><td>Ventas e historial</td><td>Productos con sus precios y categorías</td></tr>
+              <tr><td>Caja, cierres, movimientos y correcciones</td><td>Existencias actuales, como conteo inicial de la nueva etapa</td></tr>
+              <tr><td>Turnos y solicitudes de cobro</td><td>Elementos de inventario con costo y mínimos</td></tr>
+              <tr><td>Mesas</td><td>Clientes con nombre, apodo y teléfono, <b>con saldo en cero</b></td></tr>
+              <tr><td>Deudas y abonos de clientes (antes se guardan en Excel)</td><td>Recetas e insumos de preparación: ocultos si el tipo nuevo no los usa, nunca borrados</td></tr>
+              <tr><td>Movimientos de inventario (compras, mermas, ajustes, conteos)</td><td>Equipos, licencia, personal y PIN, datos del negocio, logo, plantilla de WhatsApp y carpeta de respaldos</td></tr>
+            </tbody>
+          </table></div>
           <ol>
-            <li>Si hay caja abierta, turnos o mesas abiertas, solicitudes pendientes u operaciones sin sincronizar, la app lo dice: resuélvelo primero.</li>
-            <li>Elige el nuevo tipo y sus módulos.</li>
-            <li>Deja marcado <b>«Conservar equipos autorizados y usuarios con su PIN»</b> (recomendado). Si lo desmarcas, los equipos (menos los PC Main) tendrán que pedir acceso otra vez y se borra el personal, menos la persona «Dueño».</li>
-            <li>Pulsa <span class="btnname">Descargar respaldo completo (JSON)</span>, guárdalo y marca <b>«Ya guardé el respaldo»</b>.</li>
-            <li>Escribe la contraseña administrativa y <b>RECONFIGURAR</b>.</li>
+            <li>Necesita internet. Si hay caja, turnos o mesas abiertos, o solicitudes pendientes, la app lo dice: resuélvelo primero. Si este u otro equipo tiene envíos pendientes, pide que se conecten; puedes seguir bajo tu responsabilidad.</li>
+            <li>Al cambiar de tipo, elige el nuevo tipo y sus módulos. Si el tipo nuevo no usa recetas, quedan guardadas y ocultas; si vuelves a un tipo con recetas, la app ofrece <b>recuperarlas</b>.</li>
+            <li>Escribe la contraseña administrativa y el <b>nombre del negocio</b>.</li>
+            <li>Antes de borrar, la app guarda en «Antes de reinicio» (o descarga) el respaldo completo, el Excel de ventas y el <b>Excel de cartera</b>. Si alguno falla, no se borra nada.</li>
           </ol>
-          <div class="note"><b>El respaldo solo se restaura en un negocio del mismo tipo.</b> Guarda todo: catálogo, inventario, historial, caja y tipo de negocio. Si cambias de tipo, ya no podrás restaurarlo en este negocio (solo si vuelves a reconfigurar con el tipo anterior).</div>
-          <div class="warn"><b>Se borra en todos los equipos:</b> el catálogo de productos, el inventario (elementos, movimientos, recetas y preparaciones), el historial de ventas, las cajas y los cierres, los turnos, las mesas y las solicitudes de cobro. <b>No se borra:</b> la auditoría, la licencia, la contraseña ni los PC Main. Los equipos reciben el cambio solos; si alguno tenía ventas sin enviar de antes, quedan aparte y ofrece descargarlas a Excel.</div>
+          <div class="note"><b>Si se corta internet o la luz a mitad:</b> al volver a abrir la app en el PC Main, el reinicio se termina solo donde quedó, sin duplicar productos ni existencias. Mientras tanto, Ajustes dice «El último reinicio quedó a medias» con el botón para terminarlo.</div>
+          <div class="note"><b>El respaldo solo se restaura en un negocio del mismo tipo.</b> Si cambias de tipo, ya no podrás restaurarlo en este negocio (solo si vuelves al tipo anterior).</div>
           <h3>Equipos y personal</h3>
           <figure><img src="img/ajustes_equipos.jpg" alt="Equipos y personal" /><figcaption>Dispositivos: de quién es cada turno y una solicitud pendiente con su código</figcaption></figure>
           <ul>
@@ -877,7 +887,7 @@
           <h3>Opciones avanzadas y zona de riesgo</h3>
           <ul>
             <li><b>Correo con Gmail</b> (opcional).</li>
-            <li><b>Reinicio global de historial:</b> borra ventas, cajas y turnos en todos los equipos. Pide escribir REINICIAR y la contraseña, y permite cerrar turnos abiertos de equipos apagados. No se puede deshacer: haz un respaldo antes.</li>
+            <li><b>Reiniciar datos de operación:</b> borra ventas, caja, turnos, mesas, movimientos de inventario y deudas de clientes en todos los equipos; conserva productos, existencias, clientes y recetas (ver <a href="#reconfigurar">Reiniciar o cambiar el tipo de negocio</a>). Pide la contraseña y el nombre del negocio, y guarda antes las copias. No se puede deshacer, salvo restaurando el respaldo.</li>
             <li><span class="btnname">Quitar Bullet POS de este equipo</span>: borra lo que la app guardó en el equipo antes de desinstalarla.</li>
           </ul>
         </section>
