@@ -253,6 +253,7 @@
             <li><b>Último respaldo:</b> hace cuánto se hizo el último respaldo; se pone en rojo si hace mucho. Desde la 2.10.1, el PC Main además lo recuerda con un aviso (Ajustes → Datos y respaldos → Espacio y respaldo de este equipo).</li>
             <li><b>Turno:</b> quién tiene el turno abierto y desde cuándo. Tócalo para iniciarlo o cerrarlo.</li>
             <li><b>Avisos del PC Main:</b> solicitudes de cobro, turnos por aprobar y ventas por revisar.</li>
+            <li><b>Modo oscuro</b> (luna; con el modo activo, sol): cambia la app a colores oscuros y la devuelve a los claros con el mismo botón. Se guarda en cada equipo, así que cada celular o PC elige el suyo. Los comprobantes y reportes impresos no cambian.</li>
           </ul>
         </section>
 
@@ -479,7 +480,7 @@
               </ul>
               En Tienda y Minimercado los productos nuevos vienen «Por unidad»; en los demás tipos, «Sin control». Los productos que ya existían conservan su comportamiento. Una cafetería puede mezclar: el café «Por receta» y la botella de agua «Por unidad».
             </li>
-            <li><b>Agregar productos desde Excel (recomendado):</b> el botón está en Productos (junto a «+ Nuevo producto»), en Inventario de una tienda o minimercado (junto a «+ Producto») y en Ajustes → Datos y respaldos, cada uno con <span class="btnname">Descargar plantilla</span>. Descarga la plantilla (Nombre, Categoría, Precio, Costo, Stock inicial, Stock mínimo, Código, Proveedor), llénala y elige el archivo. La <b>vista previa</b> muestra los que se agregan, los duplicados (por nombre o código) y las filas con error; no borra ni reemplaza nada y crea el inventario inicial.</li>
+            <li><b>Agregar productos desde Excel (recomendado):</b> el botón está en Productos (junto a «+ Nuevo producto»), en Inventario de una tienda o minimercado (en «Más», grupo Productos) y en Ajustes → Datos y respaldos, cada uno con <span class="btnname">Descargar plantilla</span>. Descarga la plantilla (Nombre, Categoría, Precio, Costo, Stock inicial, Stock mínimo, Código, Proveedor), llénala y elige el archivo. La <b>vista previa</b> muestra los que se agregan, los duplicados (por nombre o código) y las filas con error; no borra ni reemplaza nada y crea el inventario inicial.</li>
             <li><b>Reemplazar todo el catálogo (avanzado):</b> la importación de siempre (columnas Producto, Categoria, Precio_COP y Codigo_barras). Antes descarga un respaldo, avisa cuántas recetas y productos por unidad pierden su relación y pide escribir <b>REEMPLAZAR</b>.</li>
             <li>Cada tamaño es un producto aparte; las adiciones van en una categoría «Adiciones».</li>
             <li>Los cambios llegan solos a todos los equipos.</li>
@@ -493,8 +494,17 @@
         <section class="sec" id="inventario">
           <h2><span class="n">13</span> Inventario y costos: guía del administrador</h2>
           <p class="lead">Opcional y solo en el PC Main. Cada venta descuenta su receta y te dice cuánto ganas de verdad.</p>
-          <div class="note" style="background:var(--brand-soft);border-left-color:var(--brand)"><b>En esta sección:</b> <a href="#inv-idea">La idea clave</a> · <a href="#inv-tipos">Los cinco tipos</a> · <a href="#inv-unidades">Las dos unidades</a> · <a href="#inv-crear">Crear un elemento</a> · <a href="#inv-compras">Registrar compras</a> · <a href="#inv-lotes">Preparaciones y lotes</a> · <a href="#inv-recetas">Recetas</a> · <a href="#inv-control">Mermas, ajustes y conteos</a> · <a href="#inv-rutina">Rutina</a> · <a href="#inv-errores">Errores comunes</a> · <a href="#inv-producto">Por producto (tiendas)</a></div>
+          <div class="note" style="background:var(--brand-soft);border-left-color:var(--brand)"><b>En esta sección:</b> <a href="#inv-barra">La barra</a> · <a href="#inv-idea">La idea clave</a> · <a href="#inv-tipos">Los cinco tipos</a> · <a href="#inv-unidades">Las dos unidades</a> · <a href="#inv-crear">Crear un elemento</a> · <a href="#inv-compras">Registrar compras</a> · <a href="#inv-lotes">Preparaciones y lotes</a> · <a href="#inv-recetas">Recetas</a> · <a href="#inv-control">Mermas, ajustes y conteos</a> · <a href="#inv-rutina">Rutina</a> · <a href="#inv-errores">Errores comunes</a> · <a href="#inv-producto">Por producto (tiendas)</a></div>
           <figure><img src="img/inventario.jpg" alt="Inventario" /><figcaption>Elementos por tipo, stock, costo, alertas y el filtro «Archivados»</figcaption></figure>
+
+          <h3 id="inv-barra">La barra de Inventario</h3>
+          <p>Arriba quedan a la vista <span class="btnname">+ Elemento</span> y las acciones de todos los días. Las demás están en <span class="btnname">Más ▾</span>, agrupadas en <b>Entradas</b>, <b>Salidas</b>, <b>Correcciones</b> y <b>Herramientas</b>. Ninguna desaparece: si no la ves en la barra, está en «Más». El menú se cierra al elegir una opción, al tocar fuera o con Escape, y se recorre con Tab y Enter. <b>¿Cómo funciona?</b> es el enlace junto al título: abre esta guía en la parte que corresponde a tu negocio.</p>
+          <div class="tw"><table>
+            <tr><th>Tipo de negocio</th><th>A la vista</th><th>En «Más»</th></tr>
+            <tr><td>Cafetería, restaurante y bar</td><td>Elemento, Compra, Merma, Conteo físico</td><td>Compra de varios, Producir lote, Devolución al proveedor, Ajuste, Reportes, Calculadora</td></tr>
+            <tr><td>Tienda, minimercado y «Otro»</td><td>Elemento (en tiendas, «Producto»), Compra, Conteo físico</td><td>Compra de varios, Producir lote, Devolución al proveedor, Merma, Ajuste, Reportes, Calculadora; en tiendas, también Agregar productos desde Excel y Descargar plantilla</td></tr>
+          </table></div>
+          <figure><img src="img/inventario_barra.jpg" alt="Barra de Inventario con el menú Más abierto" /><figcaption>Cafetería: Elemento, Compra, Merma y Conteo físico a la vista; el resto en «Más»</figcaption></figure>
 
           <h3 id="inv-idea">La idea clave</h3>
           <p><b>Los elementos tienen stock; los productos de venta tienen receta.</b> Cuando se vende un producto, la app mira su receta y descuenta de cada elemento la cantidad indicada. Todo el inventario funciona con esa regla.</p>
@@ -569,7 +579,7 @@
           </ul>
 
           <h3 id="inv-lotes">Preparaciones: producir lote</h3>
-          <p>Una preparación se elabora aquí con otros elementos. Su stock no entra con compras, sino con <span class="btnname">Producir lote</span>. Ejemplo real: el cold brew.</p>
+          <p>Una preparación se elabora aquí con otros elementos. Su stock no entra con compras, sino con <span class="btnname">Producir lote</span> (en Inventario → «Más», o dentro de la preparación). Ejemplo real: el cold brew.</p>
           <p><b>Configurarla (una sola vez):</b></p>
           <div class="tw"><table>
             <tr><th>Campo</th><th>Valor del ejemplo</th><th>Qué significa</th></tr>
@@ -654,7 +664,7 @@
             <tr><td>«Equivale a» no acepta 0</td><td>Es el contenido de la unidad de compra, no el precio</td><td>Poner 1000 (L o kg), 50 (paquete)…; el 0 va en el costo</td></tr>
           </table></div>
           <div class="tip"><b>Regla de oro:</b> antes de guardar una receta, mira el costo y el margen. Si algo no tiene sentido, casi siempre es una cantidad mal escrita.</div>
-          <p>En <span class="btnname">Reportes</span> verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes y devoluciones al proveedor, con exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
+          <p>En <span class="btnname">Reportes</span> (en «Más») verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes y devoluciones al proveedor, con exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
           <h3 id="inv-producto">Inventario por producto (tiendas y minimercados)</h3>
           <p>En una tienda de ropa o un minimercado no hay recetas: <b>cada producto es su propio inventario</b>, en unidades. Desde la 2.10.0 todo se maneja desde la ficha del producto, sin crear elementos aparte.</p>
           <ol>
@@ -675,13 +685,13 @@
           </div>
           <p><b>Compra de varios productos (una factura):</b></p>
           <ol>
-            <li>Pulsa <span class="btnname">Compra de varios</span> en Inventario.</li>
+            <li>Pulsa <span class="btnname">Compra de varios</span> en Inventario → «Más».</li>
             <li>Escribe el proveedor y el número de factura.</li>
             <li>En cada línea, el producto (por nombre o código de barras), la cantidad y el costo por unidad. <span class="btnname">+ Agregar línea</span> agrega otra. Si el producto se compra por caja («Se compra por caja de N»), la app convierte las cajas a unidades.</li>
             <li>Revisa el total y confirma. Cada línea sube el stock y actualiza el costo promedio.</li>
           </ol>
           <figure><img src="img/compra_varios.jpg" alt="Compra de varias líneas" /><figcaption>Una factura con varios productos</figcaption></figure>
-          <p><b>Devolución al proveedor:</b> el botón <span class="btnname">Devolución al proveedor</span> funciona igual que la compra, pero <b>resta</b> stock. Úsala cuando devuelves mercancía dañada o que no pediste. No es una merma: la plata vuelve.</p>
+          <p><b>Devolución al proveedor:</b> el botón <span class="btnname">Devolución al proveedor</span> (en «Más») funciona igual que la compra, pero <b>resta</b> stock. Úsala cuando devuelves mercancía dañada o que no pediste. No es una merma: la plata vuelve.</p>
           <p><b>Informes para tiendas</b> (en <span class="btnname">Reportes</span>, exportables a Excel): más vendidos por producto, sin movimiento en el periodo (lo que no rota), ganancia por categoría, compras por proveedor y devoluciones al proveedor, además de los de siempre.</p>
           <div class="tip"><b>Cafetería con productos por unidad:</b> una cafetería también puede tener productos «Por unidad» (agua, gaseosas, galletas empacadas). Tienen su propio filtro, «Productos por unidad»; los productos sin receta se agrupan en una sección «Productos sin receta (N)». Las casillas por categoría también funcionan aquí: muestran los elementos y los productos de venta de esa categoría. Para bares, la unidad de compra puede ser la <b>onza</b> (29,57 ml) o la <b>botella</b>.</div>
         </section>
