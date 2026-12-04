@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.17</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.18</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -373,7 +373,7 @@
             <li>Toca una mesa libre para abrirla y agrega productos.</li>
             <li>Corrige productos mientras no se haya iniciado el cobro.</li>
             <li><span class="btnname">Mover mesa</span>: pasa la cuenta completa a otra mesa.</li>
-            <li><span class="btnname">Abono parcial</span>: registra pagos parciales.</li>
+            <li><span class="btnname">Abono parcial</span>: registra pagos parciales con un medio que <b>recibe dinero</b> (efectivo, tarjeta, Nequi, Daviplata o transferencia). La ventana pide el medio y el valor, con puntos de miles, y muestra lo que queda por pagar. <b>Desde la 2.14.18 no acepta «Fiado»:</b> lo fiado se registra al cobrar la mesa.</li>
             <li><b>Cobrar:</b> la cuenta se congela al iniciar el cobro, y la mesa se libera solo cuando la venta queda registrada. <span class="btnname">Cancelar cobro</span> si te equivocaste.</li>
             <li><span class="btnname">Venta rápida</span>: vuelve a la venta de mostrador.</li>
             <li><span class="btnname">Anular cuenta</span>: solo el PC Main, con contraseña y motivo.</li>
@@ -748,9 +748,19 @@
           <h3>Vender fiado</h3>
           <ol>
             <li>Asigna el cliente con <span class="btnname">Asignar cliente</span>. Aparecen <span class="btnname">Fiar todo</span> y <span class="btnname">Fiar una parte (efectivo + fiado)</span>, y el medio de pago se llama <b>«Fiado · nombre»</b>. También puedes tocar <span class="btnname">Fiado</span> primero: si no hay cliente, la app te pide elegirlo.</li>
-            <li>Si el cliente está en rojo o la venta supera su cupo, la app avisa. Fiar igual solo lo puede hacer un PC Main con permiso, con la contraseña; queda en la auditoría.</li>
+            <li>Si el cliente está en rojo o la venta supera su cupo, la app avisa con lo que se va a fiar: <b>«Se fía $X a &lt;cliente&gt;. Saldo después: $Y. Cupo: $Z»</b>. Fiar igual solo lo puede hacer un PC Main con permiso, con la contraseña; queda en la auditoría cuando la venta queda registrada.</li>
             <li>La venta fiada no suma efectivo a la caja. En el Historial aparece con la marca <b>FIADO</b> y el nombre del cliente. Si se anula, el saldo del cliente baja.</li>
           </ol>
+          <p><b>Una sola regla en todos los cobros (desde la 2.14.18).</b> El cliente, el cupo, el color rojo y el permiso se revisan igual en la venta de mostrador, el cobro de una mesa, las solicitudes que cobra el PC Main y la tablet con «Cobro directo». Antes, las mesas se fiaban sin revisar el cupo.</p>
+          <ul>
+            <li><b>En una mesa, el cliente va con la cuenta</b>, no con el equipo. Cambiar de mesa no arrastra el cliente; si mueves la cuenta, el cliente se va con ella; al cobrar o liberar la mesa se borra. Dos equipos pueden atender la misma mesa mientras uno asigna el cliente sin perder productos ni el cliente.</li>
+            <li><b>Sin cliente no se fía:</b> aparece «Esta cuenta no tiene cliente. Elige uno para fiar» con <span class="btnname">Elegir cliente</span>. La mesa y el carrito quedan intactos: no se registra nada, ni se mueven la caja o el inventario.</li>
+            <li><b>En la tablet</b> (con «fiar» activado), lo que pase el cupo o vaya a un cliente en rojo se bloquea: solo un PC Main lo autoriza.</li>
+            <li>Un equipo <b>sin permiso para fiar</b> no muestra el medio «Fiado».</li>
+            <li><b>Mesas abiertas con la versión anterior</b> que ya tienen un abono parcial «Fiado»: ese valor sigue contando para el cupo y, al cobrar, la app pide el cliente. Una vez asignado, no se cambia.</li>
+            <li><b>Anular una venta fiada</b> pide la contraseña y queda en la auditoría («Venta fiada anulada»). El saldo baja como siempre.</li>
+          </ul>
+          <div class="tip"><b>Límites.</b> El cupo se calcula con la copia que tiene cada equipo: sin conexión, o con dos equipos fiando al mismo cliente a la vez, se puede pasar del cupo sin aviso; al volver la conexión el cliente aparece en rojo. Un equipo con una versión anterior a la 2.14.18 sigue cobrando con su regla (en sus mesas no revisa el cupo) hasta que se actualiza.</div>
           <div class="two">
             <figure><img src="img/cobro_fiado.jpg" alt="Venta fiada" /><figcaption>Cliente asignado y medio de pago «Fiado»</figcaption></figure>
             <figure><img src="img/cliente_ficha.jpg" alt="Ficha del cliente" /><figcaption>Ficha: saldo, cupo, compras y abonos</figcaption></figure>
@@ -761,7 +771,7 @@
             <li><span class="btnname">Registrar abono</span>: valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas.</li>
             <li><b>Con la caja cerrada (cambio de la 2.14.17):</b> por Nequi, Daviplata, tarjeta o transferencia el abono se registra desde cualquier equipo y queda <b>sin caja</b> (no entra a ningún cierre). En <b>efectivo</b> necesita la caja abierta; con la política estricta, un PC Main puede usar la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). Antes, con la caja cerrada no se recibía ningún abono.</li>
             <li>Si el abono es mayor que la deuda, la app pregunta si se deja como <b>saldo a favor</b>, que se descuenta de lo próximo que se le fíe. Si el cliente no debe nada, la ventana se llama <b>«Anticipo / saldo a favor»</b>.</li>
-            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo.</li>
+            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo. Si deja al cliente por encima de su cupo, la app lo avisa sin bloquearla (el cliente queda en rojo); la importación también avisa cuántos clientes nuevos quedan sobre su cupo.</li>
             <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo. <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
             <li><span class="btnname">Comprobante</span> del abono: impreso o por WhatsApp, con el saldo que queda.</li>
             <li><b>Anular un abono</b>: PC Main con permiso, motivo y contraseña. El saldo vuelve y queda en la auditoría.</li>
@@ -774,7 +784,7 @@
           <h3>Reportes, configuración y permisos (PC Main)</h3>
           <ul>
             <li><span class="btnname">Reportes</span>: total por cobrar, clientes en rojo, deudas por antigüedad (0-15, 16-30, 31-60 y más de 60 días), abonos por periodo y medio de pago y mejores clientes por compras, con <b>Exportar a Excel</b>.</li>
-            <li><span class="btnname">Configuración</span>: plazo en días, saludo del WhatsApp ({nombre} y {negocio} se reemplazan) y qué pueden hacer los equipos secundarios: <b>crear clientes</b> (sí), <b>registrar abonos</b> (sí) y <b>fiar</b> (no), sin superar el cupo ni a clientes en rojo.</li>
+            <li><span class="btnname">Configuración</span>: plazo en días, saludo del WhatsApp ({nombre} y {negocio} se reemplazan) y qué pueden hacer los equipos secundarios: <b>crear clientes</b> (sí), <b>registrar abonos</b> (sí) y <b>fiar</b> (no), sin superar el cupo ni a clientes en rojo. Mientras «fiar» esté apagado, los equipos secundarios no muestran el medio «Fiado».</li>
             <li>El segundo PC Main necesita el permiso <b>«Clientes y fiado»</b> para fiar, abonar, anular abonos, editar, anonimizar o eliminar clientes y cambiar la configuración.</li>
           </ul>
           <h3>Datos personales (Ley 1581)</h3>
@@ -1054,7 +1064,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.17 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.18 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
