@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.19</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.20</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -447,6 +447,17 @@
             <li>Con la estricta, «Efectivo fuera de caja» del Cuadre diario debería quedar en $0: <b>un valor distinto de cero es una señal de revisión</b>. Revisa: excepciones, ventas de antes del cambio, equipos sin actualizar o sin conexión, y cobros de meseros pendientes de entrega.</li>
           </ul>
           <div class="warn"><b>Es un control de la aplicación, no una garantía del servidor.</b> Un equipo con una versión anterior de la app no lo aplica hasta actualizarse. Un equipo sin conexión decide con la última caja que conoce: si cree que la caja sigue abierta pero ya se cerró, la venta llega como venta tardía de esa caja.</div>
+          <h3 id="caja-entregas">Cobros pendientes de entrega a caja (2.14.20)</h3>
+          <p>Cuando un mesero cobra en su equipo con <b>Cobro directo</b> y está activo <b>«Separar el cobro de la entrega»</b>, el efectivo queda <b>pendiente de entrega</b>: el cliente ya pagó, pero el dinero lo tiene el mesero y todavía no está en el cajón. Por eso no cuenta en ninguna caja hasta que el PC Main confirma que lo recibió.</p>
+          <figure><img src="img/entregas_pendientes.jpg" alt="Indicador de entregas pendientes y lista de cobros pendientes" /><figcaption>Indicador «Entregas pendientes» en la cabecera y Caja → Cobros pendientes de entrega a caja</figcaption></figure>
+          <ul>
+            <li><b>Indicador en la cabecera:</b> el <b>PC Main principal</b> muestra «Entregas pendientes: N · $X» mientras haya cobros por recibir. Se actualiza solo y <b>suena una vez</b> (el mismo sonido de las solicitudes de cobro) cuando llega una entrega nueva. Al abrir la app con entregas que ya existían no suena. En pantallas angostas (celular) muestra solo el ícono y el número. Al tocarlo lleva a <span class="btnname">Caja → Cobros pendientes de entrega a caja</span>. Desaparece cuando no queda ninguna. Es solo informativo: no cambia la caja.</li>
+            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal.</li>
+            <li><b>La lista</b> muestra la mesa, el mesero, el valor, la <b>fecha de la venta</b> y el equipo. Si la venta es de un día anterior, aparece la marca <b>«venta de otro día»</b>.</li>
+            <li><span class="btnname">Confirmar entrega</span> (o <span class="btnname">Confirmar entrega de todo</span>) registra que recibiste el efectivo. Necesita la caja abierta.</li>
+            <li><b>¿A qué caja entra?</b> A la caja que esté <b>abierta en el momento de confirmar</b>, aunque la venta sea de otro día. Por eso una venta de ayer confirmada hoy suma en la caja de hoy.</li>
+          </ul>
+          <div class="tip"><b>Cuadre diario:</b> mientras no se confirmen, estos cobros cuentan como «Efectivo fuera de caja». El aviso «Ventas en efectivo sin caja abierta» agrega «de las cuales, pendientes de entrega: N · $Y», y el Excel del cuadre trae al final la columna <b>«De las cuales, pendiente de entrega»</b>. «Efectivo en caja» más «Efectivo fuera de caja» sigue sumando el efectivo total, y la columna «Caja» de las ventas sigue diciendo «Sin caja».</div>
           <h3>Cerrar caja</h3>
           <div class="two">
             <figure><img src="img/cerrar_caja.jpg" alt="Cerrar caja" /><figcaption>Cierre con conteo de efectivo</figcaption></figure>
@@ -454,8 +465,20 @@
           </div>
           <ol>
             <li><span class="btnname">Cerrar caja</span> (con contraseña).</li>
-            <li><b>Si algún equipo no ha terminado de enviar</b>, aparece <b>Esperar sincronización</b> con el estado de cada equipo y cuántas ventas le faltan por enviar. Se revisa sola y pasa al cierre en cuanto todo llega. Si no puedes esperar, <span class="btnname">Cerrar con advertencias</span>: las ventas que lleguen después quedan como <b>ventas tardías</b> para conciliar, y el cierre queda marcado.</li>
-            <li><b>Cuenta todo el efectivo del cajón, incluida la base.</b> Puedes contar por denominaciones. Si el valor que escribes se parece al efectivo <i>sin</i> la base, la app pregunta <b>«¿Olvidaste sumar la base?»</b>: <span class="btnname">Sumar la base</span> la agrega; <span class="btnname">Está bien así</span> deja el valor (queda registrado).</li>
+            <li><b>Si algún equipo no ha terminado de enviar, o hay entregas pendientes</b>, aparece <b>Esperar sincronización</b> con el estado de cada equipo y el recuadro <b>«ANTES DE CERRAR LA CAJA»</b>, que separa dos cosas distintas:
+              <ul>
+                <li><b>Ventas de este equipo aún no confirmadas por Firebase</b>: solo aparece si las hay. Si cierras igual, las ventas que lleguen después conservan esta caja y quedan como <b>ventas tardías</b> para conciliar.</li>
+                <li><b>Entregas pendientes: N por $X</b>, con el equipo de cada una. Ese dinero lo tienen los meseros y <b>no está en esta caja</b>. Entrará en la caja que esté abierta cuando se confirme la entrega.</li>
+              </ul>
+              La ventana se revisa sola y pasa al cierre en cuanto todo llega. Si no puedes esperar, <span class="btnname">Cerrar con advertencias</span>: el cierre queda marcado. Antes de cerrar con entregas pendientes, lo mejor es recibir el dinero y confirmarlas en <a href="#caja-entregas">Cobros pendientes de entrega a caja</a>. Si cierras igual, quedan pendientes y se confirman después en la caja nueva.</li>
+            <li><b>Estado de los equipos:</b> «Conectado», «Con operaciones pendientes» (cuenta operaciones, no solo ventas), «Desconectado» o «Estado desconocido». Un equipo <b>«Desconectado» con un reporte de hace menos de 30 minutos, sin operaciones ni entregas pendientes</b> es solo informativo: no obliga a esperar ni a confirmar, aunque sigue apareciendo en las advertencias del cierre. Si su último reporte es más viejo o tenía algo pendiente, sí pide confirmación.</li>
+            <li><b>Cuenta todo el efectivo del cajón, incluida la base.</b> Puedes contar por denominaciones. Si el valor que escribes parece incompleto, la app avisa según el caso:
+              <ul>
+                <li><b>«¿Olvidaste sumar la base?»</b>: se parece al efectivo sin la base. <span class="btnname">Sumar la base</span> la agrega.</li>
+                <li><b>«¿Olvidaste sumar los abonos?»</b>: se parece al efectivo sin los abonos de cartera en efectivo. <span class="btnname">Sumar los abonos</span> los agrega.</li>
+                <li><b>«¿Olvidaste sumar la base y los abonos?»</b>: parece que contaste solo las ventas en efectivo. <span class="btnname">Sumar la base y los abonos</span> agrega las dos cosas.</li>
+              </ul>
+              <span class="btnname">Está bien así</span> deja el valor que escribiste (queda registrado). El aviso no cambia el esperado ni la diferencia: solo te ayuda a no olvidar una parte del conteo.</li>
             <li><b>Datáfono y transferencias</b> vienen <b>llenos con lo registrado en las ventas</b>. Compáralos con el cierre del datáfono y con tus cuentas, y corrígelos si no coinciden: la app muestra la diferencia.</li>
           <li>Revisa esperado, contado y diferencia; si es grande, escribe una observación.</li>
           <div class="warn"><b>Diferencia grande al cerrar:</b> si la diferencia entre lo contado y lo esperado llega al monto de <b>«Observación obligatoria si la diferencia de caja es de»</b> (Ajustes → Seguridad y operación; viene en $5.000), la app no deja cerrar hasta que escribas una observación. La diferencia queda registrada en el cierre.</div>
@@ -475,6 +498,10 @@
           <div class="two">
             <figure><img src="img/cierre_base.jpg" alt="¿Olvidaste sumar la base?" /><figcaption>«¿Olvidaste sumar la base?» y datáfono y transferencias prellenados</figcaption></figure>
             <figure><img src="img/esperar_sync.jpg" alt="Esperar sincronización" /><figcaption>Esperar sincronización: el estado de cada equipo antes de cerrar</figcaption></figure>
+          </div>
+          <div class="two">
+            <figure><img src="img/cierre_entregas.jpg" alt="Antes de cerrar la caja: entregas pendientes" /><figcaption>«ANTES DE CERRAR LA CAJA» con entregas pendientes: ese dinero no está en esta caja</figcaption></figure>
+            <figure><img src="img/cierre_base_abonos.jpg" alt="¿Olvidaste sumar la base y los abonos?" /><figcaption>«¿Olvidaste sumar la base y los abonos?»: se contaron solo las ventas en efectivo</figcaption></figure>
           </div>
           <h3>Cierre rápido y recordatorio (opcionales)</h3>
           <p>En <span class="btnname">Caja → Configuración de caja</span>, el administrador (con contraseña) puede:</p>
@@ -1068,7 +1095,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.19 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.20 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
