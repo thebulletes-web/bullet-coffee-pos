@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.5</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.15</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -321,7 +321,15 @@
             <figure><img src="img/m_venta.jpg" alt="Venta en el celular" /><figcaption>Productos en el celular</figcaption></figure>
             <figure><img src="img/m_carrito.jpg" alt="Orden y cobro en el celular" /><figcaption>Orden y cobro en el celular</figcaption></figure>
           </div>
-          <div class="tip">Para vender hace falta una <b>caja abierta</b>. Si los turnos son obligatorios, también un <b>turno abierto</b>. Si el equipo no tiene «Cobro directo», el botón envía una <b>solicitud de cobro</b> al PC Main.</div>
+          <div class="tip">Abre la caja antes de vender (ver <a href="#caja">Caja</a>). Si está cerrada, la app avisa «La caja está cerrada» pero deja vender: esa venta queda <b>sin caja</b> y no entra en ningún cierre. Si los turnos son obligatorios, hace falta un <b>turno abierto</b>. Si el equipo no tiene «Cobro directo», el botón envía una <b>solicitud de cobro</b> al PC Main.</div>
+          <h3 id="montos">Cómo escribir los valores en pesos</h3>
+          <p>Los campos de dinero (efectivo recibido, propina, base, conteo del cierre, movimientos, abonos, cupos, precios y costos) entienden <b>578000</b>, <b>578.000</b>, <b>578,000</b>, <b>$ 578.000</b> y <b>1'250.000</b>: todos son el mismo valor. Mientras escribes, la app pone los puntos de miles (578.000). Se escribe en pesos enteros, sin centavos.</p>
+          <ul>
+            <li>Si el valor no se entiende, el campo se marca en rojo con el motivo y no se guarda nada hasta corregirlo: puntos y comas mezclados (1.250,000), grupos que no son de tres cifras (578.5), un cero al inicio (0578), negativos o letras. La app no adivina.</li>
+            <li>Pegar un valor funciona igual: «578,000» queda 578.000.</li>
+            <li>En el teclado numérico del PC, la tecla del punto (o de la coma) sirve como separador de miles.</li>
+            <li>Las cantidades de inventario (por ejemplo 1,5 kg) siguen aceptando decimales.</li>
+          </ul>
           <h3 id="descuento">Descuento a la venta</h3>
           <p>En el PC Main, con productos en la orden, pulsa <span class="btnname">Descuento</span>: escribe un porcentaje entero de 1 a 100 (o toca 5, 10, 15, 20, 50 o 100 %) y, si quieres, un motivo. Con <b>100 %</b> (cortesía) el motivo es obligatorio. Para quitarlo, vuelve a abrirlo y pulsa <span class="btnname">Quitar descuento</span>.</p>
           <div class="phones">
@@ -391,6 +399,7 @@
             <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre. Los abonos de clientes y las entregas a caja sí exigen la caja abierta.</li>
             <li><b>Movimientos de caja:</b> ingresos y salidas con motivo, con contraseña.</li>
             <li><span class="btnname">Arqueo parcial</span>: cuenta el efectivo sin cerrar.</li>
+            <li><b>Efectivo fuera de caja:</b> el efectivo de ventas hechas con la caja cerrada no está en el cajón de ninguna caja. El Cuadre diario lo muestra aparte.</li>
             <li><span class="btnname">Corte X</span>: imprime el estado actual sin cerrar.</li>
           </ul>
           <h3 id="caja-modulo">Usar o no la Caja (módulo Caja)</h3>
@@ -450,7 +459,7 @@
           </ul>
           <figure><img src="img/config_caja.jpg" alt="Configuración de caja" /><figcaption>Cierre rápido y recordatorio de cierre</figcaption></figure>
           <p>Nada de esto cambia los cálculos: el esperado y las diferencias se calculan igual que siempre, y los cierres anteriores se ven como antes.</p>
-          <div class="tip"><b>Cuadre diario:</b> resumen del día con ventas, anuladas, ingresos y salidas, y cierres. Se imprime y se exporta a Excel. Si una venta hecha sin internet llega después del cierre, aparece como <b>venta tardía</b> para <span class="btnname">Registrar conciliación</span>.</div>
+          <div class="tip"><b>Cuadre diario:</b> resumen del día con ventas, anuladas, ingresos y salidas, y cierres. Se imprime y se exporta a Excel. El efectivo se separa en <b>«Efectivo en caja»</b> (ventas con caja abierta) y <b>«Efectivo fuera de caja»</b> (ventas sin caja); si ese día se abrió alguna caja, aparece además el aviso «Ventas en efectivo sin caja abierta» con el valor y el número de ventas ($0 si no hubo). Cada caja se identifica con un código corto de 8 caracteres. Si una venta hecha sin internet llega después del cierre, aparece como <b>venta tardía</b> para <span class="btnname">Registrar conciliación</span>.</div>
         </section>
 
         <section class="sec" id="historial">
@@ -460,6 +469,7 @@
             <li><span class="btnname">Comprobante</span>: reimprimir o compartir.</li>
             <li><span class="btnname">Anular</span> (PC Main): con motivo; la venta queda marcada y deja de sumar. Si descontó inventario, se devuelve.</li>
             <li><span class="btnname">Corregir pago</span> (PC Main): cambia el medio de pago, con registro.</li>
+            <li><b>Columna «Caja» en el Excel de ventas</b> (y en «Ventas por dispositivo»): el código corto de la caja de cada venta, o <b>«Sin caja»</b>. Un cobro de mesero que todavía no se entrega a caja figura «Sin caja» hasta que se confirma la entrega; entonces toma la caja que lo recibió.</li>
             <li><b>Archivar mes</b> y <b>Exportar Excel</b>. El respaldo JSON y «Restaurar» están en <span class="btnname">Ajustes → Datos y respaldos</span> (desde la 2.11.2). Haz un respaldo cada semana.</li>
           </ul>
         </section>
@@ -977,7 +987,7 @@
         <section class="sec" id="faq">
           <h2><span class="n">18</span> Preguntas frecuentes</h2>
           <details class="faq"><summary>«Este equipo aún no está autorizado»</summary><p>El equipo muestra un código de 8 letras. En el PC Main, Ajustes → Dispositivos, escribe ese código en «Agregar un dispositivo nuevo» y autorízalo. El equipo debe tener internet. Si la solicitud tiene más de 48 horas, se borra sola: vuelve a abrir la app en el equipo para pedir acceso otra vez.</p></details>
-          <details class="faq"><summary>No me deja vender</summary><p>Revisa que haya caja abierta, que tengas turno (si es obligatorio) y que la licencia esté vigente. El mensaje en pantalla dice qué falta.</p></details>
+          <details class="faq"><summary>No me deja vender</summary><p>Revisa que tengas turno (si es obligatorio) y que la licencia esté vigente. La caja cerrada no impide vender (la venta queda sin caja). El mensaje en pantalla dice qué falta.</p></details>
           <details class="faq"><summary>Desaparecieron las mesas, las propinas o las recetas</summary><p>El PC Main apagó ese módulo o tu plan no lo incluye. Mira Ajustes → Negocio → «Tipo de negocio y módulos». Los datos no se borraron: al encender el módulo vuelven a aparecer.</p></details>
           <details class="faq"><summary>«Este equipo no cobra directamente y las solicitudes de cobro están apagadas»</summary><p>El equipo no tiene «Cobro directo» y el módulo Solicitudes de cobro está apagado. En el PC Main: dale «Cobro directo» en Ajustes → Equipos y personal, o enciende Solicitudes de cobro.</p></details>
           <details class="faq"><summary>Olvidé mi PIN del PC Main</summary><p>En la pantalla de bloqueo toca «Olvidé mi PIN», escribe la contraseña administrativa y crea un PIN nuevo. Si olvidaste también la contraseña, contacta a soporte.</p></details>
@@ -1019,7 +1029,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.5 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.15 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
