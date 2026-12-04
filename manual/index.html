@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.18</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.19</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -378,6 +378,10 @@
             <li><span class="btnname">Venta rápida</span>: vuelve a la venta de mostrador.</li>
             <li><span class="btnname">Anular cuenta</span>: solo el PC Main, con contraseña y motivo.</li>
           </ol>
+          <div class="two">
+            <figure><img src="img/mesa_abono.jpg" alt="Ventana de abono parcial de una mesa, sin el medio Fiado" /><figcaption>Abono parcial: solo medios que reciben dinero (sin «Fiado»)</figcaption></figure>
+            <figure><img src="img/mesa_cobro_fiado.jpg" alt="Ventana Cobro con fiado de una mesa" /><figcaption>Cobro de mesa con fiado: «Se fía $X a &lt;cliente&gt;…»</figcaption></figure>
+          </div>
           <div class="tip"><b>Caja estricta</b> (ver <a href="#caja-politica">Política de caja</a>): con la caja cerrada, el cobro final y los abonos parciales <b>en efectivo</b> se detienen con el aviso «Caja cerrada» y las opciones <span class="btnname">Abrir caja</span> o <span class="btnname">Cobrar sin caja (excepción)</span>. La mesa no se traba: sigue con su cobro iniciado, y puedes abrir la caja, cobrar con otro medio o cancelar el cobro.</div>
         </section>
 
@@ -771,8 +775,8 @@
             <li><span class="btnname">Registrar abono</span>: valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas.</li>
             <li><b>Con la caja cerrada (cambio de la 2.14.17):</b> por Nequi, Daviplata, tarjeta o transferencia el abono se registra desde cualquier equipo y queda <b>sin caja</b> (no entra a ningún cierre). En <b>efectivo</b> necesita la caja abierta; con la política estricta, un PC Main puede usar la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). Antes, con la caja cerrada no se recibía ningún abono.</li>
             <li>Si el abono es mayor que la deuda, la app pregunta si se deja como <b>saldo a favor</b>, que se descuenta de lo próximo que se le fíe. Si el cliente no debe nada, la ventana se llama <b>«Anticipo / saldo a favor»</b>.</li>
-            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo. Si deja al cliente por encima de su cupo, la app lo avisa sin bloquearla (el cliente queda en rojo); la importación también avisa cuántos clientes nuevos quedan sobre su cupo.</li>
-            <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo. <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
+            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. La fecha puede ser <b>hoy, a cualquier hora</b>, o un día pasado; una fecha futura se rechaza («Revisa la fecha»). «Hoy» es el día del reloj de este equipo (2.14.19). No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo. Si deja al cliente por encima de su cupo, la app lo avisa sin bloquearla (el cliente queda en rojo); la importación también avisa cuántos clientes nuevos quedan sobre su cupo.</li>
+            <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo (la de hoy vale a cualquier hora; una fecha futura sale como «Fecha inválida»). <b>Escribe las fechas como AAAA-MM-DD</b> (por ejemplo, 2026-11-01): en un archivo CSV, DD/MM/AAAA puede leerse como mes/día (04/12/2026 quedaría como 12 de abril), y la vista previa no muestra la fecha leída. La plantilla trae estas indicaciones en la hoja «Instrucciones». <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
             <li><span class="btnname">Comprobante</span> del abono: impreso o por WhatsApp, con el saldo que queda.</li>
             <li><b>Anular un abono</b>: PC Main con permiso, motivo y contraseña. El saldo vuelve y queda en la auditoría.</li>
             <li><span class="btnname">Estado de cuenta por WhatsApp</span>: abre WhatsApp con el saldo, los últimos movimientos y el saludo del negocio. En los equipos que no ven el celular, eliges el contacto en WhatsApp.</li>
@@ -1064,7 +1068,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.18 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.19 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
