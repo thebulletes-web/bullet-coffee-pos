@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.16</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.17</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -321,7 +321,7 @@
             <figure><img src="img/m_venta.jpg" alt="Venta en el celular" /><figcaption>Productos en el celular</figcaption></figure>
             <figure><img src="img/m_carrito.jpg" alt="Orden y cobro en el celular" /><figcaption>Orden y cobro en el celular</figcaption></figure>
           </div>
-          <div class="tip">Abre la caja antes de vender (ver <a href="#caja">Caja</a>). Si está cerrada, la app avisa «La caja está cerrada» pero deja vender: esa venta queda <b>sin caja</b> y no entra en ningún cierre. Si los turnos son obligatorios, hace falta un <b>turno abierto</b>. Si el equipo no tiene «Cobro directo», el botón envía una <b>solicitud de cobro</b> al PC Main.</div>
+          <div class="tip">Abre la caja antes de vender (ver <a href="#caja">Caja</a>). Si está cerrada, la app avisa «La caja está cerrada» pero deja vender: esa venta queda <b>sin caja</b> y no entra en ningún cierre. Con la política de caja <b>estricta</b> (ver <a href="#caja-politica">Política de caja</a>), el <b>efectivo</b> no se cobra con la caja cerrada; los demás medios sí. Si los turnos son obligatorios, hace falta un <b>turno abierto</b>. Si el equipo no tiene «Cobro directo», el botón envía una <b>solicitud de cobro</b> al PC Main.</div>
           <h3 id="montos">Cómo escribir los valores en pesos</h3>
           <p>Los campos de dinero (efectivo recibido, propina, base, conteo del cierre, movimientos, abonos, cupos, precios y costos) entienden <b>578000</b>, <b>578.000</b>, <b>578,000</b>, <b>$ 578.000</b> y <b>1'250.000</b>: todos son el mismo valor. Mientras escribes, la app pone los puntos de miles (578.000). Se escribe en pesos enteros, sin centavos.</p>
           <ul>
@@ -378,6 +378,7 @@
             <li><span class="btnname">Venta rápida</span>: vuelve a la venta de mostrador.</li>
             <li><span class="btnname">Anular cuenta</span>: solo el PC Main, con contraseña y motivo.</li>
           </ol>
+          <div class="tip"><b>Caja estricta</b> (ver <a href="#caja-politica">Política de caja</a>): con la caja cerrada, el cobro final y los abonos parciales <b>en efectivo</b> se detienen con el aviso «Caja cerrada» y las opciones <span class="btnname">Abrir caja</span> o <span class="btnname">Cobrar sin caja (excepción)</span>. La mesa no se traba: sigue con su cobro iniciado, y puedes abrir la caja, cobrar con otro medio o cancelar el cobro.</div>
         </section>
 
         <section class="sec" id="solicitudes">
@@ -388,6 +389,8 @@
             <li>El PC Main ve <span class="btnname">Ver solicitudes</span>, la carga y cobra, o la <b>rechaza</b> con un motivo.</li>
             <li>La venta queda a nombre del mesero, cobrada por el PC Main.</li>
           </ol>
+          <p><b>Con la caja cerrada:</b> con la política <b>flexible</b>, al aceptar la solicitud la app pregunta si cobrar de todas formas (la venta queda sin caja). Con la <b>estricta</b>, aceptar no pregunta nada: al cobrar en <b>efectivo</b> aparece el aviso «Caja cerrada» con <span class="btnname">Abrir caja</span> o la excepción <span class="btnname">Cobrar sin caja</span>. Por otros medios se cobra normalmente.</p>
+          <p>Una tablet <b>con</b> «Cobro directo» y la caja estricta cerrada no cobra en efectivo: la app ofrece <span class="btnname">Enviar solicitud al PC Main</span> (si las solicitudes están encendidas), y el PC Main la cobra al abrir la caja o con la excepción.</p>
         </section>
 
         <section class="sec" id="caja">
@@ -396,7 +399,7 @@
           <figure><img src="img/caja.jpg" alt="Control de caja" /><figcaption>Control de caja: base, efectivo esperado, cobrado por medio de pago y cuadre en vivo</figcaption></figure>
           <h3>Durante el día</h3>
           <ul>
-            <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre. Los abonos de clientes y las entregas a caja sí exigen la caja abierta.</li>
+            <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre (con la política estricta, el efectivo no se cobra: ver <a href="#caja-politica">Política de caja</a>). Los <b>abonos de clientes en efectivo</b> y las entregas a caja sí exigen la caja abierta; los abonos por otros medios se registran sin caja (2.14.17).</li>
             <li><b>Movimientos de caja:</b> ingresos y salidas con motivo, con contraseña.</li>
             <li><span class="btnname">Arqueo parcial</span>: cuenta el efectivo sin cerrar.</li>
             <li><b>Efectivo fuera de caja:</b> el efectivo de ventas hechas con la caja cerrada no está en el cajón de ninguna caja. El Cuadre diario lo muestra aparte.</li>
@@ -419,9 +422,27 @@
                 <li>si otro equipo tenía operaciones de caja sin enviar, quedan guardadas en ese equipo y no se envían mientras la Caja esté apagada.</li>
               </ul>
             </li>
-            <li><b>Para volver a usarla:</b> se marca otra vez la casilla en Ajustes. Desde ese momento hay que abrir la caja con la base del día. Las ventas hechas con la Caja apagada no entran en ninguna caja. Con la caja cerrada, la app avisa en Venta y, al aceptar una solicitud de cobro, pregunta si cobrar de todas formas: esa venta queda sin caja.</li>
+            <li><b>Para volver a usarla:</b> se marca otra vez la casilla en Ajustes. Desde ese momento hay que abrir la caja con la base del día. Las ventas hechas con la Caja apagada no entran en ninguna caja. Vuelve con la política <b>flexible</b>. Con la caja cerrada, la app avisa en Venta y, al aceptar una solicitud de cobro, pregunta si cobrar de todas formas: esa venta queda sin caja.</li>
           </ul>
           <div class="warn">Apágala solo si el negocio no usa meseros con turnos ni entregas a caja, y si aceptas no controlar el efectivo con un cierre. En cafeterías, restaurantes y negocios con varios vendedores, déjala encendida.</div>
+          <h3 id="caja-politica">Política de caja: Sin Caja, flexible o estricta (2.14.17)</h3>
+          <ul>
+            <li><b>Dónde:</b> <span class="btnname">Caja → Configuración de caja → Política de caja</span>. Tres opciones:
+              <ul>
+                <li><b>Sin Caja:</b> apaga el módulo Caja (lo mismo que quitar la casilla de Ajustes).</li>
+                <li><b>Con Caja, flexible</b> (la de siempre; los negocios que ya usaban la app quedan así): con la caja cerrada se puede vender; la venta queda <b>«Sin caja»</b>.</li>
+                <li><b>Con Caja, estricta:</b> con la caja cerrada <b>no se cobra en efectivo</b>: ni ventas, ni cobros de mesa, ni abonos parciales de mesa, ni solicitudes de cobro, ni abonos de clientes. <b>Nequi, Daviplata, tarjeta, transferencia y fiado nunca se bloquean.</b> Un pago dividido con una parte en efectivo también se detiene, y la app ofrece <b>pagar todo con el otro medio</b>.</li>
+              </ul>
+            </li>
+            <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja, la contraseña y conexión. El cambio queda en la auditoría («política de caja»). Para volver a encender la Caja después de «Sin Caja» se usa la casilla de Ajustes.</li>
+            <li><b>Al elegir «estricta»</b> la app advierte: <b>si el PC Main principal no está disponible, el efectivo solo se podrá cobrar con la excepción</b> (solo él abre la caja).</li>
+            <li><b>Con la caja cerrada, en el PC Main</b> aparece la ventana «Caja cerrada» con <span class="btnname">Abrir caja</span> (en el Main principal) y <span class="btnname">Cobrar sin caja (excepción)</span>.</li>
+            <li><b>Excepción «Cobrar sin caja»:</b> solo en un PC Main: el Main principal o <b>un segundo PC Main</b>, que también la puede autorizar con la contraseña (no necesita el permiso de Caja). Pide la <b>contraseña administrativa</b> y un <b>motivo</b> (no puede quedar vacío). La venta queda <b>«Sin caja»</b>: aparece en la columna «Caja» del Excel y en «Efectivo fuera de caja» del Cuadre diario. La auditoría registra <b>«Cobro en efectivo sin caja (excepción)»</b> con la venta, el efectivo y el motivo.</li>
+            <li><b>En una tablet</b> no hay excepción ni «Abrir caja»: el aviso dice que no se puede cobrar en efectivo hasta que el PC Main abra la caja. Puede cobrar con otro medio o <b>enviar la solicitud al PC Main</b>.</li>
+            <li><b>Abono parcial de mesa con la excepción:</b> el efectivo se suma a la venta final de la mesa y <b>cuenta en la caja donde se cierra la mesa</b>. Si la mesa se cobra después con la caja abierta, todo entra a esa caja; la auditoría conserva el registro de la excepción.</li>
+            <li>Con la estricta, «Efectivo fuera de caja» del Cuadre diario debería quedar en $0: <b>un valor distinto de cero es una señal de revisión</b>. Revisa: excepciones, ventas de antes del cambio, equipos sin actualizar o sin conexión, y cobros de meseros pendientes de entrega.</li>
+          </ul>
+          <div class="warn"><b>Es un control de la aplicación, no una garantía del servidor.</b> Un equipo con una versión anterior de la app no lo aplica hasta actualizarse. Un equipo sin conexión decide con la última caja que conoce: si cree que la caja sigue abierta pero ya se cerró, la venta llega como venta tardía de esa caja.</div>
           <h3>Cerrar caja</h3>
           <div class="two">
             <figure><img src="img/cerrar_caja.jpg" alt="Cerrar caja" /><figcaption>Cierre con conteo de efectivo</figcaption></figure>
@@ -737,7 +758,8 @@
           <h3>Ficha del cliente y abonos</h3>
           <ul>
             <li>La ficha muestra el saldo con su color, la última compra («hace 12 días»), el último abono, el total comprado, el cupo usado y el disponible, y el historial de compras (con sus productos) y abonos.</li>
-            <li><span class="btnname">Registrar abono</span>: valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas. Necesita la caja abierta.</li>
+            <li><span class="btnname">Registrar abono</span>: valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas.</li>
+            <li><b>Con la caja cerrada (cambio de la 2.14.17):</b> por Nequi, Daviplata, tarjeta o transferencia el abono se registra desde cualquier equipo y queda <b>sin caja</b> (no entra a ningún cierre). En <b>efectivo</b> necesita la caja abierta; con la política estricta, un PC Main puede usar la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). Antes, con la caja cerrada no se recibía ningún abono.</li>
             <li>Si el abono es mayor que la deuda, la app pregunta si se deja como <b>saldo a favor</b>, que se descuenta de lo próximo que se le fíe. Si el cliente no debe nada, la ventana se llama <b>«Anticipo / saldo a favor»</b>.</li>
             <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo.</li>
             <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo. <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
@@ -988,7 +1010,7 @@
         <section class="sec" id="faq">
           <h2><span class="n">18</span> Preguntas frecuentes</h2>
           <details class="faq"><summary>«Este equipo aún no está autorizado»</summary><p>El equipo muestra un código de 8 letras. En el PC Main, Ajustes → Dispositivos, escribe ese código en «Agregar un dispositivo nuevo» y autorízalo. El equipo debe tener internet. Si la solicitud tiene más de 48 horas, se borra sola: vuelve a abrir la app en el equipo para pedir acceso otra vez.</p></details>
-          <details class="faq"><summary>No me deja vender</summary><p>Revisa que tengas turno (si es obligatorio) y que la licencia esté vigente. La caja cerrada no impide vender (la venta queda sin caja). El mensaje en pantalla dice qué falta.</p></details>
+          <details class="faq"><summary>No me deja vender</summary><p>Revisa que tengas turno (si es obligatorio) y que la licencia esté vigente. La caja cerrada no impide vender (la venta queda sin caja), salvo el <b>efectivo</b> con la política estricta: abre la caja, cobra con otro medio o, en un PC Main, usa la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). El mensaje en pantalla dice qué falta.</p></details>
           <details class="faq"><summary>Desaparecieron las mesas, las propinas o las recetas</summary><p>El PC Main apagó ese módulo o tu plan no lo incluye. Mira Ajustes → Negocio → «Tipo de negocio y módulos». Los datos no se borraron: al encender el módulo vuelven a aparecer.</p></details>
           <details class="faq"><summary>«Este equipo no cobra directamente y las solicitudes de cobro están apagadas»</summary><p>El equipo no tiene «Cobro directo» y el módulo Solicitudes de cobro está apagado. En el PC Main: dale «Cobro directo» en Ajustes → Equipos y personal, o enciende Solicitudes de cobro.</p></details>
           <details class="faq"><summary>Olvidé mi PIN del PC Main</summary><p>En la pantalla de bloqueo toca «Olvidé mi PIN», escribe la contraseña administrativa y crea un PIN nuevo. Si olvidaste también la contraseña, contacta a soporte.</p></details>
@@ -1019,6 +1041,8 @@
             <tr><td><b>Contraseña administrativa</b></td><td>Clave del negocio para las acciones delicadas.</td></tr>
             <tr><td><b>Turno</b></td><td>Periodo de trabajo de una persona en un equipo.</td></tr>
             <tr><td><b>Base</b></td><td>Efectivo con que se abre la caja.</td></tr>
+            <tr><td><b>Política de caja</b></td><td>Sin Caja, flexible (se vende con la caja cerrada) o estricta (el efectivo exige la caja abierta).</td></tr>
+            <tr><td><b>Cobrar sin caja (excepción)</b></td><td>Con la caja estricta cerrada, cobro en efectivo autorizado en un PC Main con contraseña y motivo; queda en la auditoría y la venta queda «Sin caja».</td></tr>
             <tr><td><b>Corte X</b></td><td>Estado de la caja sin cerrarla.</td></tr>
             <tr><td><b>Reporte Z</b></td><td>Cierre de caja impreso.</td></tr>
             <tr><td><b>Arqueo</b></td><td>Conteo del efectivo para compararlo con lo esperado.</td></tr>
@@ -1030,7 +1054,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.16 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.17 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
