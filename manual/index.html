@@ -173,7 +173,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.24</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.15.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -228,7 +228,7 @@
           <h3>2.4 Segundo PC Main (opcional)</h3>
           <ol>
             <li>Autorízalo como equipo normal.</li>
-            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Primero eliges <b>qué podrá hacer</b> (2.14.21): <span class="btnname">Solo operación</span> (recomendado, viene elegido), <span class="btnname">Administrador</span> o <span class="btnname">Todo permitido</span>. Luego sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
+            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Primero eliges <b>qué podrá hacer</b> (2.14.21): <span class="btnname">Solo operación</span> (recomendado, viene elegido), <span class="btnname">Administrador</span> o <span class="btnname">Todo permitido</span>. Ninguno incluye <b>«Caja compartida»</b>, que se marca aparte (2.15.0, ver <a href="#caja-compartida">Caja compartida</a>). Luego sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
             <li>En el otro equipo, toca el indicador de sincronización de arriba → <span class="btnname">Vincular como segundo PC Main</span>, escribe el código y pulsa Vincular. En cuanto el PC Main principal lo ve, le aplica el nivel que elegiste y avisa «Nuevo PC Main vinculado con el nivel…».</li>
             <li><b>Permisos (2.7.0):</b> el primer PC Main es el <b>Main principal (dueño)</b>. En Ajustes → Equipos y personal abre <span class="btnname">Permisos de …</span>, elige qué puede hacer el segundo (o usa <span class="btnname">Administrador (recomendado)</span>) y pulsa <span class="btnname">Guardar permisos</span>. Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
           </ol>
@@ -245,7 +245,7 @@
             <tr><td>Productos</td><td>Catálogo y precios</td><td>PC Main</td></tr>
             <tr><td>Inventario</td><td>Materia prima, recetas y costos</td><td>PC Main</td></tr>
             <tr><td>Historial</td><td>Ventas, anulaciones y archivos</td><td>Todos (el secundario ve solo las suyas)</td></tr>
-            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>Main principal (el segundo PC Main no la ve ni la opera)</td></tr>
+            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>Main principal y, desde la 2.15.0, el segundo PC Main con «Caja compartida» (sin ese permiso no la ve)</td></tr>
             <tr><td>Ajustes</td><td>Negocio, equipos, personal y seguridad</td><td>PC Main</td></tr>
           </table></div>
           <h3>Indicadores de arriba</h3>
@@ -414,7 +414,7 @@
           <p>Hay negocios que trabajan sin abrir ni cerrar caja, por ejemplo una tienda pequeña atendida por su dueño. Para ellos, la Caja se puede apagar.</p>
           <ul>
             <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación → tarjeta Caja</span>, casilla <b>«Activar el módulo Caja»</b> (2.14.23: tiene su propia tarjeta). Se guarda al instante.</li>
-            <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja. Pide la contraseña. Si el negocio sincroniza con la nube, necesita conexión; en modo local no. En el segundo PC Main la casilla se ve, pero no se puede cambiar. El cambio queda en la auditoría.</li>
+            <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja. Pide la contraseña. Si el negocio sincroniza con la nube, necesita conexión; en modo local no. En el segundo PC Main la casilla se ve, pero no se puede cambiar, aunque tenga «Caja compartida». El cambio queda en la auditoría.</li>
             <li><b>Cuándo no se puede apagar:</b> con una caja abierta en el negocio, o con operaciones de caja todavía sin sincronizar. Primero se cierra la caja y se espera a que todo se envíe.</li>
             <li><b>Con la Caja apagada:</b>
               <ul>
@@ -441,25 +441,42 @@
               </ul>
             </li>
             <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja, la contraseña y conexión. El cambio queda en la auditoría («política de caja»). Para volver a encender la Caja después de «Sin Caja» se usa la casilla de Ajustes.</li>
-            <li><b>Al elegir «estricta»</b> la app advierte: <b>si el PC Main principal no está disponible, el efectivo solo se podrá cobrar con la excepción</b> (solo él abre la caja).</li>
-            <li><b>Con la caja cerrada, en el PC Main</b> aparece la ventana «Caja cerrada» con <span class="btnname">Abrir caja</span> (en el Main principal) y <span class="btnname">Cobrar sin caja (excepción)</span>.</li>
+            <li><b>Al elegir «estricta»</b> la app advierte: <b>si el PC Main principal no está disponible, el efectivo solo se podrá cobrar con la excepción</b> (solo él abre la caja). Desde la 2.15.0, un segundo PC Main con «Caja compartida» también la abre (ver <a href="#caja-compartida">Caja compartida</a>).</li>
+            <li><b>Con la caja cerrada, en el PC Main</b> aparece la ventana «Caja cerrada» con <span class="btnname">Abrir caja</span> (en el Main principal o en el segundo con «Caja compartida») y <span class="btnname">Cobrar sin caja (excepción)</span>.</li>
             <li><b>Excepción «Cobrar sin caja»:</b> solo en un PC Main: el Main principal o <b>un segundo PC Main</b>, que también la puede autorizar con la contraseña (no necesita el permiso de Caja). Pide la <b>contraseña administrativa</b> y un <b>motivo</b> (no puede quedar vacío). La venta queda <b>«Sin caja»</b>: aparece en la columna «Caja» del Excel y en «Efectivo fuera de caja» del Cuadre diario. La auditoría registra <b>«Cobro en efectivo sin caja (excepción)»</b> con la venta, el efectivo y el motivo.</li>
             <li><b>En una tablet</b> no hay excepción ni «Abrir caja»: el aviso dice que no se puede cobrar en efectivo hasta que el PC Main abra la caja. Puede cobrar con otro medio o <b>enviar la solicitud al PC Main</b>.</li>
             <li><b>Abono parcial de mesa con la excepción:</b> el efectivo se suma a la venta final de la mesa y <b>cuenta en la caja donde se cierra la mesa</b>. Si la mesa se cobra después con la caja abierta, todo entra a esa caja; la auditoría conserva el registro de la excepción.</li>
             <li>Con la estricta, «Efectivo fuera de caja» del Cuadre diario debería quedar en $0: <b>un valor distinto de cero es una señal de revisión</b>. Revisa: excepciones, ventas de antes del cambio, equipos sin actualizar o sin conexión, y cobros de meseros pendientes de entrega.</li>
           </ul>
           <div class="warn"><b>Es un control de la aplicación, no una garantía del servidor.</b> Un equipo con una versión anterior de la app no lo aplica hasta actualizarse. Un equipo sin conexión decide con la última caja que conoce: si cree que la caja sigue abierta pero ya se cerró, la venta llega como venta tardía de esa caja.</div>
+          <h3 id="caja-compartida">Caja compartida: el segundo PC Main también opera la caja (2.15.0)</h3>
+          <p>Por defecto, la caja la opera solo el <b>Main principal</b>. Con el permiso <b>«Caja compartida»</b>, un segundo PC Main también la opera. Sigue siendo <b>una sola caja y una sola sesión</b>.</p>
+          <figure><img src="img/caja_compartida.jpg" alt="Permiso Caja compartida en Permisos del segundo PC Main" /><figcaption>Permiso «Caja compartida» marcado, con su aviso (datos de ejemplo)</figcaption></figure>
+          <ul>
+            <li><b>Qué puede hacer con el permiso:</b> abrir y cerrar la caja, registrar movimientos, arqueos parciales y correcciones, y confirmar entregas. Lo hace sobre la caja abierta, aunque la haya abierto el otro equipo, y también cierra la caja que abrió el otro.</li>
+            <li><b>Qué sigue siendo solo del principal:</b> la configuración de la caja: activar el módulo, la política, las propinas, el cierre rápido y el recordatorio.</li>
+            <li><b>Cómo se da:</b> en el <b>Main principal</b>, Ajustes → Equipos y personal → <span class="btnname">Permisos de …</span>, casilla <b>«Caja compartida»</b>, que viene sin marcar. Al marcarla aparece el aviso «Con Caja compartida, abrir y cerrar caja requiere conexión en todos los equipos». Al guardar, la app pregunta <b>«¿Ya publicaste las reglas 2.19 en este proyecto?»</b>, pide la contraseña y deja el cambio en la auditoría. Ningún nivel («Solo operación», «Administrador», «Todo permitido») la marca. El permiso «Caja» de versiones anteriores ya no existe y no la concede.</li>
+            <li><b>Siempre con internet en el segundo PC Main:</b> sin conexión no abre, no cierra, no registra movimientos, arqueos ni correcciones y no confirma entregas. Avisa «Sin conexión: este PC Main opera la caja compartida solo con internet. No se guardó nada…». Nada queda pendiente para después.</li>
+            <li><b>También en el principal:</b> mientras algún segundo PC Main tenga «Caja compartida», el principal <b>tampoco abre ni cierra sin conexión</b> (avisa «Sin conexión: con Caja compartida, abrir y cerrar caja requiere conexión en todos los equipos…»). Los movimientos y arqueos de una caja que abrió el propio principal sí se guardan sin conexión, como siempre. La tarjeta Caja de Ajustes lo explica.</li>
+            <li><b>Si las reglas de Firebase no están publicadas:</b> el segundo PC Main ve «Este negocio aún no tiene las reglas de Caja compartida publicadas. Pide al dueño que las publique.» y no se guarda nada.</li>
+            <li><b>Quién lo hizo:</b> la app toma la persona de «Personal y PIN» que entró con su PIN a ese PC Main, sin preguntar en cada movimiento. Guarda su nombre, su identificador y el equipo en la apertura, el cierre, los movimientos, los arqueos y las entregas. Las correcciones guardan el nombre y la auditoría guarda el identificador. El <b>Historial de cajas</b> muestra «Abrió: persona · equipo · Cerró: persona · equipo».</li>
+            <li><b>Si otro equipo ya cerró la caja</b> mientras contabas, el cierre no se guarda. La ventana de cierre queda abierta con tus valores y el aviso <b>«Ya la cerró [persona · equipo]; tu conteo no quedó guardado»</b>: anota tu conteo antes de cerrarla. La caja queda cerrada en tu equipo, como en el que la cerró. Si el cierre que reintentas es el tuyo (por ejemplo, un cierre guardado sin conexión antes de activar la Caja compartida), se da por bueno sin aviso.</li>
+            <li><b>Arqueos:</b> el cierre conserva los arqueos de los dos equipos.</li>
+            <li><b>Quitar el permiso o revocar al segundo PC Main con la caja abierta</b> está permitido: el principal cierra esa caja. Si el otro equipo tenía operaciones de caja guardadas, quedan en revisión en ese equipo.</li>
+          </ul>
+          <div class="warn"><b>Con equipos de versiones distintas:</b> un principal 2.14.x no muestra la casilla. Si el segundo PC Main ya tenía el permiso, un principal sin actualizar puede borrar al cerrar los arqueos del otro equipo: actualiza primero el principal.</div>
           <h3 id="caja-entregas">Cobros pendientes de entrega a caja (2.14.20)</h3>
           <p>Cuando un mesero cobra en su equipo con <b>Cobro directo</b> y está activo <b>«Separar el cobro de la entrega»</b>, el efectivo queda <b>pendiente de entrega</b>: el cliente ya pagó, pero el dinero lo tiene el mesero y todavía no está en el cajón. Por eso no cuenta en ninguna caja hasta que el PC Main confirma que lo recibió.</p>
           <figure><img src="img/entregas_pendientes.jpg" alt="Indicador de entregas pendientes y lista de cobros pendientes" /><figcaption>Indicador «Entregas pendientes» en la cabecera y Caja → Cobros pendientes de entrega a caja</figcaption></figure>
           <ul>
             <li><b>Indicador en la cabecera:</b> el <b>PC Main principal</b> muestra «Entregas pendientes: N · $X» mientras haya cobros por recibir. Se actualiza solo y <b>suena una vez</b> (el mismo sonido de las solicitudes de cobro) cuando llega una entrega nueva. Al abrir la app con entregas que ya existían no suena. En pantallas angostas (celular) muestra solo el ícono y el número. Al tocarlo lleva a <span class="btnname">Caja → Cobros pendientes de entrega a caja</span>. Desaparece cuando no queda ninguna. Es solo informativo: no cambia la caja.</li>
-            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal. Si el segundo PC Main llega a ver la tarjeta de entregas, dice <b>«Solo el PC Main principal confirma las entregas»</b> y no trae botones (2.14.23).</li>
+            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal o, desde la 2.15.0, en un segundo PC Main con «Caja compartida». Si un segundo PC Main sin ese permiso llega a ver la tarjeta de entregas, dice <b>«Solo el PC Main principal (o un PC Main con «Caja compartida») confirma las entregas»</b> y no trae botones.</li>
             <li><b>La lista</b> muestra la mesa, el mesero, el valor, la <b>fecha de la venta</b> y el equipo. Si la venta es de un día anterior, aparece la marca <b>«venta de otro día»</b>.</li>
             <li><span class="btnname">Confirmar entrega</span> (o <span class="btnname">Confirmar entrega de todo</span>) registra que recibiste el efectivo. Necesita la caja abierta.</li>
+            <li><b>Entrega incompleta (2.15.0, caja compartida):</b> cuando la entrega va directo al servidor (en el segundo PC Main con «Caja compartida», o en el principal con la caja de otro equipo), los cobros se envían de a dos. Si la conexión se corta a mitad, los ya enviados quedan confirmados y la tarjeta muestra <b>«Entrega incompleta: X de N cobro(s) … confirmados; faltan …»</b> con el motivo. Los que faltan siguen pendientes y no cuentan en la caja. Al confirmarlos de nuevo, con conexión, se completa la misma entrega <b>sin volver a escribir el valor recibido</b>; la diferencia de esa entrega cuenta una sola vez.</li>
             <li><b>¿A qué caja entra?</b> A la caja que esté <b>abierta en el momento de confirmar</b>, aunque la venta sea de otro día. Por eso una venta de ayer confirmada hoy suma en la caja de hoy.</li>
           </ul>
-          <figure><img src="img/entregas_segundo_main.jpg" alt="Tarjeta de entregas en el segundo PC Main" /><figcaption>En el segundo PC Main: el aviso y la lista, sin botones para confirmar (datos de ejemplo)</figcaption></figure>
+          <figure><img src="img/entregas_segundo_main.jpg" alt="Tarjeta de entregas en el segundo PC Main" /><figcaption>En un segundo PC Main sin «Caja compartida»: el aviso y la lista, sin botones para confirmar (datos de ejemplo)</figcaption></figure>
           <div class="tip"><b>Cuadre diario:</b> mientras no se confirmen, estos cobros cuentan como «Efectivo fuera de caja». El aviso «Ventas en efectivo sin caja abierta» agrega «de las cuales, pendientes de entrega: N · $Y», y el Excel del cuadre trae al final la columna <b>«De las cuales, pendiente de entrega»</b>. «Efectivo en caja» más «Efectivo fuera de caja» sigue sumando el efectivo total, y la columna «Caja» de las ventas sigue diciendo «Sin caja».</div>
           <h3>Cerrar caja</h3>
           <div class="two">
@@ -919,11 +936,11 @@
           <p>El primer PC Main es el <b>Main principal (dueño)</b>. Desde él se decide qué puede hacer el segundo, para que uno sea del dueño y el otro de un administrador. Abre <span class="btnname">Permisos de «…»</span>, marca o desmarca y pulsa <span class="btnname">Guardar permisos</span> (pide la contraseña).</p>
           <ul>
             <li><span class="btnname">Administrador (recomendado)</span>: todo lo del día a día, sin Equipos, Negocio y seguridad, Zona de riesgo.</li>
-            <li><span class="btnname">Solo operación</span>: marca caja y turnos; como la Caja es solo del Main principal, en el segundo Main eso deja los turnos. <span class="btnname">Todo permitido</span>: marca todo, también Zona de riesgo y Vincular otro PC Main.</li>
+            <li><span class="btnname">Solo operación</span>: vender y turnos (2.15.0: ya no incluye la caja). <span class="btnname">Todo permitido</span>: marca todo, también Zona de riesgo y Vincular otro PC Main, <b>menos «Caja compartida»</b>, que se marca aparte.</li>
             <li><b>Zona de riesgo</b> (reinicio global) y <b>Vincular otro PC Main</b> (2.14.21) solo valen si están <b>marcadas</b>. Si no guardaste permisos, el segundo Main no las tiene. «Vincular otro PC Main» sirve para invitar o vincular otro PC Main; nunca para quitar al principal.</li>
             <li>Con «Zona de riesgo» desmarcada tampoco puede reparar la sincronización, restaurar un respaldo ni quitar la app de ese equipo. Si nunca guardaste permisos, esas tres sí las puede hacer (solo tocan su equipo).</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
-            <li><b>La Caja, hoy, la administra solo el Main principal:</b> en esta versión el segundo PC Main no ve la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja, aunque tenga marcado «Caja». Tampoco confirma entregas: si llega a ver la tarjeta de entregas, dice «Solo el PC Main principal confirma las entregas» y no tiene botones. Esto puede cambiar en una versión futura.</li>
+            <li><b>Caja compartida (2.15.0):</b> sin ella, el segundo PC Main no ve la pestaña Caja ni opera la caja. Con ella, abre, cierra, registra movimientos, arqueos y correcciones y confirma entregas, siempre con internet. La configuración de la caja sigue siendo solo del principal. Viene sin marcar y solo vale marcada; al marcarla, la app pregunta si ya publicaste las reglas 2.19. Detalle en <a href="#caja-compartida">Caja compartida</a>.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
             <li>Mientras no guardes permisos, el segundo Main puede todo <b>menos el reinicio global y vincular otro PC Main</b> (2.14.21). Su recuadro aparece abierto con el aviso «aún no tiene permisos guardados» y el botón <span class="btnname">Aplicar «Solo operación»</span> (pide la contraseña). Nunca puede revocar al Main principal, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
             <li><b>Si el proveedor transfiere el Main principal</b> a otro equipo, los permisos guardados se borran: el segundo Main que quede vuelve a «sin permisos guardados» hasta que el nuevo principal los elija.</li>
@@ -951,7 +968,7 @@
             <tr><td>Bloqueo del PC Main</td><td>5 min</td><td>2 min</td></tr>
           </table></div>
           <h3 id="ajustes-caja">Tarjeta Caja</h3>
-          <p>En la misma sección, debajo, la tarjeta <b>Caja</b> tiene la casilla <b>«Activar el módulo Caja»</b>. Se guarda al instante y solo la cambia el PC Main principal; en el segundo PC Main se ve deshabilitada, con el aviso «Esta Caja pertenece al dispositivo principal…». La política de caja (Sin Caja, flexible o estricta) se elige en Caja → Configuración de caja. Antes de apagarla, lee <a href="#caja-modulo">Usar o no la Caja</a>.</p>
+          <p>En la misma sección, debajo, la tarjeta <b>Caja</b> tiene la casilla <b>«Activar el módulo Caja»</b>. Se guarda al instante y solo la cambia el PC Main principal; en el segundo PC Main se ve deshabilitada, con el aviso «Esta Caja pertenece al dispositivo principal…» o, si tiene «Caja compartida», «Caja compartida: este PC Main abre y cierra la caja…». En el principal, con Caja compartida activa, dice qué equipo más opera la caja y que abrir y cerrar requiere conexión. La política de caja (Sin Caja, flexible o estricta) se elige en Caja → Configuración de caja. Antes de apagarla, lee <a href="#caja-modulo">Usar o no la Caja</a>.</p>
           <figure><img src="img/ajustes_caja.jpg" alt="Tarjeta Caja" /><figcaption>La tarjeta Caja en el PC Main principal (datos de ejemplo)</figcaption></figure>
           <h3>Ayuda y app</h3>
           <div class="two">
@@ -1010,7 +1027,7 @@
 
         <section class="sec" id="configurar">
           <h2><span class="n">16</span> Cómo configurar tu negocio y evitar errores</h2>
-          <p class="lead">Elige tu forma de trabajar, ajusta cada opción con el valor recomendado y evita las combinaciones que causan problemas. Describe la pantalla de la versión 2.14.23.</p>
+          <p class="lead">Elige tu forma de trabajar, ajusta cada opción con el valor recomendado y evita las combinaciones que causan problemas. Describe la pantalla de la versión 2.15.0.</p>
           <h3 id="cfg-forma">Elige tu forma de trabajar</h3>
           <p>Primera pregunta: <b>¿cuadran el efectivo cada día?</b> Si la respuesta es sí, deja la Caja encendida y usa la columna que se parezca a tu negocio. Si no, puedes trabajar con «Sin Caja» (ver <a href="#caja-modulo">Usar o no la Caja</a>).</p>
           <div class="tw"><table>
@@ -1029,9 +1046,10 @@
               <tr><td>Bloqueo del PC Main por inactividad</td><td>5 minutos</td><td>2 minutos</td><td>5 minutos</td><td>2 minutos</td></tr>
               <tr><td>Observación obligatoria por diferencia de caja</td><td>$ 5.000</td><td>$ 5.000</td><td>$ 5.000</td><td>$ 5.000</td></tr>
               <tr><td>Módulo Caja</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td></tr>
-              <tr><td>Política de caja</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main; si no, flexible</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main; si no, flexible</td></tr>
+              <tr><td>Política de caja</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main con «Caja compartida»; si no, flexible</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main con «Caja compartida»; si no, flexible</td></tr>
               <tr><td>Secundarios pueden fiar (Clientes → Configuración)</td><td>—</td><td>—</td><td>No</td><td>—</td></tr>
               <tr><td>Permisos del segundo PC Main</td><td>Administrador</td><td>Administrador</td><td>Administrador</td><td>Administrador</td></tr>
+              <tr><td>Caja compartida en el segundo PC Main (2.15.0)</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td></tr>
             </tbody>
           </table></div>
           <p class="sub">Todos los valores de la tabla son los <b>recomendados</b>. «—»: no aplica. Si no cuadran el efectivo, en lugar de las dos filas de Caja usa «Sin Caja».</p>
@@ -1065,6 +1083,7 @@
               <tr><td>{saldo} en WhatsApp</td><td>Envía la deuda del cliente en el mensaje.</td><td>Apagado</td><td>Solo si el cliente acepta recibirlo.</td><td>El saldo es información privada.</td><td>Un PC Main</td></tr>
               <tr><td colspan="6"><b>Equipos y permisos</b></td></tr>
               <tr><td>Permisos del segundo PC Main</td><td>Qué puede hacer el segundo PC Main.</td><td>Administrador</td><td>«Solo operación» si lo usa un empleado.</td><td>«Todo permitido» deja reiniciar datos y vincular otro PC Main.</td><td>Solo el PC Main principal</td></tr>
+              <tr><td>Caja compartida (2.15.0)</td><td>El segundo PC Main abre y cierra la caja, registra movimientos, arqueos y correcciones y confirma entregas. La configuración sigue siendo del principal.</td><td>Marcada si el segundo PC Main también cuadra caja y hay internet estable</td><td>Desmárcala si ese equipo ya no debe tocar la caja (se puede con la caja abierta: el principal la cierra).</td><td>Abrir y cerrar caja exige internet en todos los equipos, también en el principal. Sin las reglas 2.19 publicadas, el segundo PC Main recibe errores de permisos.</td><td>Solo el PC Main principal, con la contraseña</td></tr>
               <tr><td>Secundarios pueden fiar / registrar abonos / crear clientes</td><td>Clientes → Configuración.</td><td>Fiar: no · Abonos: sí · Crear: sí</td><td>Fiar en tablets solo si hay cupos y turnos.</td><td>Fiado sin control de quién lo dio.</td><td>Un PC Main con permiso de Clientes</td></tr>
             </tbody>
           </table></div>
@@ -1074,15 +1093,16 @@
           <ol>
             <li><b>Cobro directo sin «Separar el cobro de la entrega», con Caja encendida:</b> el efectivo que cobra un equipo se suma a la caja sin que nadie lo haya recibido. Es normal si todos cobran en el mismo cajón; es un riesgo si el efectivo lo guarda cada mesero.</li>
             <li><b>Caja encendida, política flexible y nadie abre la caja:</b> las ventas en efectivo quedan «Sin caja».</li>
-            <li><b>Política estricta con un solo PC Main:</b> solo el principal abre la caja; si se daña, no se puede cobrar en efectivo hasta que soporte designe otro principal (un segundo PC Main solo puede cobrar con la excepción «Cobrar sin caja», con contraseña).</li>
+            <li><b>Política estricta con un solo PC Main, o con un segundo PC Main sin «Caja compartida»:</b> solo el principal abre la caja. Si se daña o no está, no se cobra en efectivo hasta que soporte designe otro principal; un segundo PC Main sin el permiso solo cobra con la excepción «Cobrar sin caja», con contraseña. Con «Caja compartida» (2.15.0) el segundo PC Main también abre la caja, pero solo con internet: sin conexión en los dos equipos tampoco se abre.</li>
             <li><b>«Solicitudes de cobro» apagado con equipos sin Cobro directo:</b> esos equipos no pueden cobrar.</li>
             <li><b>Turno obligatorio con aprobación del PC Main y equipos que trabajan sin internet:</b> no pueden iniciar turno.</li>
             <li><b>Equipos secundarios con más de 72 horas sin verificar (15 o 30 días):</b> un equipo perdido sigue vendiendo hasta que venza; «Perdido» solo actúa cuando el equipo se conecta.</li>
             <li><b>Caja apagada con equipos con Cobro directo:</b> «Separar el cobro de la entrega» no hace nada y las ventas no tienen sesión de caja.</li>
-            <li><b>Segundo PC Main con todos los permisos:</b> puede reiniciar los datos de operación y vincular otro PC Main (nunca quitar al principal).</li>
+            <li><b>Segundo PC Main con todos los permisos:</b> puede reiniciar los datos de operación y vincular otro PC Main (nunca quitar al principal). «Todo permitido» no incluye «Caja compartida» (2.15.0): si además la marcas, ese equipo también abre, cierra y opera la caja, y abrir y cerrar exige internet en todos los equipos.</li>
             <li><b>Perfil «Negocio con meseros» en equipos que ya tenían Cobro directo:</b> siguen cobrando directo; el perfil no se lo quita.</li>
             <li><b>Cobro directo en equipos secundarios sin PIN:</b> quien tome el equipo puede cobrar; el control es el nombre de quien abrió el turno, no un PIN.</li>
             <li><b>Quitar el Cobro directo a un equipo:</b> la app lo bloquea al instante, pero el servidor todavía acepta sus ventas durante 24 horas.</li>
+            <li><b>«Caja compartida» con internet inestable (2.15.0):</b> sin conexión, ningún PC Main abre ni cierra la caja, y el segundo PC Main no registra nada en ella. Si el internet falla seguido, deja la caja solo en el principal.</li>
           </ol>
           <p><b>Otros cuidados</b></p>
           <ul>
@@ -1138,7 +1158,8 @@
             <tr><td><b>Política de caja</b></td><td>Sin Caja, flexible o estricta: si se puede cobrar en efectivo con la caja cerrada.</td></tr>
             <tr><td><b>Turno</b></td><td>El periodo en que una persona trabaja en un equipo secundario; las ventas quedan a su nombre.</td></tr>
             <tr><td><b>PC Main principal</b></td><td>El primer PC Main, del dueño. Administra la Caja, la contraseña y los permisos.</td></tr>
-            <tr><td><b>Segundo PC Main</b></td><td>Otro PC Main con los permisos que le da el principal. Hoy no administra la Caja.</td></tr>
+            <tr><td><b>Segundo PC Main</b></td><td>Otro PC Main con los permisos que le da el principal. Opera la caja solo con «Caja compartida» (2.15.0); su configuración es siempre del principal.</td></tr>
+            <tr><td><b>Caja compartida</b></td><td>Permiso del segundo PC Main para operar la caja (abrir, cerrar, movimientos, arqueos, correcciones y entregas), siempre con internet.</td></tr>
           </table></div>
         </section>
 
@@ -1247,7 +1268,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.24 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.15.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
