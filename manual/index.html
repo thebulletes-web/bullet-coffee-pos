@@ -172,7 +172,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.20</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.21</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -227,8 +227,8 @@
           <h3>2.4 Segundo PC Main (opcional)</h3>
           <ol>
             <li>Autorízalo como equipo normal.</li>
-            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
-            <li>En el otro equipo, toca el indicador de sincronización de arriba → <span class="btnname">Vincular como segundo PC Main</span>, escribe el código y pulsa Vincular.</li>
+            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Primero eliges <b>qué podrá hacer</b> (2.14.21): <span class="btnname">Solo operación</span> (recomendado, viene elegido), <span class="btnname">Administrador</span> o <span class="btnname">Todo permitido</span>. Luego sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
+            <li>En el otro equipo, toca el indicador de sincronización de arriba → <span class="btnname">Vincular como segundo PC Main</span>, escribe el código y pulsa Vincular. En cuanto el PC Main principal lo ve, le aplica el nivel que elegiste y avisa «Nuevo PC Main vinculado con el nivel…».</li>
             <li><b>Permisos (2.7.0):</b> el primer PC Main es el <b>Main principal (dueño)</b>. En Ajustes → Equipos y personal abre <span class="btnname">Permisos de …</span>, elige qué puede hacer el segundo (o usa <span class="btnname">Administrador (recomendado)</span>) y pulsa <span class="btnname">Guardar permisos</span>. Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
           </ol>
         </section>
@@ -907,20 +907,24 @@
           <ul>
             <li><b>Dispositivos:</b> Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
             <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría.</li>
-            <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>.</li>
+            <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>. <b>Registro con identificador no válido (2.14.21):</b> si un equipo alterado dejó una persona con un identificador raro, su fila aparece <b>sin botones</b> y con el aviso «Este registro tiene un identificador no válido…». Es una protección: no se puede cambiar su PIN ni activarla. Si es de un mesero, se quita con <span class="btnname">Borrar registros de meseros</span>.</li>
             <li><b>Administración principal:</b> cambiar la contraseña y administrar el segundo PC Main.</li>
           </ul>
           <h3>Permisos del segundo PC Main</h3>
-          <figure><img src="img/ajustes_permisos.jpg" alt="Permisos del segundo PC Main" /><figcaption>El Main principal elige qué puede hacer el segundo (aquí, con el perfil Administrador)</figcaption></figure>
+          <figure><img src="img/ajustes_permisos.jpg" alt="Permisos del segundo PC Main" /><figcaption>Un segundo PC Main sin permisos guardados: aviso y botón «Aplicar «Solo operación»» (datos de ejemplo)</figcaption></figure>
           <p>El primer PC Main es el <b>Main principal (dueño)</b>. Desde él se decide qué puede hacer el segundo, para que uno sea del dueño y el otro de un administrador. Abre <span class="btnname">Permisos de «…»</span>, marca o desmarca y pulsa <span class="btnname">Guardar permisos</span> (pide la contraseña).</p>
           <ul>
             <li><span class="btnname">Administrador (recomendado)</span>: todo lo del día a día, sin Equipos, Negocio y seguridad, Zona de riesgo.</li>
-            <li><span class="btnname">Solo operación</span>: marca caja y turnos; como la Caja es solo del Main principal, en el segundo Main eso deja los turnos. <span class="btnname">Todo permitido</span>: como antes.</li>
+            <li><span class="btnname">Solo operación</span>: marca caja y turnos; como la Caja es solo del Main principal, en el segundo Main eso deja los turnos. <span class="btnname">Todo permitido</span>: marca todo, también Zona de riesgo y Vincular otro PC Main.</li>
+            <li><b>Zona de riesgo</b> (reinicio global) y <b>Vincular otro PC Main</b> (2.14.21) solo valen si están <b>marcadas</b>. Si no guardaste permisos, el segundo Main no las tiene. «Vincular otro PC Main» sirve para invitar o vincular otro PC Main; nunca para quitar al principal.</li>
+            <li>Con «Zona de riesgo» desmarcada tampoco puede reparar la sincronización, restaurar un respaldo ni quitar la app de ese equipo. Si nunca guardaste permisos, esas tres sí las puede hacer (solo tocan su equipo).</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
             <li><b>Caja es exclusiva del Main principal:</b> el segundo PC Main no visualiza la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja. No depende de los permisos: aunque tenga marcado «Caja», el segundo Main no la ve.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
-            <li>Mientras no guardes permisos, el segundo Main puede todo, <b>menos actuar sobre el Main principal</b>: nunca puede revocarlo, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
+            <li>Mientras no guardes permisos, el segundo Main puede todo <b>menos el reinicio global y vincular otro PC Main</b> (2.14.21). Su recuadro aparece abierto con el aviso «aún no tiene permisos guardados» y el botón <span class="btnname">Aplicar «Solo operación»</span> (pide la contraseña). Nunca puede revocar al Main principal, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
+            <li><b>Si el proveedor transfiere el Main principal</b> a otro equipo, los permisos guardados se borran: el segundo Main que quede vuelve a «sin permisos guardados» hasta que el nuevo principal los elija.</li>
           </ul>
+          <div class="note"><b>Intentos de la contraseña administrativa (2.14.21).</b> Tras <b>5 errores seguidos</b>, la contraseña queda bloqueada <b>1 minuto</b> en ese equipo; cada bloqueo siguiente dobla la espera (2, 4, 8 minutos…), hasta <b>15 minutos como máximo</b>. Mientras dura, ni la contraseña correcta entra. Al acertar, el contador vuelve a cero. Cada bloqueo queda en la auditoría. Es un <b>límite del equipo</b>, no del servidor: se guarda en el almacenamiento local del navegador (<code>localStorage</code>) y se puede saltar borrando los datos del sitio, así que no reemplaza una contraseña larga y difícil.</div>
           <div class="tip">La contraseña administrativa la cambia solo el Main principal (2.9.3). Si se daña o se pierde el PC del dueño, contacta a soporte: el proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos.</div>
           <div class="note"><b>Cuando un PC Main deja de serlo (2.9.2).</b> Si el dueño le quita los permisos de Main, ese equipo lo nota al instante y se reinicia como equipo de operación. Si lo revoca, queda bloqueado con una sola opción: <span class="btnname">Restablecer este equipo</span>, que borra sus datos y lo deja como equipo nuevo para pedir acceso otra vez. Si le quedan ventas sin enviar, antes ofrece descargarlas a Excel.</div>
           <h3>Seguridad y operación</h3>
@@ -1095,7 +1099,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.20 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.21 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
