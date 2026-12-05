@@ -158,11 +158,12 @@
         <a href="#inventario">13. Inventario y costos (guía)</a>
         <a href="#clientes">14. Clientes y fiado</a>
         <a href="#ajustes">15. Ajustes</a>
+        <a href="#configurar">16. Configurar sin errores</a>
         <div class="grp">Ayuda</div>
-        <a href="#offline">16. Sin internet y bloqueos</a>
-        <a href="#seguridad">17. Buenas prácticas</a>
-        <a href="#faq">18. Preguntas frecuentes</a>
-        <a href="#glosario">19. Glosario</a>
+        <a href="#offline">17. Sin internet y bloqueos</a>
+        <a href="#seguridad">18. Buenas prácticas</a>
+        <a href="#faq">19. Preguntas frecuentes</a>
+        <a href="#glosario">20. Glosario</a>
       </nav>
       <main id="main">
         <div class="empty" id="empty">No encontramos nada con esa búsqueda. Prueba con otra palabra (por ejemplo: «caja», «PIN», «turno»).</div>
@@ -172,7 +173,7 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.14.22</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.14.23</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
@@ -412,12 +413,13 @@
           <h3 id="caja-modulo">Usar o no la Caja (módulo Caja)</h3>
           <p>Hay negocios que trabajan sin abrir ni cerrar caja, por ejemplo una tienda pequeña atendida por su dueño. Para ellos, la Caja se puede apagar.</p>
           <ul>
-            <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación</span>, casilla <b>«Activar el módulo Caja»</b>.</li>
+            <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación → tarjeta Caja</span>, casilla <b>«Activar el módulo Caja»</b> (2.14.23: tiene su propia tarjeta). Se guarda al instante.</li>
             <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja. Pide la contraseña. Si el negocio sincroniza con la nube, necesita conexión; en modo local no. En el segundo PC Main la casilla se ve, pero no se puede cambiar. El cambio queda en la auditoría.</li>
             <li><b>Cuándo no se puede apagar:</b> con una caja abierta en el negocio, o con operaciones de caja todavía sin sincronizar. Primero se cierra la caja y se espera a que todo se envíe.</li>
             <li><b>Con la Caja apagada:</b>
               <ul>
                 <li>se vende, se cobran las solicitudes y se reciben abonos sin abrir caja; nada de eso queda asociado a una caja;</li>
+                <li>en Seguridad y operación, «Separar el cobro de los meseros de la entrega a caja» queda deshabilitada con la nota «Requiere el módulo Caja»; su valor se conserva (2.14.23);</li>
                 <li>los cobros de los meseros ya no quedan pendientes de entrega a caja;</li>
                 <li>la pestaña Caja desaparece en todos los equipos, y con ella sus tarjetas: <b>Turnos de meseros</b>, <b>Cobros pendientes de entrega a caja</b>, <b>Cuadre diario</b>, <b>Historial de cajas</b> y <b>Configuración de caja</b>;</li>
                 <li>no hay apertura, movimientos, arqueos ni cierre, así que nadie compara el efectivo contado con el esperado: un faltante no se detecta;</li>
@@ -452,11 +454,12 @@
           <figure><img src="img/entregas_pendientes.jpg" alt="Indicador de entregas pendientes y lista de cobros pendientes" /><figcaption>Indicador «Entregas pendientes» en la cabecera y Caja → Cobros pendientes de entrega a caja</figcaption></figure>
           <ul>
             <li><b>Indicador en la cabecera:</b> el <b>PC Main principal</b> muestra «Entregas pendientes: N · $X» mientras haya cobros por recibir. Se actualiza solo y <b>suena una vez</b> (el mismo sonido de las solicitudes de cobro) cuando llega una entrega nueva. Al abrir la app con entregas que ya existían no suena. En pantallas angostas (celular) muestra solo el ícono y el número. Al tocarlo lleva a <span class="btnname">Caja → Cobros pendientes de entrega a caja</span>. Desaparece cuando no queda ninguna. Es solo informativo: no cambia la caja.</li>
-            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal.</li>
+            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal. Si el segundo PC Main llega a ver la tarjeta de entregas, dice <b>«Solo el PC Main principal confirma las entregas»</b> y no trae botones (2.14.23).</li>
             <li><b>La lista</b> muestra la mesa, el mesero, el valor, la <b>fecha de la venta</b> y el equipo. Si la venta es de un día anterior, aparece la marca <b>«venta de otro día»</b>.</li>
             <li><span class="btnname">Confirmar entrega</span> (o <span class="btnname">Confirmar entrega de todo</span>) registra que recibiste el efectivo. Necesita la caja abierta.</li>
             <li><b>¿A qué caja entra?</b> A la caja que esté <b>abierta en el momento de confirmar</b>, aunque la venta sea de otro día. Por eso una venta de ayer confirmada hoy suma en la caja de hoy.</li>
           </ul>
+          <figure><img src="img/entregas_segundo_main.jpg" alt="Tarjeta de entregas en el segundo PC Main" /><figcaption>En el segundo PC Main: el aviso y la lista, sin botones para confirmar (datos de ejemplo)</figcaption></figure>
           <div class="tip"><b>Cuadre diario:</b> mientras no se confirmen, estos cobros cuentan como «Efectivo fuera de caja». El aviso «Ventas en efectivo sin caja abierta» agrega «de las cuales, pendientes de entrega: N · $Y», y el Excel del cuadre trae al final la columna <b>«De las cuales, pendiente de entrega»</b>. «Efectivo en caja» más «Efectivo fuera de caja» sigue sumando el efectivo total, y la columna «Caja» de las ventas sigue diciendo «Sin caja».</div>
           <h3>Cerrar caja</h3>
           <div class="two">
@@ -877,7 +880,7 @@
             <li><b>Equipos sin «Cobro directo»:</b> si apagas Solicitudes de cobro, esos equipos no pueden cobrar; la app lo advierte.</li>
             <li><b>Tu plan</b> (equipos y PC Main) y sus <b>extras</b> aparecen arriba. Los extras «Variantes» y «Facturación electrónica DIAN» llegarán más adelante. La licencia ya no limita los módulos de tu tipo.</li>
             <li><b>Versión de los equipos:</b> la tarjeta avisa qué equipos todavía no tienen la 2.9.0, o dice «Todos los equipos tienen la 2.9.0 o superior».</li>
-            <li><b>Textos según tu negocio:</b> sin Mesas, la app dice «vendedor» en lugar de «mesero»; sin Propinas, se ocultan las propinas en cero. Lo que tiene valor siempre se muestra.</li>
+            <li><b>Textos según tu negocio:</b> sin Mesas, la app dice «vendedor» en lugar de «mesero» (solo depende de Mesas); sin Propinas, se ocultan las propinas en cero; sin Recetas, «Sin receta» se dice «Sin control». Lo que tiene valor siempre se muestra.</li>
           </ul>
           <h3 id="reconfigurar">Reiniciar o cambiar el tipo de negocio</h3>
           <p>El tipo de negocio queda fijo al configurarlo. La única forma de cambiarlo es <b>reiniciar las operaciones</b>: botón <span class="btnname">Cambiar el tipo de negocio…</span> de esta tarjeta (solo el Main principal). Para empezar de nuevo sin cambiar el tipo usa <span class="btnname">Reiniciar datos de operación…</span> en Ajustes → Zona de riesgo (el Main principal o un Main con el permiso «Zona de riesgo»). Los dos siguen la misma tabla:</p>
@@ -904,9 +907,9 @@
           <div class="note"><b>Si se corta internet o la luz a mitad:</b> al volver a abrir la app en el PC Main, el reinicio se termina solo donde quedó, sin duplicar productos ni existencias. Mientras tanto, Ajustes dice «El último reinicio quedó a medias» con el botón para terminarlo.</div>
           <div class="note"><b>El respaldo solo se restaura en un negocio del mismo tipo.</b> Si cambias de tipo, ya no podrás restaurarlo en este negocio (solo si vuelves al tipo anterior).</div>
           <h3>Equipos y personal</h3>
-          <figure><img src="img/ajustes_equipos.jpg" alt="Equipos y personal" /><figcaption>Dispositivos: de quién es cada turno y una solicitud pendiente con su código</figcaption></figure>
+          <figure><img src="img/dispositivos_main.jpg" alt="Dispositivos con PC Main principal y segundo PC Main" /><figcaption>Dispositivos: «PC Main principal», «Segundo PC Main» y una tablet con Cobro directo (datos de ejemplo)</figcaption></figure>
           <ul>
-            <li><b>Dispositivos:</b> Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
+            <li><b>Dispositivos:</b> cada PC Main lleva su etiqueta: <b>«PC Main principal»</b> o <b>«Segundo PC Main»</b> (2.14.23). Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
             <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría.</li>
             <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>. <b>Registro con identificador no válido (2.14.21):</b> si un equipo alterado dejó una persona con un identificador raro, su fila aparece <b>sin botones</b> y con el aviso «Este registro tiene un identificador no válido…». Es una protección: no se puede cambiar su PIN ni activarla. Si es de un mesero, se quita con <span class="btnname">Borrar registros de meseros</span>.</li>
             <li><b>Administración principal:</b> cambiar la contraseña y administrar el segundo PC Main.</li>
@@ -920,7 +923,7 @@
             <li><b>Zona de riesgo</b> (reinicio global) y <b>Vincular otro PC Main</b> (2.14.21) solo valen si están <b>marcadas</b>. Si no guardaste permisos, el segundo Main no las tiene. «Vincular otro PC Main» sirve para invitar o vincular otro PC Main; nunca para quitar al principal.</li>
             <li>Con «Zona de riesgo» desmarcada tampoco puede reparar la sincronización, restaurar un respaldo ni quitar la app de ese equipo. Si nunca guardaste permisos, esas tres sí las puede hacer (solo tocan su equipo).</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
-            <li><b>Caja es exclusiva del Main principal:</b> el segundo PC Main no visualiza la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja. No depende de los permisos: aunque tenga marcado «Caja», el segundo Main no la ve.</li>
+            <li><b>La Caja, hoy, la administra solo el Main principal:</b> en esta versión el segundo PC Main no ve la pestaña Caja ni puede abrir, cerrar ni registrar movimientos de caja, aunque tenga marcado «Caja». Tampoco confirma entregas: si llega a ver la tarjeta de entregas, dice «Solo el PC Main principal confirma las entregas» y no tiene botones. Esto puede cambiar en una versión futura.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
             <li>Mientras no guardes permisos, el segundo Main puede todo <b>menos el reinicio global y vincular otro PC Main</b> (2.14.21). Su recuadro aparece abierto con el aviso «aún no tiene permisos guardados» y el botón <span class="btnname">Aplicar «Solo operación»</span> (pide la contraseña). Nunca puede revocar al Main principal, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
             <li><b>Si el proveedor transfiere el Main principal</b> a otro equipo, los permisos guardados se borran: el segundo Main que quede vuelve a «sin permisos guardados» hasta que el nuevo principal los elija.</li>
@@ -929,7 +932,15 @@
           <div class="tip">La contraseña administrativa la cambia solo el Main principal (2.9.3). Si se daña o se pierde el PC del dueño, contacta a soporte: el proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos.</div>
           <div class="note"><b>Cuando un PC Main deja de serlo (2.9.2).</b> Si el dueño le quita los permisos de Main, ese equipo lo nota al instante y se reinicia como equipo de operación. Si lo revoca, queda bloqueado con una sola opción: <span class="btnname">Restablecer este equipo</span>, que borra sus datos y lo deja como equipo nuevo para pedir acceso otra vez. Si le quedan ventas sin enviar, antes ofrece descargarlas a Excel.</div>
           <h3>Seguridad y operación</h3>
-          <figure><img src="img/ajustes_seguridad.jpg" alt="Seguridad y operación" /><figcaption>Perfiles rápidos y política del negocio</figcaption></figure>
+          <p>Arriba, los dos <b>perfiles rápidos</b> llenan el formulario (revisa y pulsa <span class="btnname">Guardar política</span>). Debajo, la política está en <b>cuatro bloques</b> (2.14.23):</p>
+          <ul>
+            <li><b>Quién cobra:</b> «Los equipos nuevos se autorizan con Cobro directo» (no cambia los equipos ya autorizados). El Cobro directo se da equipo por equipo en Equipos y personal → Dispositivos; los equipos sin Cobro directo cobran con el módulo «Solicitudes de cobro».</li>
+            <li><b>Cuándo cuenta el dinero en la caja:</b> «Separar el cobro de los meseros de la entrega a caja»: el efectivo que cobran los equipos con Cobro directo cuenta en la caja cuando el PC Main lo recibe. Requiere el módulo Caja: con la Caja apagada, la casilla queda deshabilitada y conserva su valor. Debajo, los medios digitales que también requieren entrega.</li>
+            <li><b>Turnos:</b> turno obligatorio en los secundarios y aprobación del PC Main.</li>
+            <li><b>Sin conexión y bloqueo:</b> tiempos máximos sin verificar, bloqueo con PIN por inactividad (solo en los PC Main) y observación obligatoria por diferencia de caja (0 = nunca).</li>
+          </ul>
+          <p>El resumen de la sección dice, por ejemplo, «bloqueo del PC Main 2 min». Para elegir cada valor, mira <a href="#configurar">Cómo configurar tu negocio y evitar errores</a>.</p>
+          <figure><img src="img/ajustes_seguridad.jpg" alt="Seguridad y operación" /><figcaption>Perfiles rápidos y los primeros bloques: «Quién cobra» y «Cuándo cuenta el dinero en la caja» (datos de ejemplo)</figcaption></figure>
           <div class="tw"><table>
             <tr><th></th><th>Negocio pequeño (2 a 4 personas)</th><th>Negocio con meseros</th></tr>
             <tr><td>Quién cobra</td><td>Todos los equipos</td><td>El PC Main (los meseros envían solicitudes)</td></tr>
@@ -939,7 +950,9 @@
             <tr><td>PIN</td><td colspan="2">Solo en los PC Main. Los equipos de los meseros no usan PIN.</td></tr>
             <tr><td>Bloqueo del PC Main</td><td>5 min</td><td>2 min</td></tr>
           </table></div>
-          <p>En esta misma sección está la casilla <b>«Activar el módulo Caja»</b>: solo la cambia el Main principal. Antes de apagarla, lee <a href="#caja-modulo">Usar o no la Caja</a>.</p>
+          <h3 id="ajustes-caja">Tarjeta Caja</h3>
+          <p>En la misma sección, debajo, la tarjeta <b>Caja</b> tiene la casilla <b>«Activar el módulo Caja»</b>. Se guarda al instante y solo la cambia el PC Main principal; en el segundo PC Main se ve deshabilitada, con el aviso «Esta Caja pertenece al dispositivo principal…». La política de caja (Sin Caja, flexible o estricta) se elige en Caja → Configuración de caja. Antes de apagarla, lee <a href="#caja-modulo">Usar o no la Caja</a>.</p>
+          <figure><img src="img/ajustes_caja.jpg" alt="Tarjeta Caja" /><figcaption>La tarjeta Caja en el PC Main principal (datos de ejemplo)</figcaption></figure>
           <h3>Ayuda y app</h3>
           <div class="two">
             <figure><img src="img/soporte.jpg" alt="Reportar un problema" /><figcaption>Reportar un problema con diagnóstico</figcaption></figure>
@@ -995,14 +1008,148 @@
           </ul>
         </section>
 
+        <section class="sec" id="configurar">
+          <h2><span class="n">16</span> Cómo configurar tu negocio y evitar errores</h2>
+          <p class="lead">Elige tu forma de trabajar, ajusta cada opción con el valor recomendado y evita las combinaciones que causan problemas. Describe la pantalla de la versión 2.14.23.</p>
+          <h3 id="cfg-forma">Elige tu forma de trabajar</h3>
+          <p>Primera pregunta: <b>¿cuadran el efectivo cada día?</b> Si la respuesta es sí, deja la Caja encendida y usa la columna que se parezca a tu negocio. Si no, puedes trabajar con «Sin Caja» (ver <a href="#caja-modulo">Usar o no la Caja</a>).</p>
+          <div class="tw"><table>
+            <thead><tr><th>Opción</th><th>Sin meseros (2 a 4 personas, todos cobran)</th><th>Con meseros</th><th>Tienda con fiado</th><th>Con cajero (solo cobra el PC Main)</th></tr></thead>
+            <tbody>
+              <tr><td>Perfil rápido</td><td>Negocio pequeño</td><td>Negocio con meseros</td><td>Negocio pequeño, y luego ajusta</td><td>Negocio con meseros, y luego ajusta</td></tr>
+              <tr><td>Cobro directo de cada equipo (Dispositivos)</td><td>Sí, en todos</td><td>No (solo si un mesero de confianza cobra)</td><td>No</td><td>No</td></tr>
+              <tr><td>Equipos nuevos con Cobro directo</td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+              <tr><td>Módulo Solicitudes de cobro</td><td>Opcional</td><td>Encendido</td><td>Encendido si hay vendedores con celular</td><td>Encendido</td></tr>
+              <tr><td>Separar el cobro de la entrega a caja</td><td>No</td><td>Sí</td><td>No</td><td>No (nadie cobra fuera del PC Main)</td></tr>
+              <tr><td>Medios digitales que requieren entrega</td><td>—</td><td>Ninguno (solo el efectivo)</td><td>—</td><td>—</td></tr>
+              <tr><td>Turno obligatorio en los secundarios</td><td>No</td><td>Sí</td><td>No</td><td>Sí</td></tr>
+              <tr><td>Aprobación del PC Main para iniciar turno</td><td>No</td><td>Sí</td><td>No</td><td>No</td></tr>
+              <tr><td>Secundarios: tiempo máximo sin verificar</td><td>3 días</td><td>8 horas</td><td>3 días</td><td>24 horas</td></tr>
+              <tr><td>PC Main: tiempo máximo sin verificar</td><td>7 días</td><td>24 horas</td><td>7 días</td><td>3 días</td></tr>
+              <tr><td>Bloqueo del PC Main por inactividad</td><td>5 minutos</td><td>2 minutos</td><td>5 minutos</td><td>2 minutos</td></tr>
+              <tr><td>Observación obligatoria por diferencia de caja</td><td>$ 5.000</td><td>$ 5.000</td><td>$ 5.000</td><td>$ 5.000</td></tr>
+              <tr><td>Módulo Caja</td><td>Encendido</td><td>Encendido</td><td>Encendido</td><td>Encendido</td></tr>
+              <tr><td>Política de caja</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main; si no, flexible</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main; si no, flexible</td></tr>
+              <tr><td>Secundarios pueden fiar (Clientes → Configuración)</td><td>—</td><td>—</td><td>No</td><td>—</td></tr>
+              <tr><td>Permisos del segundo PC Main</td><td>Administrador</td><td>Administrador</td><td>Administrador</td><td>Administrador</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sub">Todos los valores de la tabla son los <b>recomendados</b>. «—»: no aplica. Si no cuadran el efectivo, en lugar de las dos filas de Caja usa «Sin Caja».</p>
+          <p class="sub">En «Sin meseros», todos cobran en el mismo cajón; por eso no se separa la entrega.</p>
+
+          <h3 id="cfg-opciones">Cada opción, una por una</h3>
+          <p>Las opciones están en el mismo orden que en Ajustes: las cuatro partes de <b>Seguridad y operación</b> y luego las tarjetas <b>Caja</b>, Comprobante, Equipos y permisos.</p>
+          <figure><img src="img/ajustes_seguridad.jpg" alt="Seguridad y operación con sus bloques" /><figcaption>Seguridad y operación: perfiles rápidos, «Quién cobra» y «Cuándo cuenta el dinero en la caja» (datos de ejemplo)</figcaption></figure>
+          <div class="tw"><table>
+            <thead><tr><th>Opción</th><th>Qué hace</th><th>Recomendado</th><th>Cuándo cambiarlo</th><th>Riesgo</th><th>Quién la cambia</th></tr></thead>
+            <tbody>
+              <tr><td colspan="6"><b>Quién cobra</b></td></tr>
+              <tr><td>Equipos nuevos con Cobro directo</td><td>Los equipos que autorices desde ahora cobran sin pasar por el PC Main. No cambia los ya autorizados.</td><td>No (sí solo en «Sin meseros»)</td><td>Cuando todos los que atienden también cobran.</td><td>Cada tablet nueva cobra hasta que le quites el Cobro directo.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Cobro directo (cada equipo)</td><td>En Equipos y personal → Dispositivos: <span class="btnname">Permitir cobro directo</span> o <span class="btnname">Quitar cobro directo</span>.</td><td>Solo en los equipos que deben cobrar</td><td>Cuando cambia quién cobra en ese equipo.</td><td>Dinero cobrado fuera del PC Main.</td><td>Un PC Main con permiso de Equipos</td></tr>
+              <tr><td>Solicitudes de cobro (módulo)</td><td>Los equipos sin Cobro directo envían el pedido al PC Main, que cobra.</td><td>Encendido si algún equipo no tiene Cobro directo</td><td>Apágalo solo si todos tienen Cobro directo.</td><td>Apagado, los equipos sin Cobro directo no pueden cobrar.</td><td>Un PC Main con permiso «Negocio y seguridad», en Negocio → módulos</td></tr>
+              <tr><td colspan="6"><b>Cuándo cuenta el dinero en la caja</b></td></tr>
+              <tr><td>Separar el cobro de los meseros de la entrega a caja</td><td>El efectivo que cobran los equipos con Cobro directo cuenta en la caja cuando el PC Main lo recibe (entrega a caja). Requiere el módulo Caja: con Caja apagada la casilla queda deshabilitada y conserva su valor.</td><td>Sí, si algún mesero cobra</td><td>Si nadie cobra fuera del PC Main, no tiene efecto.</td><td>Apagada, el efectivo del mesero cuenta en la caja aunque siga en su bolsillo.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Medios que requieren entrega</td><td>El efectivo siempre. Marca los medios digitales que también deben entregarse; los demás se confirman solos.</td><td>Ninguno</td><td>Si los meseros reciben datáfono o transferencias en su propio equipo.</td><td>Marcar medios que llegan directo a la cuenta del negocio deja entregas pendientes sin dinero que entregar.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td colspan="6"><b>Turnos</b></td></tr>
+              <tr><td>Turno obligatorio</td><td>Los equipos secundarios no venden sin un turno abierto.</td><td>Sí con meseros o cajero</td><td>Negocio pequeño donde siempre atienden los mismos.</td><td>Sin turno no sabes quién vendió en cada equipo.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Aprobación del PC Main</td><td>Iniciar turno espera a que el PC Main lo apruebe; sin internet no se puede iniciar.</td><td>Sí con meseros</td><td>Si los secundarios trabajan sin internet.</td><td>Sin internet nadie empieza turno.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td colspan="6"><b>Sin conexión y bloqueo</b></td></tr>
+              <tr><td>Secundarios / PC Main: tiempo máximo sin verificar</td><td>Cuánto puede vender un equipo sin conectarse. Al pasar, debe conectarse.</td><td>Ver la tabla anterior</td><td>Más largo si el internet falla seguido; más corto si hay celulares que salen del local.</td><td>Muy largo: un equipo perdido sigue vendiendo hasta que venza.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Bloqueo con PIN por inactividad</td><td>Solo en los PC Main (los secundarios no usan PIN).</td><td>2 o 5 minutos</td><td>Nunca lo desactives en un PC a la vista de otros.</td><td>Sin bloqueo, cualquiera opera como administrador.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Observación obligatoria por diferencia</td><td>Al cerrar la caja, una diferencia de ese valor o más exige escribir una observación. 0 = nunca.</td><td>$ 5.000</td><td>Súbelo si manejas mucho efectivo.</td><td>En 0, las diferencias quedan sin explicación.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td colspan="6"><b>Caja</b> (tarjeta propia)</td></tr>
+              <tr><td>Activar el módulo Caja</td><td>Abre y cierra caja con base, esperado y diferencia. Se guarda al instante.</td><td>Encendido si cuadran el efectivo</td><td>Apágalo solo si nunca cuadran caja.</td><td>Apagada no hay cierre ni esperado, y la entrega a caja deja de aplicarse.</td><td>Solo el PC Main principal, con la contraseña y conexión</td></tr>
+              <tr><td>Política de caja</td><td>Caja → Configuración de caja: Sin Caja, flexible (se vende con la caja cerrada y la venta queda «Sin caja») o estricta (el efectivo exige la caja abierta).</td><td>Ver la tabla anterior</td><td>Estricta cuando alguien abre la caja siempre antes de vender.</td><td>Estricta sin nadie que abra la caja: no se cobra en efectivo.</td><td>Solo el PC Main principal</td></tr>
+              <tr><td colspan="6"><b>Comprobante</b></td></tr>
+              <tr><td>Datos del negocio y WhatsApp</td><td>Lo que sale en el ticket y en el mensaje. Se guardan en el equipo donde los configuras.</td><td>Completos en el PC Main que imprime</td><td>Al cambiar de datos del negocio.</td><td>Configurarlos en un equipo y cobrar en otro: el ticket sale incompleto.</td><td>El PC Main principal o el segundo con «Negocio y seguridad»</td></tr>
+              <tr><td>{saldo} en WhatsApp</td><td>Envía la deuda del cliente en el mensaje.</td><td>Apagado</td><td>Solo si el cliente acepta recibirlo.</td><td>El saldo es información privada.</td><td>Un PC Main</td></tr>
+              <tr><td colspan="6"><b>Equipos y permisos</b></td></tr>
+              <tr><td>Permisos del segundo PC Main</td><td>Qué puede hacer el segundo PC Main.</td><td>Administrador</td><td>«Solo operación» si lo usa un empleado.</td><td>«Todo permitido» deja reiniciar datos y vincular otro PC Main.</td><td>Solo el PC Main principal</td></tr>
+              <tr><td>Secundarios pueden fiar / registrar abonos / crear clientes</td><td>Clientes → Configuración.</td><td>Fiar: no · Abonos: sí · Crear: sí</td><td>Fiar en tablets solo si hay cupos y turnos.</td><td>Fiado sin control de quién lo dio.</td><td>Un PC Main con permiso de Clientes</td></tr>
+            </tbody>
+          </table></div>
+          <figure><img src="img/ajustes_caja.jpg" alt="Tarjeta Caja en Ajustes" /><figcaption>La tarjeta «Caja»: activar el módulo, la nota y dónde se elige la política de caja (datos de ejemplo)</figcaption></figure>
+
+          <h3 id="cfg-evitar">Combinaciones que no se deben usar</h3>
+          <ol>
+            <li><b>Cobro directo sin «Separar el cobro de la entrega», con Caja encendida:</b> el efectivo que cobra un equipo se suma a la caja sin que nadie lo haya recibido. Es normal si todos cobran en el mismo cajón; es un riesgo si el efectivo lo guarda cada mesero.</li>
+            <li><b>Caja encendida, política flexible y nadie abre la caja:</b> las ventas en efectivo quedan «Sin caja».</li>
+            <li><b>Política estricta con un solo PC Main:</b> solo el principal abre la caja; si se daña, no se puede cobrar en efectivo hasta que soporte designe otro principal (un segundo PC Main solo puede cobrar con la excepción «Cobrar sin caja», con contraseña).</li>
+            <li><b>«Solicitudes de cobro» apagado con equipos sin Cobro directo:</b> esos equipos no pueden cobrar.</li>
+            <li><b>Turno obligatorio con aprobación del PC Main y equipos que trabajan sin internet:</b> no pueden iniciar turno.</li>
+            <li><b>Equipos secundarios con más de 72 horas sin verificar (15 o 30 días):</b> un equipo perdido sigue vendiendo hasta que venza; «Perdido» solo actúa cuando el equipo se conecta.</li>
+            <li><b>Caja apagada con equipos con Cobro directo:</b> «Separar el cobro de la entrega» no hace nada y las ventas no tienen sesión de caja.</li>
+            <li><b>Segundo PC Main con todos los permisos:</b> puede reiniciar los datos de operación y vincular otro PC Main (nunca quitar al principal).</li>
+            <li><b>Perfil «Negocio con meseros» en equipos que ya tenían Cobro directo:</b> siguen cobrando directo; el perfil no se lo quita.</li>
+            <li><b>Cobro directo en equipos secundarios sin PIN:</b> quien tome el equipo puede cobrar; el control es el nombre de quien abrió el turno, no un PIN.</li>
+            <li><b>Quitar el Cobro directo a un equipo:</b> la app lo bloquea al instante, pero el servidor todavía acepta sus ventas durante 24 horas.</li>
+          </ol>
+          <p><b>Otros cuidados</b></p>
+          <ul>
+            <li><b>Bloqueo del PC Main desactivado</b> en un PC que otros pueden tocar: cualquiera opera como administrador.</li>
+            <li><b>Observación obligatoria en 0</b> cuando cuadran caja cada día: las diferencias quedan sin explicación.</li>
+            <li><b>Caja apagada («Sin Caja») cuando sí cuadran el efectivo:</b> no hay esperado ni cierre.</li>
+          </ul>
+
+          <h3 id="cfg-listas">Listas de verificación</h3>
+          <div class="two">
+            <div>
+              <p><b>Negocio nuevo</b></p>
+              <ol>
+                <li>Responde: ¿cuadran el efectivo cada día? Elige tu columna en <a href="#cfg-forma">Elige tu forma de trabajar</a>.</li>
+                <li>Contraseña administrativa propia (no la inicial).</li>
+                <li>Tipo de negocio y módulos (Ajustes → Negocio).</li>
+                <li>Datos del comprobante en el PC Main que imprime.</li>
+                <li>Autoriza los equipos y decide el Cobro directo de cada uno (Dispositivos).</li>
+                <li>Seguridad y operación: perfil rápido, revisa los cuatro bloques y pulsa <span class="btnname">Guardar política</span>.</li>
+                <li>Tarjeta Caja y política de caja.</li>
+                <li>Segundo PC Main: permisos «Administrador».</li>
+                <li>Carpeta de respaldos en el PC Main.</li>
+                <li>Una venta de prueba en cada equipo y un cierre de caja de prueba.</li>
+              </ol>
+            </div>
+            <div>
+              <p><b>Antes de abrir la caja</b></p>
+              <ol>
+                <li>Estás en el PC Main principal y dice «Sincronizado».</li>
+                <li>No quedan entregas pendientes de ayer (indicador «Entregas pendientes»).</li>
+                <li>No quedan turnos abiertos de ayer.</li>
+                <li>Contaste la base del cajón.</li>
+                <li>Los equipos que van a trabajar aparecen «Conectado» en Supervisión.</li>
+                <li>La licencia no está por vencer.</li>
+              </ol>
+            </div>
+          </div>
+
+          <h3 id="cfg-cuando">Qué hacer cuando…</h3>
+          <ul>
+            <li><b>Un equipo cobra sin pasar por el PC Main:</b> tiene Cobro directo (en Dispositivos lo dice). Si no debe cobrar, pulsa <span class="btnname">Quitar cobro directo</span> y revisa que «Equipos nuevos con Cobro directo» esté apagada. Si «Separar la entrega» está encendida, su efectivo aparece en Entregas pendientes: confírmalo cuando lo recibas.</li>
+            <li><b>Hay entregas pendientes al cerrar la caja:</b> el aviso de cierre las muestra. Recibe el dinero y pulsa <span class="btnname">Confirmar entrega</span> antes de cerrar. Si no llegó, cierra igual: siguen pendientes y entran en la caja que esté abierta cuando se confirmen.</li>
+            <li><b>Se pierde o se daña el PC Main principal:</b> escribe a soporte. El proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos. Mientras tanto, los demás equipos siguen vendiendo dentro de su tiempo sin verificar.</li>
+            <li><b>La Caja está encendida y nadie la abre:</b> con la política flexible, las ventas quedan «Sin caja» y no entran en ningún cierre; con la estricta, el efectivo no se cobra. Abre la caja en el PC Main principal. Si el negocio no cuadra caja, apaga el módulo en la tarjeta Caja.</li>
+            <li><b>Un equipo aparece «Desconectado»:</b> en Supervisión de sincronización mira su último reporte y sus pendientes. Si reportó hace menos de 30 minutos y no tiene pendientes, es solo informativo. Si no, abre la app en ese equipo con internet. Si se perdió, usa <span class="btnname">Revocar</span> o <span class="btnname">Perdido</span>.</li>
+          </ul>
+
+          <h3 id="cfg-glosario">Palabras clave</h3>
+          <div class="tw"><table>
+            <tr><td><b>Cobro directo</b></td><td>Permiso de un equipo secundario para cobrar sin pasar por el PC Main. Se da equipo por equipo en Dispositivos.</td></tr>
+            <tr><td><b>Solicitud de cobro</b></td><td>Pedido que un equipo sin Cobro directo envía al PC Main para que lo cobre.</td></tr>
+            <tr><td><b>Entrega a caja</b></td><td>Cuando el PC Main recibe el efectivo que cobró un mesero; desde ese momento cuenta en la caja.</td></tr>
+            <tr><td><b>Política de caja</b></td><td>Sin Caja, flexible o estricta: si se puede cobrar en efectivo con la caja cerrada.</td></tr>
+            <tr><td><b>Turno</b></td><td>El periodo en que una persona trabaja en un equipo secundario; las ventas quedan a su nombre.</td></tr>
+            <tr><td><b>PC Main principal</b></td><td>El primer PC Main, del dueño. Administra la Caja, la contraseña y los permisos.</td></tr>
+            <tr><td><b>Segundo PC Main</b></td><td>Otro PC Main con los permisos que le da el principal. Hoy no administra la Caja.</td></tr>
+          </table></div>
+        </section>
+
         <section class="sec" id="offline">
-          <h2><span class="n">16</span> Sin internet, bloqueos y equipos que dejan de funcionar</h2>
+          <h2><span class="n">17</span> Sin internet, bloqueos y equipos que dejan de funcionar</h2>
           <p class="lead">Qué pasa cuando se va el internet, por qué se bloquea un equipo, por cuánto tiempo y qué hacer si uno se apaga, se daña o se pierde.</p>
           <h3>Trabajar sin internet</h3>
           <ul>
             <li>La app <b>sigue vendiendo sin internet</b>. Las ventas se guardan en el equipo y se envían solas al volver la conexión, sin perderse ni duplicarse.</li>
             <li>Las mesas compartidas y las solicitudes de cobro necesitan internet para verse en los otros equipos.</li>
-            <li>El indicador de sincronización de arriba muestra cuántas operaciones faltan por enviar.</li>
+            <li>El indicador de sincronización de arriba muestra cuántas ventas u operaciones faltan por enviar: «2 venta(s) pendiente(s)», o «3 operación(es) pendiente(s)» cuando lo que falta no son ventas (2.14.23).</li>
           </ul>
           <h3>Tres bloqueos distintos</h3>
           <div class="tw"><table>
@@ -1040,7 +1187,7 @@
         </section>
 
         <section class="sec" id="seguridad">
-          <h2><span class="n">17</span> Buenas prácticas de seguridad</h2>
+          <h2><span class="n">18</span> Buenas prácticas de seguridad</h2>
           <ol>
             <li>No compartas el PIN del PC Main: protege la caja, las anulaciones y los ajustes.</li>
             <li>La contraseña administrativa solo la conoce el dueño.</li>
@@ -1054,7 +1201,7 @@
         </section>
 
         <section class="sec" id="faq">
-          <h2><span class="n">18</span> Preguntas frecuentes</h2>
+          <h2><span class="n">19</span> Preguntas frecuentes</h2>
           <details class="faq"><summary>«Este equipo aún no está autorizado»</summary><p>El equipo muestra un código de 8 letras. En el PC Main, Ajustes → Dispositivos, escribe ese código en «Agregar un dispositivo nuevo» y autorízalo. El equipo debe tener internet. Si la solicitud tiene más de 48 horas, se borra sola: vuelve a abrir la app en el equipo para pedir acceso otra vez.</p></details>
           <details class="faq"><summary>No me deja vender</summary><p>Revisa que tengas turno (si es obligatorio) y que la licencia esté vigente. La caja cerrada no impide vender (la venta queda sin caja), salvo el <b>efectivo</b> con la política estricta: abre la caja, cobra con otro medio o, en un PC Main, usa la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). El mensaje en pantalla dice qué falta.</p></details>
           <details class="faq"><summary>Desaparecieron las mesas, las propinas o las recetas</summary><p>El PC Main apagó ese módulo o tu plan no lo incluye. Mira Ajustes → Negocio → «Tipo de negocio y módulos». Los datos no se borraron: al encender el módulo vuelven a aparecer.</p></details>
@@ -1075,7 +1222,7 @@
         </section>
 
         <section class="sec" id="glosario">
-          <h2><span class="n">19</span> Glosario</h2>
+          <h2><span class="n">20</span> Glosario</h2>
           <div class="tw"><table>
             <tr><td><b>PC Main</b></td><td>Equipo principal que administra el negocio (hasta 2).</td></tr>
             <tr><td><b>Main principal</b></td><td>El primer PC Main (del dueño): decide los permisos del segundo.</td></tr>
@@ -1100,7 +1247,7 @@
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.14.22 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.14.23 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
