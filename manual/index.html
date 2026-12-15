@@ -141,6 +141,7 @@
       <nav class="side" id="side">
         <div class="grp">Empezar</div>
         <a href="#intro">Bienvenida</a>
+        <a href="#novedades">Novedades</a>
         <a href="#conceptos">1. Conceptos básicos</a>
         <a href="#inicio">2. Primeros pasos</a>
         <a href="#pantalla">3. La pantalla principal</a>
@@ -173,13 +174,33 @@
             <div>
               <h1>Manual de usuario de Bullet POS</h1>
               <p>Todo lo que necesitas para vender, atender mesas, cuadrar la caja y administrar tu negocio. Usa el menú o el buscador de arriba, y toca cualquier imagen para verla en grande.</p>
-              <div class="chips"><span class="chip">Versión 2.15.0</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
+              <div class="chips"><span class="chip">Versión 2.15.23</span><span class="chip">15 de diciembre de 2026</span><span class="chip">PC y celular</span><span class="chip">Funciona sin internet</span></div>
             </div>
             <img src="img/venta.jpg" alt="Pantalla de venta de Bullet POS" />
           </div>
           <div class="tip">Las imágenes son de un negocio de ejemplo, «Café La Esquina». En tu negocio verás tus productos y tus datos.</div>
           <p><b>Soporte:</b> thebulletes@gmail.com, o desde la app: <span class="btnname">Ajustes → Ayuda y app → Reportar un problema</span>.</p>
           <p><b>Datos personales:</b> cómo tratamos tus datos y cómo ejercer tus derechos está en la <a href="../legal/politica-datos-v1.0.html" target="_blank" rel="noopener">Política de tratamiento de datos</a> (también en la app: Ajustes → Ayuda y app).</p>
+        </section>
+
+        <section class="sec" id="novedades">
+          <h2>Novedades desde la versión 2.15.0</h2>
+          <p class="lead">Para quienes ya usan Bullet POS: qué cambió y dónde encontrarlo.</p>
+          <div class="tw"><table>
+            <tr><th>Qué cambió</th><th>Dónde está</th></tr>
+            <tr><td><b>Datos del negocio compartidos.</b> El nombre, el logo y el mensaje de WhatsApp se llenan una vez en el PC Main principal y llegan a todos los equipos.</td><td>Ajustes → Negocio (<a href="#datos-comprobante">ver</a>)</td></tr>
+            <tr><td><b>Siempre ves quién atiende.</b> Arriba sale «👤 Nombre»; en el PC Main puedes cambiar de persona con un toque.</td><td>Arriba y en Venta (<a href="#quien-atiende">ver</a>)</td></tr>
+            <tr><td><b>Cobrar una mesa es un solo paso.</b> Tocas «Cobrar mesa» y confirmas.</td><td>Mesas (<a href="#mesas">ver</a>)</td></tr>
+            <tr><td><b>El mesero puede pedir que se anule una mesa</b>, y el PC Main aprueba o rechaza.</td><td>Mesas y Solicitudes (<a href="#mesa-anular">ver</a>)</td></tr>
+            <tr><td><b>Clientes, saldos y abonos solo en la caja.</b> Los celulares y tablets ya no registran abonos ni ven saldos.</td><td>Clientes (<a href="#clientes">ver</a>)</td></tr>
+            <tr><td><b>Efectivo cobrado después del cierre.</b> Se pasa a la caja abierta con un botón y no se cuenta dos veces.</td><td>Caja → Ajustes posteriores y ventas tardías (<a href="#caja-despues">ver</a>)</td></tr>
+            <tr><td><b>«Caja en revisión».</b> Si una operación de caja no llegó, ahora puedes verla, exportarla y resolverla.</td><td>Indicador de sincronización (<a href="#caja-revision">ver</a>)</td></tr>
+            <tr><td><b>Ventas antiguas.</b> El PC Main muestra las de los últimos 60 días; las anteriores se descargan en Excel.</td><td>Historial (<a href="#historial">ver</a>)</td></tr>
+            <tr><td><b>Aviso de versión nueva</b> y conexión que se reintenta sola.</td><td>Arriba y Sincronización (<a href="#offline">ver</a>)</td></tr>
+            <tr><td><b>Nombres.</b> Puedes corregir el nombre de una persona y ponerle nombre a un equipo que no lo tiene.</td><td>Ajustes → Equipos y personal (<a href="#equipos-personal">ver</a>)</td></tr>
+            <tr><td><b>Productos con el mismo nombre.</b> La app avisa, y en la mesa salen en líneas separadas.</td><td>Productos (<a href="#productos">ver</a>)</td></tr>
+          </table></div>
+          <p>Las preguntas y avisos salen ahora en ventanas de la propia app. Cuando algo borra o anula, el botón es rojo y la tecla Enter cancela.</p>
         </section>
 
         <section class="sec" id="conceptos">
@@ -213,10 +234,19 @@
           <div class="warn">Si ves «Activa este equipo», pega el link o el código de tu negocio. <b>No elijas otro negocio.</b></div>
           <h3>2.2 El primer PC Main</h3>
           <ol>
-            <li>Con el equipo autorizado aparece <span class="btnname">Empezar desde cero</span> (o <span class="btnname">Restaurar un respaldo</span> si vienes de otro equipo).</li>
+            <li>Con el equipo autorizado aparece <b>«Negocio nuevo»</b>: pulsa <span class="btnname">Empezar desde cero</span> (o <span class="btnname">Restaurar un respaldo</span> si vienes de otro equipo con datos).</li>
             <li><span class="btnname">Ajustes → Equipos y personal → Configurar este equipo como Main</span> con la contraseña inicial que te dio el proveedor (es solo de tu negocio; mayúsculas y guiones no importan).</li>
             <li>Crea tu PIN con <span class="btnname">Crear mi PIN</span>.</li>
-            <li>Sigue el <b>asistente</b>: datos del negocio, tu contraseña administrativa (anótala en un lugar seguro), forma de trabajo, productos y caja. ¿Te equivocaste? Vuelve a abrirlo en <span class="btnname">Ajustes → Ayuda y app → Asistente de configuración</span>: cada paso reemplaza lo anterior (no hace falta borrar nada). Cambiar la forma de trabajo pide la contraseña.</li>
+            <li>Sigue el <b>asistente de configuración</b>:
+              <ol>
+                <li><b>Negocio:</b> nombre, NIT, teléfono y dirección.</li>
+                <li><b>Contraseña:</b> crea tu contraseña administrativa, de mínimo 8 caracteres, y anótala en un lugar seguro.</li>
+                <li><b>Forma de trabajo:</b> «Negocio pequeño» o «Negocio con meseros».</li>
+                <li><b>Productos:</b> cambia los de ejemplo por los tuyos, o importa tu Excel.</li>
+                <li><b>Caja:</b> abre la caja con la base del día.</li>
+              </ol>
+              ¿Te equivocaste? Vuelve a abrirlo en <span class="btnname">Ajustes → Ayuda y app → Asistente de configuración</span>: cada paso reemplaza lo anterior (no hace falta borrar nada). Cambiar la forma de trabajo pide la contraseña.</li>
+            <li>Completa los datos del comprobante y tu logo en <span class="btnname">Ajustes → Negocio</span>: desde ahí llegan a los demás equipos (ver <a href="#datos-comprobante">Datos del negocio</a>).</li>
             <li>Mientras no cambies la contraseña inicial, el asistente se abre cada vez y no se puede dejar para después; las acciones protegidas (cerrar caja, anular…) piden cambiarla primero.</li>
           </ol>
           <h3>2.3 Sumar equipos</h3>
@@ -228,9 +258,9 @@
           <h3>2.4 Segundo PC Main (opcional)</h3>
           <ol>
             <li>Autorízalo como equipo normal.</li>
-            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Primero eliges <b>qué podrá hacer</b> (2.14.21): <span class="btnname">Solo operación</span> (recomendado, viene elegido), <span class="btnname">Administrador</span> o <span class="btnname">Todo permitido</span>. Ninguno incluye <b>«Caja compartida»</b>, que se marca aparte (2.15.0, ver <a href="#caja-compartida">Caja compartida</a>). Luego sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
+            <li>En el PC Main: <span class="btnname">Autorizar segundo Main</span>. Primero eliges <b>qué podrá hacer</b>: <span class="btnname">Solo operación</span> (recomendado, viene elegido), <span class="btnname">Administrador</span> o <span class="btnname">Todo permitido</span>. Ninguno incluye <b>«Caja compartida»</b>, que se marca aparte (ver <a href="#caja-compartida">Caja compartida</a>). Luego sale un código como <b>SEFQ-FM2Z</b>, que dura 10 minutos.</li>
             <li>En el otro equipo, toca el indicador de sincronización de arriba → <span class="btnname">Vincular como segundo PC Main</span>, escribe el código y pulsa Vincular. En cuanto el PC Main principal lo ve, le aplica el nivel que elegiste y avisa «Nuevo PC Main vinculado con el nivel…».</li>
-            <li><b>Permisos (2.7.0):</b> el primer PC Main es el <b>Main principal (dueño)</b>. En Ajustes → Equipos y personal abre <span class="btnname">Permisos de …</span>, elige qué puede hacer el segundo (o usa <span class="btnname">Administrador (recomendado)</span>) y pulsa <span class="btnname">Guardar permisos</span>. Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
+            <li><b>Permisos:</b> el primer PC Main es el <b>Main principal (dueño)</b>. En Ajustes → Equipos y personal abre <span class="btnname">Permisos de …</span>, elige qué puede hacer el segundo (o usa <span class="btnname">Administrador (recomendado)</span>) y pulsa <span class="btnname">Guardar permisos</span>. Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
           </ol>
         </section>
 
@@ -245,16 +275,20 @@
             <tr><td>Productos</td><td>Catálogo y precios</td><td>PC Main</td></tr>
             <tr><td>Inventario</td><td>Materia prima, recetas y costos</td><td>PC Main</td></tr>
             <tr><td>Historial</td><td>Ventas, anulaciones y archivos</td><td>Todos (el secundario ve solo las suyas)</td></tr>
-            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>Main principal y, desde la 2.15.0, el segundo PC Main con «Caja compartida» (sin ese permiso no la ve)</td></tr>
+            <tr><td>Caja</td><td>Abrir, operar, cerrar y cuadrar la caja; turnos</td><td>Main principal y el segundo PC Main con «Caja compartida» (sin ese permiso no la ve)</td></tr>
             <tr><td>Ajustes</td><td>Negocio, equipos, personal y seguridad</td><td>PC Main</td></tr>
           </table></div>
+          <figure><img src="img/ficha_negocio.jpg" alt="Ficha del negocio" /><figcaption>Al tocar el nombre o el logo: la «Ficha del negocio» (datos de ejemplo)</figcaption></figure>
           <h3>Indicadores de arriba</h3>
           <ul>
-            <li><b>Sincronización:</b> el estado de la conexión. Tócalo para ver el detalle de lo pendiente y de los errores.</li>
-            <li><b>Último respaldo:</b> hace cuánto se hizo el último respaldo; se pone en rojo si hace mucho. Desde la 2.10.1, el PC Main además lo recuerda con un aviso (Ajustes → Datos y respaldos → Espacio y respaldo de este equipo).</li>
+            <li><b>Nombre y logo del negocio:</b> al tocarlos se abre la <b>«Ficha del negocio»</b>, con el tipo de negocio, la versión de la app, la fecha de la licencia, el soporte y la política de datos. Si hay una versión nueva, ahí está <span class="btnname">Actualizar ahora</span>.</li>
+            <li><b>Quién atiende:</b> «👤 Nombre». Ver <a href="#quien-atiende">Quién atiende</a>.</li>
+            <li><b>Sincronización:</b> el estado de la conexión. Tócalo para ver el detalle: lo pendiente por enviar, los errores y las operaciones de «Caja en revisión». En los equipos secundarios ahí también están <span class="btnname">Vincular como segundo PC Main</span> y <span class="btnname">Quitar Bullet POS de este equipo</span>.</li>
+            <li><b>Último respaldo:</b> hace cuánto se hizo el último respaldo en este equipo; se pone en rojo si hace mucho. El PC Main además lo recuerda con un aviso (Ajustes → Datos y respaldos → Espacio y respaldo de este equipo).</li>
             <li><b>Turno:</b> quién tiene el turno abierto y desde cuándo. Tócalo para iniciarlo o cerrarlo.</li>
             <li><b>Avisos del PC Main:</b> solicitudes de cobro, turnos por aprobar y ventas por revisar.</li>
             <li><b>Modo oscuro</b> (luna; con el modo activo, sol): cambia la app a colores oscuros y la devuelve a los claros con el mismo botón. Se guarda en cada equipo, así que cada celular o PC elige el suyo. Los comprobantes y reportes impresos no cambian.</li>
+            <li><b>«Hay una versión nueva»:</b> cuando sale este aviso, termina la venta en curso y toca <span class="btnname">Actualizar ahora</span>, con internet. En el PC Main, al abrir de nuevo se pide el PIN.</li>
           </ul>
         </section>
 
@@ -266,13 +300,26 @@
             <div>
               <ul>
                 <li>En el PC Main entra una persona de administración con su PIN, o con <span class="btnname">Usar contraseña administrativa</span>.</li>
-                <li>Tras unos minutos sin uso, el PC Main se bloquea solo.</li>
+                <li>Tras unos minutos sin uso, el PC Main se bloquea solo. Si eliges «Sin bloqueo por inactividad», el PIN se sigue pidiendo al abrir o recargar la app.</li>
+                <li>Si tienes la app abierta en dos pestañas, se bloquean juntas, y solo cuando ninguna se usa.</li>
                 <li>Tras 5 PIN equivocados hay que esperar 60 segundos.</li>
                 <li><b>¿Olvidaste tu PIN?</b> En la pantalla de bloqueo toca <span class="btnname">Olvidé mi PIN</span>, escribe la contraseña administrativa y crea un PIN nuevo. También se cambia en <span class="btnname">Personal y PIN → Restablecer PIN</span>.</li>
                 <li><b>Equipos de los meseros:</b> no piden PIN ni se bloquean. Al iniciar el turno, cada persona escribe (o elige) su nombre, y sus pedidos quedan a ese nombre.</li>
               </ul>
             </div>
           </div>
+          <h3 id="quien-atiende">Quién atiende</h3>
+          <p>La app muestra siempre a nombre de quién quedan las ventas: arriba, «👤 Nombre», y sobre el botón de cobro, «Atiende: Nombre».</p>
+          <p><b>Para cambiar de persona en un PC Main:</b></p>
+          <ol>
+            <li>Toca «👤 Nombre», arriba. También puedes ir a Historial y pulsar <span class="btnname">Cambiar de persona / Bloquear</span>.</li>
+            <li>La app se bloquea y pide el PIN. La orden que tenías a medias se conserva.</li>
+            <li>La otra persona escribe su PIN. Arriba debe verse su nombre.</li>
+          </ol>
+          <ul>
+            <li>Si entras con la contraseña administrativa, arriba dice <b>«Sin persona»</b>: las ventas quedan sin nombre hasta que alguien entre con su PIN.</li>
+            <li>En los celulares y tablets, el nombre es el que se escribe al iniciar el turno o en Historial, en «Persona que atiende en este dispositivo».</li>
+          </ul>
         </section>
 
         <section class="sec" id="turnos">
@@ -282,7 +329,7 @@
           <ol>
             <li>Toca el indicador de turno o <span class="btnname">Iniciar turno</span>.</li>
             <li>Escribe o elige tu nombre y, si quieres, una observación.</li>
-            <li>Si el negocio pide aprobación, el botón dice <span class="btnname">Pedir inicio de turno</span>. El equipo espera al PC Main, y el tiempo del turno cuenta desde que lo aprueba. Necesita internet.</li>
+            <li>Si el negocio pide aprobación, el botón dice <span class="btnname">Pedir inicio de turno</span>. El equipo espera al PC Main, y el tiempo del turno cuenta desde que lo aprueba. Puedes cancelar la solicitud. Necesita internet.</li>
           </ol>
           <div class="phones">
             <figure><img src="img/m_iniciar_turno.jpg" alt="Iniciar turno con el nombre" /><figcaption>Iniciar turno con el nombre de quien atiende</figcaption></figure>
@@ -292,13 +339,13 @@
           <h3>Cerrar turno</h3>
           <ol>
             <li>Indicador de turno → <span class="btnname">Cerrar turno</span>.</li>
-            <li>Revisa el resumen, escribe el efectivo que entregas y las observaciones.</li>
-            <li>El equipo queda bloqueado con el resumen. Desde ahí: <span class="btnname">Guardar PDF</span>, <span class="btnname">Imprimir</span> o iniciar un nuevo turno para la siguiente persona.</li>
+            <li>Revisa el resumen (ventas, medios de pago, propinas y efectivo), escribe el efectivo que entregas y las observaciones, y pulsa <span class="btnname">Cerrar turno</span>. La app calcula la diferencia.</li>
+            <li>El equipo queda bloqueado con el resumen. Desde ahí: <span class="btnname">Guardar PDF</span>, <span class="btnname">Imprimir</span> o iniciar un nuevo turno para la siguiente persona. «Seguir sin turno» solo aparece si los turnos son opcionales en el negocio.</li>
           </ol>
           <h3>En el PC Main</h3>
           <figure><img src="img/turnos.jpg" alt="Turnos en el PC Main" /><figcaption>Caja → Turnos de meseros: turnos abiertos y cerrados</figcaption></figure>
           <ul>
-            <li><b>Aprobar o rechazar</b> los turnos que piden los meseros (aparece un aviso arriba).</li>
+            <li><b>Aprobar o rechazar</b> los turnos que piden los meseros (aparece un aviso arriba, en cualquier pestaña). El rechazo lleva un motivo, que el mesero ve en su equipo.</li>
             <li><b>Cerrar un turno administrativamente</b> si el equipo se apagó, se perdió o se quedó sin batería: pide la contraseña y un motivo. También se puede desde el reinicio y al reportar un equipo perdido.</li>
             <li><b>Ventas que llegan después de un cierre administrativo:</b> aparecen en «Por revisar» para <span class="btnname">Marcar como revisado</span>.</li>
             <li><span class="btnname">Confirmar entrega</span>: registra que recibiste el efectivo del turno.</li>
@@ -311,12 +358,12 @@
           <figure><img src="img/venta.jpg" alt="Venta en el PC Main" /><figcaption>Orden con propina sugerida, pago en efectivo y vuelto calculado</figcaption></figure>
           <ol>
             <li><b>Agrega productos</b> tocándolos. Filtra por categoría o usa el buscador.</li>
-            <li><b>Lector de código de barras</b> (opcional): escanea sin el cursor en ningún campo y el producto entra solo.</li>
+            <li><b>Lector de código de barras</b> (opcional): escanea sin el cursor en ningún campo y el producto entra solo. También puedes escribir el código en el buscador y pulsar Enter.</li>
             <li><b>Ajusta cantidades</b> con – / + en «Orden actual».</li>
             <li><b>Propina:</b> marca la sugerida (10 %) o escribe una personalizada.</li>
             <li><b>Método de pago:</b> Efectivo, Tarjeta, Nequi, Daviplata o Transferencia. En efectivo escribe con cuánto paga, o pulsa <span class="btnname">Exacto</span>, y la app calcula el vuelto.</li>
             <li><b>Dividir el pago</b> (efectivo más otro medio): marca la casilla.</li>
-            <li>Pulsa <span class="btnname">Confirmar venta</span>.</li>
+            <li>Mira que «Atiende: …» diga tu nombre y pulsa <span class="btnname">Confirmar venta</span>. La venta queda registrada y se abre el comprobante.</li>
           </ol>
           <div class="phones">
             <figure><img src="img/m_venta.jpg" alt="Venta en el celular" /><figcaption>Productos en el celular</figcaption></figure>
@@ -357,8 +404,8 @@
                 <li><span class="btnname">Enviar por correo</span>: abre tu app de correo con el comprobante.</li>
                 <li>Desde el Historial puedes reimprimir el de cualquier venta.</li>
               </ul>
-              <p>Todos los comprobantes (impreso, PDF, correo y WhatsApp) llevan el título <b>COMPROBANTE DE VENTA</b>, los datos del negocio de Ajustes → Negocio y, al final, la línea «Generado con Bullet POS» con la versión.</p>
-              <div class="note"><b>Importante:</b> el comprobante de Bullet POS <b>no es una factura</b>. Siempre lleva la leyenda «Documento no fiscal. No es factura de venta ni documento equivalente electrónico.», que no se puede quitar.</div>
+              <p>Todos los comprobantes (impreso, PDF, correo y WhatsApp) llevan el título <b>COMPROBANTE DE VENTA</b>, los datos del negocio de Ajustes → Negocio (los mismos en todos los equipos) y, al final, la línea «Generado con Bullet POS» con la versión.</p>
+              <div class="note"><b>Importante:</b> el comprobante de Bullet POS <b>no es una factura</b>. Siempre lleva la leyenda «Documento no fiscal. No es factura de venta ni documento equivalente electrónico.», que no se puede quitar. Si tu negocio está obligado a facturar electrónicamente, debes hacerlo por un medio autorizado.</div>
             </div>
           </div>
         </section>
@@ -370,22 +417,60 @@
             <figure><img src="img/mesas.jpg" alt="Vista de mesas" /><figcaption>Mesas libres y ocupadas</figcaption></figure>
             <figure><img src="img/mesa.jpg" alt="Cuenta de una mesa" /><figcaption>Cuenta de la Mesa 2</figcaption></figure>
           </div>
+          <h3>Atender la mesa</h3>
           <ol>
-            <li>Toca una mesa libre para abrirla y agrega productos.</li>
-            <li>Corrige productos mientras no se haya iniciado el cobro.</li>
-            <li><span class="btnname">Mover mesa</span>: pasa la cuenta completa a otra mesa.</li>
-            <li><span class="btnname">Abono parcial</span>: registra pagos parciales con un medio que <b>recibe dinero</b> (efectivo, tarjeta, Nequi, Daviplata o transferencia). La ventana pide el medio y el valor, con puntos de miles, y muestra lo que queda por pagar. <b>Desde la 2.14.18 no acepta «Fiado»:</b> lo fiado se registra al cobrar la mesa.</li>
-            <li><b>Cobrar:</b> la cuenta se congela al iniciar el cobro, y la mesa se libera solo cuando la venta queda registrada. <span class="btnname">Cancelar cobro</span> si te equivocaste.</li>
-            <li><span class="btnname">Venta rápida</span>: vuelve a la venta de mostrador.</li>
-            <li><span class="btnname">Anular cuenta</span>: solo el PC Main, con contraseña y motivo.</li>
+            <li>Ve a <b>Mesas</b> y toca una mesa libre para abrirla.</li>
+            <li>Agrega productos como en Venta. Se guardan en la mesa y todos los equipos la ven.</li>
+            <li>Corrige productos mientras no se haya iniciado el cobro. No puedes dejar la mesa sin productos: para eso se anula la cuenta.</li>
           </ol>
+          <ul>
+            <li><span class="btnname">Mover mesa</span>: pasa la cuenta completa a otra mesa libre.</li>
+            <li><span class="btnname">Venta rápida</span>: vuelve a la venta de mostrador.</li>
+            <li><b>Dos productos con el mismo nombre</b> salen en líneas separadas, cada uno con su precio. Es mejor darles nombres distintos, por ejemplo «Café» y «Café grande».</li>
+          </ul>
+          <h3>Cobrar la mesa</h3>
+          <ol>
+            <li>Con la mesa abierta, elige el medio de pago. Si es efectivo, escribe cuánto recibes o toca <span class="btnname">Exacto</span>.</li>
+            <li>Toca <span class="btnname">Cobrar mesa</span>. Si el internet está lento, el botón dice «Verificando la mesa con el servidor…»: espera unos segundos.</li>
+            <li>Sale la confirmación con el medio y el valor. Revísala y confirma.</li>
+            <li>La mesa queda libre cuando la venta se registra. Si cancelas, la mesa sigue abierta y sin cambios.</li>
+          </ol>
+          <p>Si la mesa ya tenía un cobro iniciado (por ejemplo, pedido por un mesero), el botón dice <span class="btnname">Confirmar pago</span>. Para volver a cambiar productos, toca <span class="btnname">Cancelar cobro</span>.</p>
+          <figure><img src="img/mesa_cobrar.jpg" alt="Confirmación del cobro de una mesa" /><figcaption>«Cobrar mesa»: un toque y sale la confirmación (datos de ejemplo)</figcaption></figure>
+          <h3>Abono parcial</h3>
+          <p>Sirve cuando cada persona paga lo suyo. No hace falta iniciar el cobro.</p>
+          <ol>
+            <li>Con la mesa abierta, toca <span class="btnname">Abono parcial</span>.</li>
+            <li>Elige el medio y escribe el valor. La ventana muestra lo que queda por pagar.</li>
+            <li>Confirma. Desde ese momento la cuenta queda bloqueada para cambios y se termina de cobrar con <span class="btnname">Confirmar pago</span>.</li>
+          </ol>
+          <p>El abono parcial solo acepta medios que <b>reciben dinero</b> (efectivo, tarjeta, Nequi, Daviplata o transferencia). Lo fiado se registra al cobrar la mesa.</p>
           <div class="two">
             <figure><img src="img/mesa_abono.jpg" alt="Ventana de abono parcial de una mesa, sin el medio Fiado" /><figcaption>Abono parcial: solo medios que reciben dinero (sin «Fiado»)</figcaption></figure>
             <figure><img src="img/mesa_cobro_fiado.jpg" alt="Ventana Cobro con fiado de una mesa" /><figcaption>Cobro de mesa con fiado: «Se fía $X a &lt;cliente&gt;…»</figcaption></figure>
           </div>
-          <div class="tip"><b>Caja estricta</b> (ver <a href="#caja-politica">Política de caja</a>): con la caja cerrada, el cobro final y los abonos parciales <b>en efectivo</b> se detienen con el aviso «Caja cerrada» y las opciones <span class="btnname">Abrir caja</span> o <span class="btnname">Cobrar sin caja (excepción)</span>. La mesa no se traba: sigue con su cobro iniciado, y puedes abrir la caja, cobrar con otro medio o cancelar el cobro.</div>
+          <h3 id="mesa-anular">Anular la cuenta de una mesa</h3>
+          <p><b>En el PC Main:</b> abre la mesa, toca <span class="btnname">Anular cuenta</span>, escribe el motivo y la contraseña. Queda en la auditoría.</p>
+          <p><b>Desde el celular del mesero</b> (necesita el módulo «Solicitudes de cobro» encendido):</p>
+          <ol>
+            <li>El mesero abre la mesa, toca <span class="btnname">Pedir anulación de la mesa</span> y escribe el motivo.</li>
+            <li>Su equipo dice «Anulación pedida, esperando al PC Main». Mientras espera puede tocar <span class="btnname">Cancelar pedido de anulación</span>.</li>
+            <li>En el PC Main, toca <b>Solicitudes</b>. Sale «Anulación de la Mesa N» con quién la pide, el motivo, los productos y el valor.</li>
+            <li>Pulsa <span class="btnname">Aprobar anulación</span> (pide la contraseña y conexión a internet) o <span class="btnname">Rechazar</span>, con un motivo opcional.</li>
+            <li>El mesero ve la respuesta: «Anulación aprobada: la Mesa N se libera» o «Rechazada: …». Si se rechaza, la mesa sigue igual.</li>
+          </ol>
+          <ul>
+            <li>Si la cuenta cambió desde que se pidió la anulación, el PC Main lo avisa con el valor de antes y el de ahora.</li>
+            <li>Si la mesa se cobra o se libera antes, el pedido se cierra solo.</li>
+            <li>Una mesa con la anulación pedida no se puede mover.</li>
+            <li>Sin el módulo «Solicitudes de cobro» no aparece el botón: el mesero debe avisar al PC Main.</li>
+          </ul>
+          <div class="phones">
+            <figure><img src="img/m_anular_mesa.jpg" alt="Mesa en el equipo del mesero con el botón para pedir la anulación" /><figcaption>En el celular del mesero: «Pedir anulación de la mesa»</figcaption></figure>
+          </div>
+          <figure><img src="img/solicitud_anulacion.jpg" alt="Solicitudes en el PC Main con una anulación pedida" /><figcaption>En el PC Main: «Aprobar anulación» o «Rechazar» (datos de ejemplo)</figcaption></figure>
+          <div class="tip"><b>Caja estricta</b> (ver <a href="#caja-politica">Política de caja</a>): con la caja cerrada, el cobro final y los abonos parciales <b>en efectivo</b> se detienen con el aviso «Caja cerrada» y las opciones <span class="btnname">Abrir caja</span> o <span class="btnname">Cobrar sin caja (excepción)</span>. La mesa no se traba: puedes abrir la caja, cobrar con otro medio o cancelar el cobro.</div>
         </section>
-
         <section class="sec" id="solicitudes">
           <h2><span class="n">9</span> Solicitudes de cobro</h2>
           <p class="lead">Para equipos sin «Cobro directo», típico del perfil «Negocio con meseros».</p>
@@ -394,6 +479,12 @@
             <li>El PC Main ve <span class="btnname">Ver solicitudes</span>, la carga y cobra, o la <b>rechaza</b> con un motivo.</li>
             <li>La venta queda a nombre del mesero, cobrada por el PC Main.</li>
           </ol>
+          <ul>
+            <li><b>El recibo sale cuando se cobra de verdad.</b> Al enviarla, el mesero ve «Solicitud enviada. El recibo se genera cuando el Main confirme el cobro.».</li>
+            <li><b>Cómo va cada una:</b> en «Solicitudes», arriba, el mesero ve si está pendiente, cobrada, rechazada o cancelada. «Pendiente de enviar (sin conexión)» significa que el PC Main todavía no la tiene.</li>
+            <li><b>Con dos PC Main:</b> si el otro ya la cobró, sale «Solicitud ya resuelta» y no se registra otra venta. Si esa venta se anuló y hay que cobrarla otra vez, el mesero envía una solicitud nueva.</li>
+            <li><b>Anular una mesa</b> también se pide por aquí: ver <a href="#mesa-anular">Anular la cuenta de una mesa</a>.</li>
+          </ul>
           <p><b>Con la caja cerrada:</b> con la política <b>flexible</b>, al aceptar la solicitud la app pregunta si cobrar de todas formas (la venta queda sin caja). Con la <b>estricta</b>, aceptar no pregunta nada: al cobrar en <b>efectivo</b> aparece el aviso «Caja cerrada» con <span class="btnname">Abrir caja</span> o la excepción <span class="btnname">Cobrar sin caja</span>. Por otros medios se cobra normalmente.</p>
           <p>Una tablet <b>con</b> «Cobro directo» y la caja estricta cerrada no cobra en efectivo: la app ofrece <span class="btnname">Enviar solicitud al PC Main</span> (si las solicitudes están encendidas), y el PC Main la cobra al abrir la caja o con la excepción.</p>
         </section>
@@ -404,22 +495,23 @@
           <figure><img src="img/caja.jpg" alt="Control de caja" /><figcaption>Control de caja: base, efectivo esperado, cobrado por medio de pago y cuadre en vivo</figcaption></figure>
           <h3>Durante el día</h3>
           <ul>
-            <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre (con la política estricta, el efectivo no se cobra: ver <a href="#caja-politica">Política de caja</a>). Los <b>abonos de clientes en efectivo</b> y las entregas a caja sí exigen la caja abierta; los abonos por otros medios se registran sin caja (2.14.17).</li>
-            <li><b>Movimientos de caja:</b> ingresos y salidas con motivo, con contraseña.</li>
+            <li><span class="btnname">Abrir caja</span> con la base del día, antes de vender. Si la caja está cerrada, Venta muestra el aviso «La caja está cerrada»: lo que se venda queda <b>sin caja</b> y no entra en ningún cierre (con la política estricta, el efectivo no se cobra: ver <a href="#caja-politica">Política de caja</a>). Los <b>abonos de clientes en efectivo</b> y las entregas a caja sí exigen la caja abierta; los abonos por otros medios se registran sin caja.</li>
+            <li><b>Movimientos de caja:</b> registra <b>ingresos</b> (cambio, base adicional) y <b>salidas</b> (pago a proveedor, gastos) con categoría y motivo. Pide la contraseña.</li>
             <li><span class="btnname">Arqueo parcial</span>: cuenta el efectivo sin cerrar.</li>
             <li><b>Efectivo fuera de caja:</b> el efectivo de ventas hechas con la caja cerrada no está en el cajón de ninguna caja. El Cuadre diario lo muestra aparte.</li>
+            <li><b>Con la caja cerrada</b>, la base, el efectivo esperado y las ventas de la sesión muestran «—»: no hay una caja que cuadrar.</li>
             <li><span class="btnname">Corte X</span>: imprime el estado actual sin cerrar.</li>
           </ul>
           <h3 id="caja-modulo">Usar o no la Caja (módulo Caja)</h3>
           <p>Hay negocios que trabajan sin abrir ni cerrar caja, por ejemplo una tienda pequeña atendida por su dueño. Para ellos, la Caja se puede apagar.</p>
           <ul>
-            <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación → tarjeta Caja</span>, casilla <b>«Activar el módulo Caja»</b> (2.14.23: tiene su propia tarjeta). Se guarda al instante.</li>
+            <li><b>Dónde:</b> <span class="btnname">Ajustes → Seguridad y operación → tarjeta Caja</span>, casilla <b>«Activar el módulo Caja»</b>. Se guarda al instante.</li>
             <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja. Pide la contraseña. Si el negocio sincroniza con la nube, necesita conexión; en modo local no. En el segundo PC Main la casilla se ve, pero no se puede cambiar, aunque tenga «Caja compartida». El cambio queda en la auditoría.</li>
             <li><b>Cuándo no se puede apagar:</b> con una caja abierta en el negocio, o con operaciones de caja todavía sin sincronizar. Primero se cierra la caja y se espera a que todo se envíe.</li>
             <li><b>Con la Caja apagada:</b>
               <ul>
                 <li>se vende, se cobran las solicitudes y se reciben abonos sin abrir caja; nada de eso queda asociado a una caja;</li>
-                <li>en Seguridad y operación, «Separar el cobro de los meseros de la entrega a caja» queda deshabilitada con la nota «Requiere el módulo Caja»; su valor se conserva (2.14.23);</li>
+                <li>en Seguridad y operación, «Separar el cobro de los meseros de la entrega a caja» queda deshabilitada con la nota «Requiere el módulo Caja»; su valor se conserva;</li>
                 <li>los cobros de los meseros ya no quedan pendientes de entrega a caja;</li>
                 <li>la pestaña Caja desaparece en todos los equipos, y con ella sus tarjetas: <b>Turnos de meseros</b>, <b>Cobros pendientes de entrega a caja</b>, <b>Cuadre diario</b>, <b>Historial de cajas</b> y <b>Configuración de caja</b>;</li>
                 <li>no hay apertura, movimientos, arqueos ni cierre, así que nadie compara el efectivo contado con el esperado: un faltante no se detecta;</li>
@@ -431,7 +523,7 @@
             <li><b>Para volver a usarla:</b> se marca otra vez la casilla en Ajustes. Desde ese momento hay que abrir la caja con la base del día. Las ventas hechas con la Caja apagada no entran en ninguna caja. Vuelve con la política <b>flexible</b>. Con la caja cerrada, la app avisa en Venta y, al aceptar una solicitud de cobro, pregunta si cobrar de todas formas: esa venta queda sin caja.</li>
           </ul>
           <div class="warn">Apágala solo si el negocio no usa meseros con turnos ni entregas a caja, y si aceptas no controlar el efectivo con un cierre. En cafeterías, restaurantes y negocios con varios vendedores, déjala encendida.</div>
-          <h3 id="caja-politica">Política de caja: Sin Caja, flexible o estricta (2.14.17)</h3>
+          <h3 id="caja-politica">Política de caja: Sin Caja, flexible o estricta</h3>
           <ul>
             <li><b>Dónde:</b> <span class="btnname">Caja → Configuración de caja → Política de caja</span>. Tres opciones:
               <ul>
@@ -441,7 +533,7 @@
               </ul>
             </li>
             <li><b>Quién:</b> solo el <b>Main principal</b>, con el permiso de Caja, la contraseña y conexión. El cambio queda en la auditoría («política de caja»). Para volver a encender la Caja después de «Sin Caja» se usa la casilla de Ajustes.</li>
-            <li><b>Al elegir «estricta»</b> la app advierte: <b>si el PC Main principal no está disponible, el efectivo solo se podrá cobrar con la excepción</b> (solo él abre la caja). Desde la 2.15.0, un segundo PC Main con «Caja compartida» también la abre (ver <a href="#caja-compartida">Caja compartida</a>).</li>
+            <li><b>Al elegir «estricta»</b> la app advierte: <b>si el PC Main principal no está disponible, el efectivo solo se podrá cobrar con la excepción</b> (solo él abre la caja). Un segundo PC Main con «Caja compartida» también la abre (ver <a href="#caja-compartida">Caja compartida</a>).</li>
             <li><b>Con la caja cerrada, en el PC Main</b> aparece la ventana «Caja cerrada» con <span class="btnname">Abrir caja</span> (en el Main principal o en el segundo con «Caja compartida») y <span class="btnname">Cobrar sin caja (excepción)</span>.</li>
             <li><b>Excepción «Cobrar sin caja»:</b> solo en un PC Main: el Main principal o <b>un segundo PC Main</b>, que también la puede autorizar con la contraseña (no necesita el permiso de Caja). Pide la <b>contraseña administrativa</b> y un <b>motivo</b> (no puede quedar vacío). La venta queda <b>«Sin caja»</b>: aparece en la columna «Caja» del Excel y en «Efectivo fuera de caja» del Cuadre diario. La auditoría registra <b>«Cobro en efectivo sin caja (excepción)»</b> con la venta, el efectivo y el motivo.</li>
             <li><b>En una tablet</b> no hay excepción ni «Abrir caja»: el aviso dice que no se puede cobrar en efectivo hasta que el PC Main abra la caja. Puede cobrar con otro medio o <b>enviar la solicitud al PC Main</b>.</li>
@@ -449,31 +541,30 @@
             <li>Con la estricta, «Efectivo fuera de caja» del Cuadre diario debería quedar en $0: <b>un valor distinto de cero es una señal de revisión</b>. Revisa: excepciones, ventas de antes del cambio, equipos sin actualizar o sin conexión, y cobros de meseros pendientes de entrega.</li>
           </ul>
           <div class="warn"><b>Es un control de la aplicación, no una garantía del servidor.</b> Un equipo con una versión anterior de la app no lo aplica hasta actualizarse. Un equipo sin conexión decide con la última caja que conoce: si cree que la caja sigue abierta pero ya se cerró, la venta llega como venta tardía de esa caja.</div>
-          <h3 id="caja-compartida">Caja compartida: el segundo PC Main también opera la caja (2.15.0)</h3>
+          <h3 id="caja-compartida">Caja compartida: el segundo PC Main también opera la caja</h3>
           <p>Por defecto, la caja la opera solo el <b>Main principal</b>. Con el permiso <b>«Caja compartida»</b>, un segundo PC Main también la opera. Sigue siendo <b>una sola caja y una sola sesión</b>.</p>
           <figure><img src="img/caja_compartida.jpg" alt="Permiso Caja compartida en Permisos del segundo PC Main" /><figcaption>Permiso «Caja compartida» marcado, con su aviso (datos de ejemplo)</figcaption></figure>
           <ul>
             <li><b>Qué puede hacer con el permiso:</b> abrir y cerrar la caja, registrar movimientos, arqueos parciales y correcciones, y confirmar entregas. Lo hace sobre la caja abierta, aunque la haya abierto el otro equipo, y también cierra la caja que abrió el otro.</li>
             <li><b>Qué sigue siendo solo del principal:</b> la configuración de la caja: activar el módulo, la política, las propinas, el cierre rápido y el recordatorio.</li>
-            <li><b>Cómo se da:</b> en el <b>Main principal</b>, Ajustes → Equipos y personal → <span class="btnname">Permisos de …</span>, casilla <b>«Caja compartida»</b>, que viene sin marcar. Al marcarla aparece el aviso «Con Caja compartida, abrir y cerrar caja requiere conexión en todos los equipos». Al guardar, la app pregunta <b>«¿Ya publicaste las reglas 2.19 en este proyecto?»</b>, pide la contraseña y deja el cambio en la auditoría. Ningún nivel («Solo operación», «Administrador», «Todo permitido») la marca. El permiso «Caja» de versiones anteriores ya no existe y no la concede.</li>
+            <li><b>Cómo se da:</b> en el <b>Main principal</b>, Ajustes → Equipos y personal → <span class="btnname">Permisos de …</span>, casilla <b>«Caja compartida»</b>, que viene sin marcar. Al marcarla aparece el aviso «Con Caja compartida, abrir y cerrar caja requiere conexión en todos los equipos». Al guardar, la app pregunta <b>«¿Ya publicaste las reglas 2.19 en este proyecto?»</b>: es una configuración del servidor. Si no sabes si ya está hecha, cancela y pregunta a soporte. Después pide la contraseña y deja el cambio en la auditoría. Ningún nivel («Solo operación», «Administrador», «Todo permitido») la marca. <b>También da acceso a Clientes</b>, saldos y abonos, si el equipo tiene además el permiso «Clientes y fiado».</li>
             <li><b>Siempre con internet en el segundo PC Main:</b> sin conexión no abre, no cierra, no registra movimientos, arqueos ni correcciones y no confirma entregas. Avisa «Sin conexión: este PC Main opera la caja compartida solo con internet. No se guardó nada…». Nada queda pendiente para después.</li>
             <li><b>También en el principal:</b> mientras algún segundo PC Main tenga «Caja compartida», el principal <b>tampoco abre ni cierra sin conexión</b> (avisa «Sin conexión: con Caja compartida, abrir y cerrar caja requiere conexión en todos los equipos…»). Los movimientos y arqueos de una caja que abrió el propio principal sí se guardan sin conexión, como siempre. La tarjeta Caja de Ajustes lo explica.</li>
-            <li><b>Si las reglas de Firebase no están publicadas:</b> el segundo PC Main ve «Este negocio aún no tiene las reglas de Caja compartida publicadas. Pide al dueño que las publique.» y no se guarda nada.</li>
-            <li><b>Quién lo hizo:</b> la app toma la persona de «Personal y PIN» que entró con su PIN a ese PC Main, sin preguntar en cada movimiento. Guarda su nombre, su identificador y el equipo en la apertura, el cierre, los movimientos, los arqueos y las entregas. Las correcciones guardan el nombre y la auditoría guarda el identificador. El <b>Historial de cajas</b> muestra «Abrió: persona · equipo · Cerró: persona · equipo».</li>
+            <li><b>Si falta esa configuración del servidor:</b> el segundo PC Main ve «Este negocio aún no tiene las reglas de Caja compartida publicadas. Pide al dueño que las publique.» y no se guarda nada. Escribe a soporte.</li>
+            <li><b>Quién lo hizo:</b> la app toma la persona de «Personal y PIN» que entró con su PIN a ese PC Main, sin preguntar en cada movimiento. El <b>Historial de cajas</b> muestra «Abrió: persona · equipo · Cerró: persona · equipo».</li>
             <li><b>Si otro equipo ya cerró la caja</b> mientras contabas, el cierre no se guarda. La ventana de cierre queda abierta con tus valores y el aviso <b>«Ya la cerró [persona · equipo]; tu conteo no quedó guardado»</b>: anota tu conteo antes de cerrarla. La caja queda cerrada en tu equipo, como en el que la cerró. Si el cierre que reintentas es el tuyo (por ejemplo, un cierre guardado sin conexión antes de activar la Caja compartida), se da por bueno sin aviso.</li>
             <li><b>Arqueos:</b> el cierre conserva los arqueos de los dos equipos.</li>
             <li><b>Quitar el permiso o revocar al segundo PC Main con la caja abierta</b> está permitido: el principal cierra esa caja. Si el otro equipo tenía operaciones de caja guardadas, quedan en revisión en ese equipo.</li>
           </ul>
-          <div class="warn"><b>Con equipos de versiones distintas:</b> un principal 2.14.x no muestra la casilla. Si el segundo PC Main ya tenía el permiso, un principal sin actualizar puede borrar al cerrar los arqueos del otro equipo: actualiza primero el principal.</div>
-          <h3 id="caja-entregas">Cobros pendientes de entrega a caja (2.14.20)</h3>
+          <h3 id="caja-entregas">Cobros pendientes de entrega a caja</h3>
           <p>Cuando un mesero cobra en su equipo con <b>Cobro directo</b> y está activo <b>«Separar el cobro de la entrega»</b>, el efectivo queda <b>pendiente de entrega</b>: el cliente ya pagó, pero el dinero lo tiene el mesero y todavía no está en el cajón. Por eso no cuenta en ninguna caja hasta que el PC Main confirma que lo recibió.</p>
           <figure><img src="img/entregas_pendientes.jpg" alt="Indicador de entregas pendientes y lista de cobros pendientes" /><figcaption>Indicador «Entregas pendientes» en la cabecera y Caja → Cobros pendientes de entrega a caja</figcaption></figure>
           <ul>
             <li><b>Indicador en la cabecera:</b> el <b>PC Main principal</b> muestra «Entregas pendientes: N · $X» mientras haya cobros por recibir. Se actualiza solo y <b>suena una vez</b> (el mismo sonido de las solicitudes de cobro) cuando llega una entrega nueva. Al abrir la app con entregas que ya existían no suena. En pantallas angostas (celular) muestra solo el ícono y el número. Al tocarlo lleva a <span class="btnname">Caja → Cobros pendientes de entrega a caja</span>. Desaparece cuando no queda ninguna. Es solo informativo: no cambia la caja.</li>
-            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal o, desde la 2.15.0, en un segundo PC Main con «Caja compartida». Si un segundo PC Main sin ese permiso llega a ver la tarjeta de entregas, dice <b>«Solo el PC Main principal (o un PC Main con «Caja compartida») confirma las entregas»</b> y no trae botones.</li>
+            <li>El segundo PC Main y las tablets no muestran el indicador. Las entregas se confirman en el PC Main principal o en un segundo PC Main con «Caja compartida». Si un segundo PC Main sin ese permiso llega a ver la tarjeta de entregas, dice <b>«Solo el PC Main principal (o un PC Main con «Caja compartida») confirma las entregas»</b> y no trae botones.</li>
             <li><b>La lista</b> muestra la mesa, el mesero, el valor, la <b>fecha de la venta</b> y el equipo. Si la venta es de un día anterior, aparece la marca <b>«venta de otro día»</b>.</li>
             <li><span class="btnname">Confirmar entrega</span> (o <span class="btnname">Confirmar entrega de todo</span>) registra que recibiste el efectivo. Necesita la caja abierta.</li>
-            <li><b>Entrega incompleta (2.15.0, caja compartida):</b> cuando la entrega va directo al servidor (en el segundo PC Main con «Caja compartida», o en el principal con la caja de otro equipo), los cobros se envían de a dos. Si la conexión se corta a mitad, los ya enviados quedan confirmados y la tarjeta muestra <b>«Entrega incompleta: X de N cobro(s) … confirmados; faltan …»</b> con el motivo. Los que faltan siguen pendientes y no cuentan en la caja. Al confirmarlos de nuevo, con conexión, se completa la misma entrega <b>sin volver a escribir el valor recibido</b>; la diferencia de esa entrega cuenta una sola vez.</li>
+            <li><b>Entrega incompleta (caja compartida):</b> si la conexión se corta a mitad de una entrega, los ya enviados quedan confirmados y la tarjeta muestra <b>«Entrega incompleta: X de N cobro(s) … confirmados; faltan …»</b> con el motivo. Los que faltan siguen pendientes y no cuentan en la caja. Al confirmarlos de nuevo, con conexión, se completa la misma entrega <b>sin volver a escribir el valor recibido</b>; la diferencia de esa entrega cuenta una sola vez.</li>
             <li><b>¿A qué caja entra?</b> A la caja que esté <b>abierta en el momento de confirmar</b>, aunque la venta sea de otro día. Por eso una venta de ayer confirmada hoy suma en la caja de hoy.</li>
           </ul>
           <figure><img src="img/entregas_segundo_main.jpg" alt="Tarjeta de entregas en el segundo PC Main" /><figcaption>En un segundo PC Main sin «Caja compartida»: el aviso y la lista, sin botones para confirmar (datos de ejemplo)</figcaption></figure>
@@ -487,7 +578,7 @@
             <li><span class="btnname">Cerrar caja</span> (con contraseña).</li>
             <li><b>Si algún equipo no ha terminado de enviar, o hay entregas pendientes</b>, aparece <b>Esperar sincronización</b> con el estado de cada equipo y el recuadro <b>«ANTES DE CERRAR LA CAJA»</b>, que separa dos cosas distintas:
               <ul>
-                <li><b>Ventas de este equipo aún no confirmadas por Firebase</b>: solo aparece si las hay. Si cierras igual, las ventas que lleguen después conservan esta caja y quedan como <b>ventas tardías</b> para conciliar.</li>
+                <li><b>Ventas de este equipo aún no confirmadas por Firebase</b> (la nube donde se guardan los datos): solo aparece si las hay. Si cierras igual, las ventas que lleguen después conservan esta caja y quedan como <b>ventas tardías</b> para conciliar.</li>
                 <li><b>Entregas pendientes: N por $X</b>, con el equipo de cada una. Ese dinero lo tienen los meseros y <b>no está en esta caja</b>. Entrará en la caja que esté abierta cuando se confirme la entrega.</li>
               </ul>
               La ventana se revisa sola y pasa al cierre en cuanto todo llega. Si no puedes esperar, <span class="btnname">Cerrar con advertencias</span>: el cierre queda marcado. Antes de cerrar con entregas pendientes, lo mejor es recibir el dinero y confirmarlas en <a href="#caja-entregas">Cobros pendientes de entrega a caja</a>. Si cierras igual, quedan pendientes y se confirman después en la caja nueva.</li>
@@ -502,19 +593,17 @@
             <li><b>Datáfono y transferencias</b> vienen <b>llenos con lo registrado en las ventas</b>. Compáralos con el cierre del datáfono y con tus cuentas, y corrígelos si no coinciden: la app muestra la diferencia.</li>
           <li>Revisa esperado, contado y diferencia; si es grande, escribe una observación.</li>
           <div class="warn"><b>Diferencia grande al cerrar:</b> si la diferencia entre lo contado y lo esperado llega al monto de <b>«Observación obligatoria si la diferencia de caja es de»</b> (Ajustes → Seguridad y operación; viene en $5.000), la app no deja cerrar hasta que escribas una observación. La diferencia queda registrada en el cierre.</div>
-          <li><span class="btnname">Imprimir cierre</span>: incluye base, ventas por medio de pago, propinas, cada movimiento de caja, la diferencia y la firma.</li>
+          <li><span class="btnname">Imprimir cierre</span>: incluye base, ventas por medio de pago, propinas, cada movimiento de caja, la diferencia y la firma. Puedes elegir el último cierre, uno anterior o el corte X de la caja abierta.</li>
           </ol>
 
-          <h3>Correcciones contables (append-only)</h3>
-          <p>Si un movimiento de caja quedó mal (ingreso o egreso con importe errado), no se borra: se crea una <b>corrección</b> vinculada al movimiento original. La corrección registra el nuevo importe, el motivo (obligatorio), quién la hizo y cuándo. El movimiento original nunca desaparece, y la auditoría conserva ambas versiones.</p>
-          <ul>
-            <li>En la lista de movimientos de la <b>caja abierta</b>, pulsa <span class="btnname">Editar</span> en el movimiento y escribe la contraseña. Se abre <b>Corregir movimiento de caja</b>. Los movimientos de cajas ya cerradas no se corrigen.</li>
-            <li>Elige el tipo corregido (Ingreso de efectivo o Egreso de efectivo), escribe el nuevo importe y el motivo.</li>
-            <li>La app crea una nueva entrada tipo «corrección» con <span class="btnname">Guardar corrección</span>. Queda vinculada al movimiento original mediante su ID.</li>
-            <li>Si el movimiento original ya tiene correcciones previas, la nueva se encadena sobre la última (corrección de corrección). La secuencia se lleva en Firestore con <code>correctionSeq</code> y <code>closedAfterSeq</code> para que un cierre remoto no sobreescriba uno más nuevo.</li>
-          </ul>
-          <div class="tip">Nada se elimina: el historial de caja es inmutable. Una corrección agrega, no reemplaza.</div>
-
+          <h3 id="caja-corregir">Corregir un movimiento de caja</h3>
+          <p>Un ingreso o una salida mal registrados <b>no se borran</b>: se corrigen, y el original se conserva.</p>
+          <ol>
+            <li>En la lista de movimientos de la <b>caja abierta</b>, pulsa <span class="btnname">Editar</span> en el movimiento y escribe la contraseña.</li>
+            <li>En <b>«Corregir movimiento de caja»</b> elige el tipo corregido (Ingreso o Egreso de efectivo), el nuevo importe y el motivo (obligatorio).</li>
+            <li>Pulsa <span class="btnname">Guardar corrección</span>. La lista muestra la corrección junto al movimiento original, con quién la hizo y cuándo.</li>
+          </ol>
+          <p>Los movimientos de una caja <b>ya cerrada</b> no se corrigen. Si hay correcciones sin conciliar, la app no deja cerrar la caja hasta revisarlas.</p>
           <div class="two">
             <figure><img src="img/cierre_base.jpg" alt="¿Olvidaste sumar la base?" /><figcaption>«¿Olvidaste sumar la base?» y datáfono y transferencias prellenados</figcaption></figure>
             <figure><img src="img/esperar_sync.jpg" alt="Esperar sincronización" /><figcaption>Esperar sincronización: el estado de cada equipo antes de cerrar</figcaption></figure>
@@ -531,20 +620,74 @@
           </ul>
           <figure><img src="img/config_caja.jpg" alt="Configuración de caja" /><figcaption>Cierre rápido y recordatorio de cierre</figcaption></figure>
           <p>Nada de esto cambia los cálculos: el esperado y las diferencias se calculan igual que siempre, y los cierres anteriores se ven como antes.</p>
-          <div class="tip"><b>Cuadre diario:</b> resumen del día con ventas, anuladas, ingresos y salidas, y cierres. Se imprime y se exporta a Excel. El efectivo se separa en <b>«Efectivo en caja»</b> (ventas con caja abierta) y <b>«Efectivo fuera de caja»</b> (ventas sin caja); si ese día se abrió alguna caja, aparece además el aviso «Ventas en efectivo sin caja abierta» con el valor y el número de ventas ($0 si no hubo). Cada caja se identifica con un código corto de 8 caracteres. Si una venta hecha sin internet llega después del cierre, aparece como <b>venta tardía</b> para <span class="btnname">Registrar conciliación</span>.</div>
+          <div class="tip"><b>Cuadre diario:</b> resumen del día con ventas, anuladas, ingresos y salidas, y cierres. Se imprime y se exporta a Excel. El efectivo se separa en <b>«Efectivo en caja»</b> (ventas con caja abierta) y <b>«Efectivo fuera de caja»</b> (ventas sin caja); si ese día se abrió alguna caja, aparece además el aviso «Ventas en efectivo sin caja abierta» con el valor y el número de ventas ($0 si no hubo). Cada caja se identifica con un código corto de 8 caracteres. La línea «Ventas sin caja (no efectivo): N · $X» es solo informativa: son ventas por Nequi, Daviplata, tarjeta o transferencia hechas sin caja abierta. También sale en el reporte Z y en el Corte X.</div>
+          <h3 id="caja-despues">Dinero que llega después del cierre</h3>
+          <p>Puede pasar cuando un equipo estaba sin internet y no sabía que la caja ya se había cerrado. La caja cerrada no se modifica. Hay dos casos:</p>
+          <div class="tw"><table>
+            <tr><th>Caso</th><th>Qué hacer</th></tr>
+            <tr><td><b>La venta se hizo antes del cierre</b>, pero llegó después (venta tardía).</td><td>En Caja, tarjeta «Ajustes posteriores y ventas tardías», pulsa <span class="btnname">Registrar conciliación</span> en esa caja.</td></tr>
+            <tr><td><b>El efectivo se cobró después del cierre</b> (una venta o un abono de un cliente).</td><td>Pásalo a la caja abierta, con los pasos de abajo.</td></tr>
+          </table></div>
+          <p><b>Pasar el efectivo a la caja abierta</b> (solo en el PC Main principal):</p>
+          <ol>
+            <li>Arriba sale un aviso como «Hay N venta(s) en efectivo cobradas después del cierre de su caja ($X). Pásalas a la caja abierta.». Toca <span class="btnname">Ver en Caja</span>. Si no hay caja abierta, ábrela primero.</li>
+            <li>En la tarjeta «Ajustes posteriores y ventas tardías», junto a cada venta o abono, pulsa <span class="btnname">Pasar a la caja abierta</span> y escribe la contraseña.</li>
+            <li>Lee la confirmación y acepta. En la caja abierta debe verse un ingreso por ese valor, y en la cerrada, «Pasada a la caja…».</li>
+          </ol>
+          <ul>
+            <li>El dinero cuenta una sola vez. En el Corte X y el reporte Z sale como «incluye conciliación»; en el Cuadre diario, como «Conciliación (ya en Efectivo)».</li>
+            <li><b>Si después anulas esa venta o ese abono</b>, primero registra en Caja la salida del efectivo. Luego marca la casilla «Ya registré la salida de efectivo por $X». Sin internet, la app no deja anularlo, porque no puede comprobarlo.</li>
+          </ul>
+          <figure><img src="img/caja_pasar.jpg" alt="Venta cobrada después del cierre con el botón Pasar a la caja abierta" /><figcaption>«Ajustes posteriores y ventas tardías»: «Pasar a la caja abierta» (datos de ejemplo)</figcaption></figure>
+          <p><b>Ajustes posteriores:</b> si algo cambió después de cerrar, al volver a imprimir el Z y en el Excel del cierre sale una sección aparte con esos ajustes. Las cifras del cierre original no cambian. Corregir el medio de pago de una venta de la <b>caja abierta</b> no crea ajustes: el efectivo esperado se recalcula solo.</p>
+          <h3 id="caja-revision">Caja en revisión</h3>
+          <p>Aquí quedan las operaciones de caja que el equipo guardó y no pudo enviar con seguridad. No se envían solas. Para verlas, toca <span class="btnname">Revisar</span> en el aviso, o el indicador de sincronización → tarjeta <b>«Caja en revisión»</b>.</p>
+          <figure><img src="img/caja_revision.jpg" alt="Tarjeta Caja en revisión" /><figcaption>«Caja en revisión», con una operación marcada «No reenviar» (datos de ejemplo)</figcaption></figure>
+          <ol>
+            <li>Con internet, pulsa <span class="btnname">Comprobar con el servidor</span>. Solo consulta; no cambia nada. Cada operación queda con su resultado (tabla de abajo).</li>
+            <li>Pulsa <span class="btnname">Exportar todas</span> y guarda el archivo.</li>
+            <li>Si es una caja de este equipo que no llegó, selecciona una de sus operaciones y pulsa <span class="btnname">Reintentar envío</span>. Solo lo hace el PC Main principal, con internet y sin otra caja abierta en el negocio.</li>
+            <li>Si ya no hace falta, el PC Main principal puede <span class="btnname">Descartar seleccionadas</span>. Pide exportar antes, confirmar y escribir la contraseña. <b>No se puede deshacer.</b></li>
+          </ol>
+          <div class="tw"><table>
+            <tr><th>Resultado</th><th>Qué significa</th></tr>
+            <tr><td>«Ya está en el servidor»</td><td>No falta nada.</td></tr>
+            <tr><td>«Existe con datos distintos»</td><td>Está, pero no coincide. Expórtala y compárala antes de decidir.</td></tr>
+            <tr><td>«No está»</td><td>No llegó. Si además dice «Puede ser dinero que no llegó», compárala con el conteo de esa caja antes de descartarla.</td></tr>
+            <tr><td>«La caja ya no existe en el servidor (borrada por un reinicio de datos)»</td><td>Es de antes de un reinicio de datos.</td></tr>
+            <tr><td>«No se pudo comprobar»</td><td>Revisa el internet y vuelve a intentarlo.</td></tr>
+          </table></div>
+          <div class="warn"><b>Una operación marcada «No reenviar» no se debe reintentar:</b> la caja ya la tiene en cuenta y enviarla la contaría dos veces. <b>En el segundo PC Main y en los celulares, estas entradas solo se pueden ver o exportar;</b> descartarlas lo hace el PC Main principal.</div>
+          <p><b>«Caja antigua en recuperación»:</b> es una caja vieja que quedó abierta en el servidor porque su cierre no se guardó. No se puede cobrar en ella. En «Caja en revisión», pulsa <span class="btnname">Reintentar envío</span> para terminar de cerrarla y después abre una caja nueva.</p>
         </section>
 
         <section class="sec" id="historial">
           <h2><span class="n">11</span> Historial de ventas</h2>
           <figure><img src="img/historial.jpg" alt="Historial de ventas" /><figcaption>Historial con el detalle de cada venta</figcaption></figure>
+          <p>Cada venta muestra la fecha, los productos, el medio de pago, el total, la persona, el equipo y la mesa. Los equipos secundarios solo ven las suyas.</p>
           <ul>
             <li><b>Filtros</b> (PC Main): Dispositivo, Mesero, Mesa, Método, Estado y las fechas <b>Desde</b> y <b>Hasta</b>. <span class="btnname">Limpiar filtros</span> vuelve a mostrar todo. En un celular pasan a varias filas.</li>
             <li><span class="btnname">Comprobante</span>: reimprimir o compartir.</li>
-            <li><span class="btnname">Anular</span> (PC Main): con motivo; la venta queda marcada y deja de sumar. Si descontó inventario, se devuelve.</li>
+            <li><span class="btnname">Anular</span> (PC Main): con motivo; la venta queda marcada y deja de sumar. Si descontó inventario, se devuelve. Si su efectivo ya se pasó a la caja abierta, primero registra la salida (ver <a href="#caja-despues">Dinero que llega después del cierre</a>).</li>
             <li><span class="btnname">Corregir pago</span> (PC Main): cambia el medio de pago, con registro.</li>
             <li><b>Columna «Caja» en el Excel de ventas</b> (y en «Ventas por dispositivo»): el código corto de la caja de cada venta, o <b>«Sin caja»</b>. Un cobro de mesero que todavía no se entrega a caja figura «Sin caja» hasta que se confirma la entrega; entonces toma la caja que lo recibió.</li>
-            <li><b>Archivar mes</b> y <b>Exportar Excel</b>. El respaldo JSON y «Restaurar» están en <span class="btnname">Ajustes → Datos y respaldos</span> (desde la 2.11.2). Haz un respaldo cada semana.</li>
+            <li><span class="btnname">Archivar mes</span>: descarga las ventas del mes en Excel y las saca de la lista para que la app sea más ágil. No se borran: siguen guardadas en el servidor. Es la forma de empezar un período nuevo <b>sin borrar ventas</b>.</li>
+            <li><span class="btnname">Exportar Excel</span>: un libro con productos, ventas, caja y lo demás de tu tipo de negocio. Solo salen las hojas con datos.</li>
+            <li>El respaldo JSON y «Restaurar» están en <span class="btnname">Ajustes → Datos y respaldos</span>.</li>
           </ul>
+          <h3 id="historial-servidor">Ventas de hace más de 60 días</h3>
+          <p>Para abrir rápido, el PC Main trae del servidor las ventas de los últimos 60 días (o desde más atrás, si hay una caja o un turno abiertos más viejos). Por eso, en un equipo nuevo el historial, «Exportar Excel» y «Archivar mes» solo cuentan ese período. Las anteriores siguen en el servidor. Para verlas, en el <b>PC Main principal</b>:</p>
+          <ol>
+            <li>Ve a <b>Historial</b> y pulsa <span class="btnname">Descargar historial del servidor</span>.</li>
+            <li>Elige «Desde» y «Hasta (incluido)».</li>
+            <li>Pulsa <span class="btnname">Descargar Excel</span> y espera. Debe guardarse un archivo con una columna «Archivada», que dice cuáles ya habías archivado.</li>
+          </ol>
+          <ul>
+            <li>Si el internet se corta, no se crea el archivo: vuelve a intentarlo.</li>
+            <li>Pide solo las fechas que necesites: cada venta descargada gasta un poco del cupo diario de la nube.</li>
+            <li>Las ventas borradas por un reinicio de datos <b>no se pueden recuperar</b> aquí.</li>
+          </ul>
+          <figure><img src="img/historial_servidor.jpg" alt="Ventana Descargar historial del servidor" /><figcaption>«Descargar historial del servidor»: elige las fechas</figcaption></figure>
         </section>
 
         <section class="sec" id="productos">
@@ -554,8 +697,9 @@
             <figure><img src="img/producto.jpg" alt="Editar producto" /><figcaption>Editar un producto, con código de barras opcional</figcaption></figure>
           </div>
           <ul>
-            <li><b>Nuevo producto:</b> nombre, categoría, precio y, opcionalmente, el código de barras (único).</li>
-            <li><b>Control de inventario</b> (desde la 2.10.0, con Inventario activo): en la misma ficha eliges cómo descuenta cada producto.
+            <li><b>Nuevo producto:</b> nombre, categoría, precio y, opcionalmente, el código de barras (único). Para cambiarlo o quitarlo usa «Editar» y «Eliminar» en la lista.</li>
+            <li><b>Nombre repetido:</b> si ya existe un producto con ese nombre, la app pregunta. Elige <span class="btnname">Cambiar el nombre</span> para no confundirlos en las mesas, o <span class="btnname">Guardar de todas formas</span>.</li>
+            <li><b>Control de inventario</b> (con Inventario activo): en la misma ficha eliges cómo descuenta cada producto.
               <ul>
                 <li><b>Por unidad:</b> el producto tiene su propio stock. Pones el costo de compra, el stock mínimo, el proveedor, si se compra por caja y el <b>stock inicial</b> («¿cuántas unidades tienes hoy?», queda como «Inventario inicial»); la ficha muestra el <b>margen</b>. Si guardas sin costo o con stock inicial 0, la app avisa; sin costo se ve <b>«Sin costo registrado»</b> en lugar de un margen falso del 100 %. Después, la ficha muestra el stock y el costo promedio, con <span class="btnname">Registrar compra</span> y <span class="btnname">Ajustar stock</span> (si es el primer movimiento del producto, el ajuste queda como «Inventario inicial», valorado con el costo de la ficha). El costo y la caja se editan <b>solo en la ficha del producto</b> (el detalle en Inventario los muestra con un botón para abrir la ficha).</li>
                 <li><b>Por receta:</b> descuenta los ingredientes de su receta (solo con Recetas y preparaciones).</li>
@@ -565,7 +709,7 @@
             </li>
             <li><b>Agregar productos desde Excel (recomendado):</b> el botón está en Productos (junto a «+ Nuevo producto»), en Inventario de una tienda o minimercado (en «Más», grupo Productos) y en Ajustes → Datos y respaldos, cada uno con <span class="btnname">Descargar plantilla</span>. Descarga la plantilla (Nombre, Categoría, Precio, Costo, Stock inicial, Stock mínimo, Código, Proveedor), llénala y elige el archivo. La <b>vista previa</b> muestra los que se agregan, los duplicados (por nombre o código) y las filas con error; no borra ni reemplaza nada y crea el inventario inicial.</li>
             <li><b>Reemplazar todo el catálogo (avanzado):</b> la importación de siempre (columnas Producto, Categoria, Precio_COP y Codigo_barras). Antes descarga un respaldo, avisa cuántas recetas y productos por unidad pierden su relación y pide escribir <b>REEMPLAZAR</b>.</li>
-            <li>Cada tamaño es un producto aparte; las adiciones van en una categoría «Adiciones».</li>
+            <li>Cada tamaño es un producto aparte («Cold Brew 12 oz», «Cold Brew 16 oz»); las adiciones (shot extra, cambio de leche) van en una categoría «Adiciones».</li>
             <li>Los cambios llegan solos a todos los equipos.</li>
           </ul>
           <div class="two">
@@ -747,9 +891,9 @@
             <tr><td>«Equivale a» no acepta 0</td><td>Es el contenido de la unidad de compra, no el precio</td><td>Poner 1000 (L o kg), 50 (paquete)…; el 0 va en el costo</td></tr>
           </table></div>
           <div class="tip"><b>Regla de oro:</b> antes de guardar una receta, mira el costo y el margen. Si algo no tiene sentido, casi siempre es una cantidad mal escrita.</div>
-          <p>En <span class="btnname">Reportes</span> (en «Más») verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes y devoluciones al proveedor, con exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
+          <p>En <span class="btnname">Reportes</span> (en «Más») verás inventario y valor, stock bajo, consumo, costo y margen por producto, ganancia bruta, teórico frente a conteo, compras, mermas, ajustes, devoluciones al proveedor y simulación con las recetas actuales, con fechas y exportación a Excel (para tiendas, también más vendidos, sin movimiento, ganancia por categoría y compras por proveedor). La <span class="btnname">Calculadora</span> convierte unidades (kg↔g, L↔ml, oz↔ml, lb↔g).</p>
           <h3 id="inv-producto">Inventario por producto (tiendas y minimercados)</h3>
-          <p>En una tienda de ropa o un minimercado no hay recetas: <b>cada producto es su propio inventario</b>, en unidades. Desde la 2.10.0 todo se maneja desde la ficha del producto, sin crear elementos aparte.</p>
+          <p>En una tienda de ropa o un minimercado no hay recetas: <b>cada producto es su propio inventario</b>, en unidades. Todo se maneja desde la ficha del producto, sin crear elementos aparte.</p>
           <ol>
             <li><b>Crear el producto:</b> en <span class="btnname">Productos</span> (o con <span class="btnname">+ Producto</span> desde Inventario), con «Control de inventario: Por unidad» (en Tienda y Minimercado viene así). Pon costo, stock inicial, mínimo y proveedor. Si tienes muchos, usa <span class="btnname">Importar → Agregar productos</span> con la plantilla de Excel (sección 12).</li>
             <li><b>Ver el inventario:</b> en <span class="btnname">Inventario</span> la pantalla dice «Tus productos y sus unidades en stock». Arriba ves el valor a costo, el valor a precio de venta, los agotados, los que están bajo el mínimo y los negativos. Los problemas salen primero: negativos, agotados y bajo el mínimo.</li>
@@ -761,7 +905,7 @@
             <figure><img src="img/inventario_tienda.jpg" alt="Inventario de una tienda en tarjetas" /><figcaption>Tienda: indicadores arriba y los problemas primero</figcaption></figure>
             <figure><img src="img/inventario_lista.jpg" alt="Inventario en vista de lista" /><figcaption>Vista de lista, ordenable por cualquier columna</figcaption></figure>
           </div>
-          <p><b>Casillas por categoría (2.10.2):</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con «Subir» y «Bajar» y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al cambiar el tipo de negocio se vuelve a empezar sin casillas.</p>
+          <p><b>Casillas por categoría:</b> además de las casillas de estado, el negocio puede mostrar sus <b>categorías</b> como casillas (por ejemplo «Camisetas», «Pantalones», «Lácteos» o «Cervezas»). En <span class="btnname">Personalizar casillas</span> (PC Main con permiso «Inventario») marca cuáles aparecen, ordénalas con «Subir» y «Bajar» y elige su color. Al guardar pide la contraseña, queda en la auditoría y llega a todos los equipos. Las casillas se usan de una en una, como las de estado. Una categoría que ya nadie usa no aparece aunque siga marcada, y al cambiar el tipo de negocio se vuelve a empezar sin casillas.</p>
           <div class="two">
             <figure><img src="img/casillas_config.jpg" alt="Personalizar casillas" /><figcaption>Elegir categorías, orden y color</figcaption></figure>
             <figure><img src="img/inventario_casillas.jpg" alt="Casillas por categoría" /><figcaption>La casilla «Camisetas» filtra el inventario</figcaption></figure>
@@ -782,13 +926,14 @@
         <section class="sec" id="clientes">
           <h2><span class="n">14</span> Clientes y fiado</h2>
           <p class="lead">Para tiendas y minimercados que anotan en un cuaderno a quién le fían, cuánto les deben y cuándo abonan. Viene encendido en Tienda y Minimercado; en «Otro» se enciende en Ajustes → Negocio → Tipo de negocio y módulos. No existe en cafetería, restaurante ni bar.</p>
+          <div class="tip"><b>Dónde se manejan:</b> la pestaña Clientes, los saldos y los abonos están solo en el <b>PC Main principal</b>, o en un segundo PC Main que tenga los permisos «Caja compartida» y «Clientes y fiado». En los celulares y tablets solo se elige el cliente al cobrar: se ve su nombre y apodo, sin saldo, cupo ni celular.</div>
           <figure><img src="img/clientes_lista.jpg" alt="Clientes y fiado" /><figcaption>Pestaña Clientes: lo que se debe, con su color</figcaption></figure>
           <h3>Clientes</h3>
           <ul>
-            <li><b>Crear un cliente:</b> <span class="btnname">+ Cliente</span> en la pestaña Clientes, o desde el cobro con <span class="btnname">Asignar cliente</span> → <span class="btnname">+ Nuevo cliente</span>, sin salir de la venta. Nombre, celular, apodo o referencia («Doña Rosa, la del 3er piso»), nota y, si quieres, un <b>cupo máximo</b> de fiado.</li>
+            <li><b>Crear un cliente:</b> <span class="btnname">+ Cliente</span> en la pestaña Clientes, o desde el cobro con <span class="btnname">Asignar cliente</span> → <span class="btnname">+ Nuevo cliente</span>, sin salir de la venta. Nombre, celular, apodo o referencia («Doña Rosa, la del 3er piso»), nota y, si quieres, un <b>cupo máximo</b> de fiado. El cupo solo se pone en el PC Main.</li>
             <li><b>Asignar un cliente a cualquier venta</b> (también de contado) guarda su historial de compras completo.</li>
-            <li><b>Buscar</b> por nombre, apodo o celular, en el cobro y en la pestaña Clientes. La lista se ordena por saldo, antigüedad de la deuda, última compra o nombre, y se filtra por color.</li>
-            <li><b>Privacidad:</b> el celular completo solo se ve en los PC Main. En los demás equipos aparece enmascarado (300 *** 4567).</li>
+            <li><b>Buscar</b> por nombre, apodo o celular. En los celulares y tablets se busca por nombre o apodo. La lista se ordena por saldo, antigüedad de la deuda, última compra o nombre, y se filtra por color.</li>
+            <li><b>Privacidad:</b> el celular del cliente solo se ve en el PC Main.</li>
           </ul>
           <h3>Colores</h3>
           <ul>
@@ -802,16 +947,15 @@
             <li>Si el cliente está en rojo o la venta supera su cupo, la app avisa con lo que se va a fiar: <b>«Se fía $X a &lt;cliente&gt;. Saldo después: $Y. Cupo: $Z»</b>. Fiar igual solo lo puede hacer un PC Main con permiso, con la contraseña; queda en la auditoría cuando la venta queda registrada.</li>
             <li>La venta fiada no suma efectivo a la caja. En el Historial aparece con la marca <b>FIADO</b> y el nombre del cliente. Si se anula, el saldo del cliente baja.</li>
           </ol>
-          <p><b>Una sola regla en todos los cobros (desde la 2.14.18).</b> El cliente, el cupo, el color rojo y el permiso se revisan igual en la venta de mostrador, el cobro de una mesa, las solicitudes que cobra el PC Main y la tablet con «Cobro directo». Antes, las mesas se fiaban sin revisar el cupo.</p>
+          <p><b>Una sola regla en todos los cobros.</b> El cliente, el cupo, el color rojo y el permiso se revisan igual en la venta de mostrador, el cobro de una mesa, las solicitudes que cobra el PC Main y la tablet con «Cobro directo».</p>
           <ul>
             <li><b>En una mesa, el cliente va con la cuenta</b>, no con el equipo. Cambiar de mesa no arrastra el cliente; si mueves la cuenta, el cliente se va con ella; al cobrar o liberar la mesa se borra. Dos equipos pueden atender la misma mesa mientras uno asigna el cliente sin perder productos ni el cliente.</li>
             <li><b>Sin cliente no se fía:</b> aparece «Esta cuenta no tiene cliente. Elige uno para fiar» con <span class="btnname">Elegir cliente</span>. La mesa y el carrito quedan intactos: no se registra nada, ni se mueven la caja o el inventario.</li>
-            <li><b>En la tablet</b> (con «fiar» activado), lo que pase el cupo o vaya a un cliente en rojo se bloquea: solo un PC Main lo autoriza.</li>
+            <li><b>En la tablet</b> (con «fiar» activado), lo que pase el cupo o vaya a un cliente en rojo se bloquea con un aviso sin cifras, como «Este cliente no tiene cupo disponible»: solo un PC Main lo autoriza.</li>
             <li>Un equipo <b>sin permiso para fiar</b> no muestra el medio «Fiado».</li>
-            <li><b>Mesas abiertas con la versión anterior</b> que ya tienen un abono parcial «Fiado»: ese valor sigue contando para el cupo y, al cobrar, la app pide el cliente. Una vez asignado, no se cambia.</li>
             <li><b>Anular una venta fiada</b> pide la contraseña y queda en la auditoría («Venta fiada anulada»). El saldo baja como siempre.</li>
           </ul>
-          <div class="tip"><b>Límites.</b> El cupo se calcula con la copia que tiene cada equipo: sin conexión, o con dos equipos fiando al mismo cliente a la vez, se puede pasar del cupo sin aviso; al volver la conexión el cliente aparece en rojo. Un equipo con una versión anterior a la 2.14.18 sigue cobrando con su regla (en sus mesas no revisa el cupo) hasta que se actualiza.</div>
+          <div class="tip"><b>Límites.</b> El cupo se calcula con la copia que tiene cada equipo: sin conexión, o con dos equipos fiando al mismo cliente a la vez, se puede pasar del cupo sin aviso; al volver la conexión el cliente aparece en rojo. Mantén todos los equipos actualizados.</div>
           <div class="two">
             <figure><img src="img/cobro_fiado.jpg" alt="Venta fiada" /><figcaption>Cliente asignado y medio de pago «Fiado»</figcaption></figure>
             <figure><img src="img/cliente_ficha.jpg" alt="Ficha del cliente" /><figcaption>Ficha: saldo, cupo, compras y abonos</figcaption></figure>
@@ -819,26 +963,35 @@
           <h3>Ficha del cliente y abonos</h3>
           <ul>
             <li>La ficha muestra el saldo con su color, la última compra («hace 12 días»), el último abono, el total comprado, el cupo usado y el disponible, y el historial de compras (con sus productos) y abonos.</li>
-            <li><span class="btnname">Registrar abono</span>: valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas.</li>
-            <li><b>Con la caja cerrada (cambio de la 2.14.17):</b> por Nequi, Daviplata, tarjeta o transferencia el abono se registra desde cualquier equipo y queda <b>sin caja</b> (no entra a ningún cierre). En <b>efectivo</b> necesita la caja abierta; con la política estricta, un PC Main puede usar la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>). Antes, con la caja cerrada no se recibía ningún abono.</li>
-            <li>Si el abono es mayor que la deuda, la app pregunta si se deja como <b>saldo a favor</b>, que se descuenta de lo próximo que se le fíe. Si el cliente no debe nada, la ventana se llama <b>«Anticipo / saldo a favor»</b>.</li>
-            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. La fecha puede ser <b>hoy, a cualquier hora</b>, o un día pasado; una fecha futura se rechaza («Revisa la fecha»). «Hoy» es el día del reloj de este equipo (2.14.19). No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo. Si deja al cliente por encima de su cupo, la app lo avisa sin bloquearla (el cliente queda en rojo); la importación también avisa cuántos clientes nuevos quedan sobre su cupo.</li>
-            <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo (la de hoy vale a cualquier hora; una fecha futura sale como «Fecha inválida»). <b>Escribe las fechas como AAAA-MM-DD</b> (por ejemplo, 2026-11-01): en un archivo CSV, DD/MM/AAAA puede leerse como mes/día (04/12/2026 quedaría como 12 de abril). La plantilla trae estas indicaciones en la hoja «Instrucciones». <b>Columna «Fecha del saldo» (2.14.22):</b> en las filas con saldo inicial, la vista previa muestra la fecha <b>tal como la app la entendió</b>, con el mes en letras (por ejemplo, «12 abr 2026»); si la fila no trae fecha dice «hoy (sin fecha)». Marca la fila con <b>«Revisa la fecha»</b> cuando el texto es ambiguo (con barras y con día y mes entre 1 y 12, como 04/12/2026) o la fecha queda más de 5 años atrás. Es solo un aviso: no impide importar ni cambia la fecha. Si no es la que querías, corrige el archivo (mejor con AAAA-MM-DD) y vuelve a elegirlo. Una fecha futura sigue saliendo como «Fecha inválida» y esa fila no se importa; si además el texto es ambiguo, también lleva el aviso. <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
+            <li><span class="btnname">Registrar abono</span> (solo en el PC Main): valor, medio de pago (efectivo, Nequi, Daviplata, tarjeta o transferencia) y nota. El saldo baja de inmediato y el abono entra a la caja del día como <b>«Abono de cartera»</b>, separado de las ventas.</li>
+            <li><b>Con la caja cerrada:</b> por Nequi, Daviplata, tarjeta o transferencia el abono se registra y queda <b>sin caja</b> (no entra a ningún cierre). En <b>efectivo</b> necesita la caja abierta; con la política estricta, un PC Main puede usar la excepción «Cobrar sin caja» (ver <a href="#caja-politica">Política de caja</a>).</li>
+            <li>Si el abono es mayor que la deuda, la app pregunta si se deja como <b>saldo a favor</b>, que se descuenta de lo próximo que se le fíe. En la lista se ve como «$ 10.000 a favor». Si el cliente no debe nada, la ventana se llama <b>«Anticipo / saldo a favor»</b>.</li>
+            <li><span class="btnname">Deuda previa</span> (PC Main con permiso): registra lo que el cliente ya debía antes de usar la app (del cuaderno), con fecha aproximada y nota. La fecha puede ser <b>hoy, a cualquier hora</b>, o un día pasado; una fecha futura se rechaza («Revisa la fecha»). «Hoy» es el día del reloj de este equipo. No es una venta: no descuenta inventario, no aparece en el Historial ni entra a la caja, pero cuenta para el saldo, el color y la antigüedad. Se puede anular con motivo. Si deja al cliente por encima de su cupo, la app lo avisa sin bloquearla (el cliente queda en rojo); la importación también avisa cuántos clientes nuevos quedan sobre su cupo.</li>
+            <li><b>Importar clientes</b> (PC Main con permiso, pestaña Clientes): plantilla con Nombre, Celular, Apodo, Nota, Cupo, Saldo inicial y Fecha del saldo (la de hoy vale a cualquier hora; una fecha futura sale como «Fecha inválida»). <b>Escribe las fechas como AAAA-MM-DD</b> (por ejemplo, 2026-11-01): en un archivo CSV, DD/MM/AAAA puede leerse como mes/día (04/12/2026 quedaría como 12 de abril). La plantilla trae estas indicaciones en la hoja «Instrucciones». <b>Columna «Fecha del saldo»:</b> en las filas con saldo inicial, la vista previa muestra la fecha <b>tal como la app la entendió</b>, con el mes en letras (por ejemplo, «12 abr 2026»); si la fila no trae fecha dice «hoy (sin fecha)». Marca la fila con <b>«Revisa la fecha»</b> cuando el texto es ambiguo (con barras y con día y mes entre 1 y 12, como 04/12/2026) o la fecha queda más de 5 años atrás. Es solo un aviso: no impide importar ni cambia la fecha. Si no es la que querías, corrige el archivo (mejor con AAAA-MM-DD) y vuelve a elegirlo. Una fecha futura sigue saliendo como «Fecha inválida» y esa fila no se importa; si además el texto es ambiguo, también lleva el aviso. <b>Nunca borra ni cambia el historial</b> de un cliente que ya existe. La vista previa marca cada fila: <b>Nuevo</b>; <b>Ya existe</b> (mismo celular o, sin celular, mismo nombre sin importar tildes ni mayúsculas); <b>Revisar</b> (mismo nombre con otro celular —«¿cambió de número?»— o celular de un cliente y nombre de otro: se omite); repetidos en el archivo y errores. La deuda previa de un cliente que ya existe <b>nunca se vuelve a cargar</b>. La casilla «Actualizar datos de contacto» (apagada) cambia solo el celular, el apodo y la nota de los que ya existen. Al terminar muestra el resumen: nuevos, ya existentes, actualizados, omitidos y errores por fila. No existe «reemplazar todos los clientes».</li>
             <li><span class="btnname">Comprobante</span> del abono: impreso o por WhatsApp, con el saldo que queda.</li>
-            <li><b>Anular un abono</b>: PC Main con permiso, motivo y contraseña. El saldo vuelve y queda en la auditoría.</li>
-            <li><span class="btnname">Estado de cuenta por WhatsApp</span>: abre WhatsApp con el saldo, los últimos movimientos y el saludo del negocio. En los equipos que no ven el celular, eliges el contacto en WhatsApp.</li>
+            <li><b>Anular un abono</b>: PC Main con permiso, motivo y contraseña. El saldo vuelve y queda en la auditoría. Si era en efectivo y ya se pasó a la caja abierta, primero registra la salida (ver <a href="#caja-despues">Dinero que llega después del cierre</a>).</li>
+            <li><span class="btnname">Estado de cuenta por WhatsApp</span>: abre WhatsApp con el saldo, los últimos movimientos y el saludo del negocio.</li>
           </ul>
           <figure><img src="img/abono.jpg" alt="Registrar abono" /><figcaption>Registrar un abono: muestra lo que queda</figcaption></figure>
           <figure><img src="img/importar_clientes.jpg" alt="Vista previa de Importar clientes con la columna Fecha del saldo y el aviso Revisa la fecha" /><figcaption>Importar clientes: la fecha leída con el mes en letras; 04/11/2026 quedó como «11 abr 2026» y lleva «Revisa la fecha» (datos de ejemplo)</figcaption></figure>
           <h3>Caja</h3>
-          <p>El efectivo esperado suma los abonos en efectivo. El datáfono y las transferencias del cierre incluyen los abonos con esos medios. El cierre, el cuadre en vivo y el reporte Z muestran por separado las <b>ventas de contado</b>, las <b>ventas fiadas</b> (no entran a la caja) y los <b>abonos recibidos</b>. Un abono que llega después del cierre aparece en «Ajustes posteriores y ventas tardías» para revisarlo con esa caja.</p>
+          <p>El efectivo esperado suma los abonos en efectivo. El datáfono y las transferencias del cierre incluyen los abonos con esos medios. El cierre, el cuadre en vivo y el reporte Z muestran por separado las <b>ventas de contado</b>, las <b>ventas fiadas</b> (no entran a la caja) y los <b>abonos recibidos</b>. Un abono en efectivo cobrado después del cierre se pasa a la caja abierta (ver <a href="#caja-despues">Dinero que llega después del cierre</a>).</p>
           <figure><img src="img/cierre_fiado.jpg" alt="Cierre con fiado" /><figcaption>Cierre: abonos en efectivo dentro del esperado; contado, fiado y abonos aparte</figcaption></figure>
           <h3>Reportes, configuración y permisos (PC Main)</h3>
           <ul>
             <li><span class="btnname">Reportes</span>: total por cobrar, clientes en rojo, deudas por antigüedad (0-15, 16-30, 31-60 y más de 60 días), abonos por periodo y medio de pago y mejores clientes por compras, con <b>Exportar a Excel</b>.</li>
-            <li><span class="btnname">Configuración</span>: plazo en días, saludo del WhatsApp ({nombre} y {negocio} se reemplazan) y qué pueden hacer los equipos secundarios: <b>crear clientes</b> (sí), <b>registrar abonos</b> (sí) y <b>fiar</b> (no), sin superar el cupo ni a clientes en rojo. Mientras «fiar» esté apagado, los equipos secundarios no muestran el medio «Fiado».</li>
-            <li>El segundo PC Main necesita el permiso <b>«Clientes y fiado»</b> para fiar, abonar, anular abonos, editar, anonimizar o eliminar clientes y cambiar la configuración.</li>
+            <li><span class="btnname">Configuración</span>: plazo en días, saludo del WhatsApp ({nombre} y {negocio} se reemplazan) y qué pueden hacer los equipos secundarios: <b>crear clientes</b> (sí) y <b>fiar</b> (no), sin superar el cupo ni a clientes en rojo. Los abonos no se registran en esos equipos. Mientras «fiar» esté apagado, los equipos secundarios no muestran el medio «Fiado».</li>
+            <li>El segundo PC Main necesita los permisos <b>«Clientes y fiado»</b> y <b>«Caja compartida»</b> para ver los clientes, abonar, anular abonos, editar, anonimizar o eliminar clientes y cambiar la configuración.</li>
           </ul>
+          <h3 id="revisar-cartera">Revisar cartera</h3>
+          <p>Compara las ventas fiadas con lo que deben los clientes y lista lo que no cuadra. <b>Solo muestra; no corrige nada.</b></p>
+          <ol>
+            <li>En la pestaña Clientes, pulsa <span class="btnname">Revisar cartera</span>.</li>
+            <li>Mira las listas: por ejemplo, ventas fiadas sin deuda, abonos duplicados o ventas anuladas que siguen sumando deuda. Si todas están en cero, la cartera cuadra.</li>
+            <li>Para revisar fechas más viejas, pulsa <span class="btnname">Leer ventas del servidor…</span>. La app dice antes cuánto cupo de la nube gasta.</li>
+            <li>Pulsa <span class="btnname">Exportar a Excel</span> si quieres guardar el resultado o enviarlo a soporte.</li>
+          </ol>
+          <figure><img src="img/revisar_cartera.jpg" alt="Ventana Revisar cartera" /><figcaption>«Revisar cartera»: lo que no cuadra, sin cambiar nada (datos de ejemplo)</figcaption></figure>
           <h3>Datos personales (Ley 1581)</h3>
           <p>Si un cliente lo pide, en su ficha abre <b>Más opciones</b> (abajo, lejos de «Registrar abono»). <span class="btnname">Eliminar</span>: si no tiene ninguna compra, abono ni deuda, se borra por completo (necesita internet, pide la contraseña, no se puede deshacer y queda en la auditoría); si tiene compras y saldo 0, no se borra y la app ofrece <span class="btnname">Anonimizar</span> (borra nombre, apodo, celular y nota; los montos se conservan para la contabilidad); con saldo, no se puede.</p>
           <div class="tip"><b>Las deudas quedan en Excel antes de un reinicio:</b> reiniciar o cambiar el tipo de negocio conserva los clientes, pero deja sus saldos en cero; antes guarda el <b>Excel de cartera</b> (cliente, teléfono, saldo, última compra y último abono) para que sigas cobrando (ver <a href="#reconfigurar">Reiniciar o cambiar el tipo de negocio</a>). Apagar el módulo con clientes con saldo no se permite. El respaldo JSON, la restauración y el Excel incluyen los clientes y sus movimientos.</div>
@@ -850,18 +1003,30 @@
           <figure><img src="img/ajustes.jpg" alt="Ajustes" /><figcaption>Las 7 secciones de Ajustes</figcaption></figure>
           <h3>Negocio</h3>
           <p>Los datos del comprobante, la licencia y el negocio al que está activado el equipo, con el link para otro equipo.</p>
-          <h3 id="datos-comprobante">Datos del negocio en el comprobante</h3>
+          <h3 id="datos-comprobante">Datos del negocio (compartidos con todos los equipos)</h3>
+          <p>Salen en el encabezado de la app, el comprobante impreso, el PDF, el correo y WhatsApp. <b>Se llenan una sola vez, en el PC Main principal</b>, y llegan a los demás equipos.</p>
           <figure><img src="img/ajustes_comprobante.jpg" alt="Datos del negocio en el comprobante" /><figcaption>Nombre comercial, identificación, contacto, eslogan, agradecimiento y logo</figcaption></figure>
           <ul>
             <li><b>Nombre comercial</b> (obligatorio), razón social, dirección, teléfono, correo, web o red social, eslogan y mensaje de agradecimiento.</li>
             <li><b>Identificación:</b> NIT o C.C. El NIT se escribe con su dígito de verificación (por ejemplo 900.123.456-8) y la app lo revisa; si no coincide, te dice cuál es el correcto.</li>
-            <li><b>Logo:</b> PNG, JPG o WebP. La app lo reduce a 400 px de ancho y unos 100 KB y lo pone en el ticket y el PDF.</li>
-            <li>Los cambia el PC Main principal, o un segundo PC Main con el permiso «Negocio y seguridad».</li>
+            <li><b>Logo:</b> PNG, JPG o WebP. La app lo reduce sola (400 px y 60 KB). Un PNG conserva su fondo transparente; si pesa demasiado, se guarda con fondo blanco y la app lo avisa.</li>
+            <li>En los demás equipos se ven, pero no se cambian: «Se cambian en el PC Main principal.».</li>
           </ul>
-          <div class="note"><b>Solo en este equipo:</b> en la 2.14.0 los datos del comprobante, el logo y el mensaje de WhatsApp se guardan solo en el equipo donde los configuras; no se copian a los demás equipos.</div>
+          <p><b>La primera vez, en el PC Main principal:</b></p>
+          <ol>
+            <li>En <span class="btnname">Ajustes → Negocio</span>, si dice «Por compartir», abre los datos y revisa que estén al día.</li>
+            <li>Con internet, pulsa <span class="btnname">Compartir estos datos con todos los equipos</span>.</li>
+            <li>Revisa la lista y confirma. Debe salir «Datos guardados y compartidos con los demás equipos».</li>
+          </ol>
+          <p>Desde entonces, cada vez que guardes un cambio se comparte solo. Sin internet dice «Guardado en este equipo; se compartirá al reconectar».</p>
+          <ul>
+            <li><b>Si los datos buenos estaban en otro equipo:</b> en el principal aparece «… tiene datos del negocio». Pulsa <span class="btnname">Traer estos datos</span>, revisa y compártelos. El logo no se trae: elígelo de nuevo.</li>
+            <li><b>Lo que tenía cada equipo no se pierde:</b> queda una copia en «Datos que tenía este equipo», con <span class="btnname">Ver</span> y <span class="btnname">Descargar</span>.</li>
+          </ul>
+          <figure><img src="img/compartir_datos.jpg" alt="Ventana Compartir los datos del negocio" /><figcaption>Antes de compartir, la app muestra lo que recibirán los demás equipos (datos de ejemplo)</figcaption></figure>
           <h3 id="whatsapp">WhatsApp</h3>
           <figure><img src="img/ajustes_whatsapp.jpg" alt="Mensaje de WhatsApp del comprobante" /><figcaption>Editor del mensaje con vista previa y avisos</figcaption></figure>
-          <p>El mensaje que se envía con «Enviar por WhatsApp». Toca una variable para insertarla: {cliente}, {negocio}, {fecha}, {hora}, {total} y {asesor}; {mesa} en negocios con mesas y {saldo} en negocios con fiado.</p>
+          <p>El mensaje que se envía con «Enviar por WhatsApp». Se cambia en el PC Main principal y se comparte con los demás equipos. Toca una variable para insertarla: {cliente}, {negocio}, {fecha}, {hora}, {total} y {asesor}; {mesa} en negocios con mesas y {saldo} en negocios con fiado.</p>
           <ul>
             <li><b>{saldo}</b> viene apagado: el saldo es información privada del cliente. Márcalo solo si el cliente acepta recibirlo.</li>
             <li>Si una venta no tiene un dato (por ejemplo, sin cliente), la variable se quita y la línea que quede vacía no se envía. Nunca salen llaves.</li>
@@ -869,7 +1034,7 @@
             <li><span class="btnname">Restaurar predeterminado</span> vuelve al mensaje original. El título y la leyenda no fiscal se agregan siempre.</li>
           </ul>
           <h3 id="renovar">Renovar tu licencia</h3>
-          <figure><img src="img/renovar.jpg" alt="Ventana para renovar y pagar la licencia" /><figcaption>Valor, referencia y medios de pago para renovar</figcaption></figure>
+          <figure><img src="img/renovar.jpg" alt="Ventana para renovar y pagar la licencia" /><figcaption>Valor, referencia y medios de pago (datos de ejemplo). Los datos de pago reales aparecen en la app.</figcaption></figure>
           <ol>
             <li>En <b>Ajustes → Negocio → Licencia</b>, toca <span class="btnname">Renovar / Pagar</span>. Desde 5 días antes del vencimiento también aparece un aviso en la pantalla de venta (se puede cerrar hasta el día siguiente); si la licencia ya venció, el botón está en el aviso de ventas bloqueadas.</li>
             <li>Verás el <b>valor a pagar</b>, el periodo y una <b>referencia</b> (BPOS-…). Paga por Nequi o Daviplata (número o llave); <span class="btnname">Copiar</span> copia cada dato.</li>
@@ -879,8 +1044,8 @@
           <div class="note"><b>Solo el PC Main</b> (o el segundo Main con el permiso «Negocio y seguridad») ve esta opción. La app nunca da un pago por hecho: la licencia se renueva cuando la publicamos. Sin internet puedes ver y copiar los datos; para enviar el comprobante hace falta conexión.</div>
           <h3 id="modulos">Tipo de negocio y módulos</h3>
           <figure><img src="img/ajustes_modulos.jpg" alt="Tipo de negocio y módulos" /><figcaption>El tipo de negocio queda fijo; sus módulos se encienden o apagan</figcaption></figure>
-          <p>En <b>Negocio</b>, debajo de la licencia. Bullet POS tiene un <b>núcleo</b> que siempre funciona (venta, caja, turnos, productos, reportes, respaldos, equipos y licencia) y seis <b>módulos</b>: Mesas, Solicitudes de cobro, Propinas, Inventario básico, Recetas y preparaciones (necesita Inventario) y Clientes y fiado (2.11).</p>
-          <p><b>Cada negocio funciona con un solo tipo de negocio</b> (desde la 2.9.4). Se elige en el asistente al configurar el primer PC Main y queda <b>fijo</b>. Los negocios que ya existían quedaron con el tipo que tenían (sin tipo guardado: Cafetería).</p>
+          <p>En <b>Negocio</b>, debajo de la licencia. Bullet POS tiene un <b>núcleo</b> que siempre funciona (venta, caja, turnos, productos, reportes, respaldos, equipos y licencia) y seis <b>módulos</b>: Mesas, Solicitudes de cobro, Propinas, Inventario básico, Recetas y preparaciones (necesita Inventario) y Clientes y fiado.</p>
+          <p><b>Cada negocio funciona con un solo tipo de negocio</b>. Se elige en el asistente al configurar el primer PC Main y queda <b>fijo</b>.</p>
           <div class="tw"><table>
             <thead><tr><th>Tipo</th><th>Mesas</th><th>Solicitudes de cobro</th><th>Propinas</th><th>Inventario</th><th>Recetas</th><th>Clientes y fiado</th></tr></thead>
             <tbody>
@@ -896,11 +1061,12 @@
             <li><b>Lo que está en curso se termina primero:</b> no se puede apagar Mesas con mesas abiertas, Solicitudes de cobro con solicitudes pendientes ni Clientes y fiado con clientes con saldo.</li>
             <li><b>Equipos sin «Cobro directo»:</b> si apagas Solicitudes de cobro, esos equipos no pueden cobrar; la app lo advierte.</li>
             <li><b>Tu plan</b> (equipos y PC Main) y sus <b>extras</b> aparecen arriba. Los extras «Variantes» y «Facturación electrónica DIAN» llegarán más adelante. La licencia ya no limita los módulos de tu tipo.</li>
-            <li><b>Versión de los equipos:</b> la tarjeta avisa qué equipos todavía no tienen la 2.9.0, o dice «Todos los equipos tienen la 2.9.0 o superior».</li>
+            <li><b>Versión de los equipos:</b> la tarjeta avisa si algún equipo tiene una versión demasiado vieja para los módulos. La versión de cada equipo se ve en Dispositivos.</li>
             <li><b>Textos según tu negocio:</b> sin Mesas, la app dice «vendedor» en lugar de «mesero» (solo depende de Mesas); sin Propinas, se ocultan las propinas en cero; sin Recetas, «Sin receta» se dice «Sin control». Lo que tiene valor siempre se muestra.</li>
           </ul>
           <h3 id="reconfigurar">Reiniciar o cambiar el tipo de negocio</h3>
           <p>El tipo de negocio queda fijo al configurarlo. La única forma de cambiarlo es <b>reiniciar las operaciones</b>: botón <span class="btnname">Cambiar el tipo de negocio…</span> de esta tarjeta (solo el Main principal). Para empezar de nuevo sin cambiar el tipo usa <span class="btnname">Reiniciar datos de operación…</span> en Ajustes → Zona de riesgo (el Main principal o un Main con el permiso «Zona de riesgo»). Los dos siguen la misma tabla:</p>
+          <div class="note"><b>Borra información y no se puede recuperar desde la app.</b> Úsalo solo para limpiar los datos de prueba antes de empezar a operar. Para empezar un período nuevo sin borrar, usa <span class="btnname">Archivar mes</span> en Historial.</div>
           <div class="tw"><table>
             <thead><tr><th>Se borra</th><th>Se conserva</th></tr></thead>
             <tbody>
@@ -912,44 +1078,49 @@
               <tr><td>Movimientos de inventario (compras, mermas, ajustes, conteos)</td><td>Equipos, licencia, personal y PIN, datos del negocio, logo, plantilla de WhatsApp y carpeta de respaldos</td></tr>
             </tbody>
           </table></div>
-          <figure><img src="img/reinicio_tabla.jpg" alt="Ventana Reiniciar datos de operación con la tabla de lo que se borra y lo que se conserva" /><figcaption>La ventana muestra lo que se borra, lo que se conserva y cuánto deben hoy tus clientes (datos de ejemplo)</figcaption></figure>
+          <figure><img src="img/reinicio_tabla.jpg" alt="Ventana Reiniciar datos de operación con la tabla de lo que se borra y lo que se conserva" /><figcaption>La ventana avisa qué falta resolver, qué se borra y qué se conserva (datos de ejemplo)</figcaption></figure>
           <ol>
             <li>Necesita internet. Si hay caja, turnos o mesas abiertos, o solicitudes pendientes, la app lo dice: resuélvelo primero. Si este u otro equipo tiene envíos pendientes, pide que se conecten; puedes seguir bajo tu responsabilidad.</li>
             <li>Al cambiar de tipo, elige el nuevo tipo y sus módulos. Si el tipo nuevo no usa recetas, quedan guardadas y ocultas, y los insumos de preparación guardan sus existencias; si vuelves a un tipo con recetas, la app ofrece <b>recuperarlas</b> con esas existencias.</li>
-            <li>Escribe la contraseña administrativa y el <b>nombre del negocio</b>.</li>
-            <li>Antes de borrar, la app guarda en «Antes de reinicio» (o descarga) el respaldo completo, el Excel de ventas y el <b>Excel de cartera</b>. Si alguno falla, no se borra nada.</li>
+            <li>Marca la casilla <b>«Entiendo que no se puede recuperar desde la app.»</b> y escribe la contraseña administrativa y el <b>nombre del negocio</b>.</li>
+            <li>Antes de borrar, la app guarda en «Antes de reinicio» (o descarga) el respaldo completo, el historial completo de ventas que está en el servidor, el Excel de ventas y el <b>Excel de cartera</b>. Si alguno falla o queda incompleto, no se borra nada.</li>
           </ol>
           <figure><img src="img/reinicio_pendientes.jpg" alt="Aviso de envíos pendientes de otros equipos" /><figcaption>Si otro equipo tiene envíos pendientes, la app lo avisa; puedes seguir bajo tu responsabilidad</figcaption></figure>
           <figure><img src="img/reinicio_resumen.jpg" alt="Resumen al terminar el reinicio" /><figcaption>Al terminar, el resumen de lo que se conservó</figcaption></figure>
           <div class="note"><b>Si se corta internet o la luz a mitad:</b> al volver a abrir la app en el PC Main, el reinicio se termina solo donde quedó, sin duplicar productos ni existencias. Mientras tanto, Ajustes dice «El último reinicio quedó a medias» con el botón para terminarlo.</div>
           <div class="note"><b>El respaldo solo se restaura en un negocio del mismo tipo.</b> Si cambias de tipo, ya no podrás restaurarlo en este negocio (solo si vuelves al tipo anterior).</div>
-          <h3>Equipos y personal</h3>
+          <h3 id="equipos-personal">Equipos y personal</h3>
           <figure><img src="img/dispositivos_main.jpg" alt="Dispositivos con PC Main principal y segundo PC Main" /><figcaption>Dispositivos: «PC Main principal», «Segundo PC Main» y una tablet con Cobro directo (datos de ejemplo)</figcaption></figure>
           <ul>
-            <li><b>Dispositivos:</b> cada PC Main lleva su etiqueta: <b>«PC Main principal»</b> o <b>«Segundo PC Main»</b> (2.14.23). Autorizar, Cobro directo, Revocar (con plazo o con borrado), Reportar perdido, Eliminar y la supervisión de sincronización. Al eliminar un equipo que tiene turnos abiertos, la app lo advierte y los cierra administrativamente. En cada equipo se ve de quién es el turno abierto.</li>
-            <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría.</li>
-            <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. <b>Persona «Dueño» (2.9.3):</b> el Main principal marca su persona con <span class="btnname">Es el dueño</span>; el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>. <b>Registro con identificador no válido (2.14.21):</b> si un equipo alterado dejó una persona con un identificador raro, su fila aparece <b>sin botones</b> y con el aviso «Este registro tiene un identificador no válido…». Es una protección: no se puede cambiar su PIN ni activarla. Si es de un mesero, se quita con <span class="btnname">Borrar registros de meseros</span>.</li>
-            <li><b>Administración principal:</b> cambiar la contraseña y administrar el segundo PC Main.</li>
+            <li><b>Dispositivos:</b> cada PC Main lleva su etiqueta: <b>«PC Main principal»</b> o <b>«Segundo PC Main»</b>. Desde ahí se autoriza un equipo, se le da o quita el «Cobro directo», se revoca o se elimina, y se ve si tiene ventas sin enviar. En cada equipo se ve de quién es el turno abierto. Al eliminar uno con turnos abiertos, la app lo advierte y los cierra administrativamente.</li>
+            <li><b>Versión de cada equipo:</b> «Versión vieja» significa que hay que abrir la app en ese equipo, con internet, y tocar <span class="btnname">Actualizar ahora</span>.</li>
+            <li><b>Ponerle nombre a un equipo:</b> si un equipo no tiene nombre, el PC Main principal puede pulsar <span class="btnname">Cambiar nombre</span>, escribirlo (por ejemplo, «Caja 2») y guardar. Necesita internet. Sus ventas anteriores se verán con ese nombre. Un equipo que ya tiene nombre no se puede renombrar.</li>
+            <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría. <span class="btnname">Limpiar dispositivos inactivos</span> quita de una vez los revocados y los pendientes; los que tengan advertencias se quedan, para revisarlos uno por uno.</li>
+            <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. Cada persona entra al PC Main con su PIN y lo que haga queda a su nombre. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>. Si una fila sale sin botones y dice «Este registro tiene un identificador no válido…», es una protección: escribe a soporte.</li>
+            <li><b>Corregir el nombre de una persona:</b> en «Personal y PIN», pulsa <span class="btnname">Cambiar nombre</span>, escribe el nuevo y acepta. Necesita internet. Conserva su PIN y su acceso. Las ventas anteriores conservan el nombre con que se registraron; por eso, en el filtro de Historial pueden salir los dos nombres.</li>
+            <li><b>Marcar al dueño:</b> en «Personal y PIN», el PC Main principal pulsa <span class="btnname">Cambiar el dueño a …</span> en su persona. Así, el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Solo puede haber un dueño: si la app dice que hay varios, pulsa <span class="btnname">Dejar solo a …</span>.</li>
+            <li><b>Administración principal:</b> cambiar la contraseña administrativa (solo el PC Main principal; se escribe dos veces) y autorizar o revocar el segundo PC Main.</li>
           </ul>
+          <figure><img src="img/personal_pin.jpg" alt="Personal y PIN" /><figcaption>Personal y PIN: cambiar nombre, restablecer PIN y marcar al dueño (datos de ejemplo)</figcaption></figure>
           <h3>Permisos del segundo PC Main</h3>
           <figure><img src="img/ajustes_permisos.jpg" alt="Permisos del segundo PC Main" /><figcaption>Un segundo PC Main sin permisos guardados: aviso y botón «Aplicar «Solo operación»» (datos de ejemplo)</figcaption></figure>
           <p>El primer PC Main es el <b>Main principal (dueño)</b>. Desde él se decide qué puede hacer el segundo, para que uno sea del dueño y el otro de un administrador. Abre <span class="btnname">Permisos de «…»</span>, marca o desmarca y pulsa <span class="btnname">Guardar permisos</span> (pide la contraseña).</p>
           <ul>
             <li><span class="btnname">Administrador (recomendado)</span>: todo lo del día a día, sin Equipos, Negocio y seguridad, Zona de riesgo.</li>
-            <li><span class="btnname">Solo operación</span>: vender y turnos (2.15.0: ya no incluye la caja). <span class="btnname">Todo permitido</span>: marca todo, también Zona de riesgo y Vincular otro PC Main, <b>menos «Caja compartida»</b>, que se marca aparte.</li>
-            <li><b>Zona de riesgo</b> (reinicio global) y <b>Vincular otro PC Main</b> (2.14.21) solo valen si están <b>marcadas</b>. Si no guardaste permisos, el segundo Main no las tiene. «Vincular otro PC Main» sirve para invitar o vincular otro PC Main; nunca para quitar al principal.</li>
+            <li><span class="btnname">Solo operación</span>: vender y turnos. <span class="btnname">Todo permitido</span>: marca todo, también Zona de riesgo y Vincular otro PC Main, <b>menos «Caja compartida»</b>, que se marca aparte.</li>
+            <li><b>Zona de riesgo</b> (reinicio global) y <b>Vincular otro PC Main</b> solo valen si están <b>marcadas</b>. Si no guardaste permisos, el segundo Main no las tiene. «Vincular otro PC Main» sirve para invitar o vincular otro PC Main; nunca para quitar al principal.</li>
             <li>Con «Zona de riesgo» desmarcada tampoco puede reparar la sincronización, restaurar un respaldo ni quitar la app de ese equipo. Si nunca guardaste permisos, esas tres sí las puede hacer (solo tocan su equipo).</li>
             <li>Vender, cobrar, mesas y ver el historial siempre están permitidos.</li>
-            <li><b>Caja compartida (2.15.0):</b> sin ella, el segundo PC Main no ve la pestaña Caja ni opera la caja. Con ella, abre, cierra, registra movimientos, arqueos y correcciones y confirma entregas, siempre con internet. La configuración de la caja sigue siendo solo del principal. Viene sin marcar y solo vale marcada; al marcarla, la app pregunta si ya publicaste las reglas 2.19. Detalle en <a href="#caja-compartida">Caja compartida</a>.</li>
+            <li><b>Caja compartida:</b> sin ella, el segundo PC Main no ve la pestaña Caja ni opera la caja. Con ella, abre, cierra, registra movimientos, arqueos y correcciones y confirma entregas, siempre con internet. La configuración de la caja sigue siendo solo del principal. Viene sin marcar y solo vale marcada; También es necesaria para ver Clientes y registrar abonos. Detalle en <a href="#caja-compartida">Caja compartida</a>.</li>
             <li>El cambio llega al instante y funciona también sin internet. En el segundo Main aparece arriba de Ajustes lo que no puede hacer; si toca un botón restringido, la app le avisa y no hace nada.</li>
-            <li>Mientras no guardes permisos, el segundo Main puede todo <b>menos el reinicio global y vincular otro PC Main</b> (2.14.21). Su recuadro aparece abierto con el aviso «aún no tiene permisos guardados» y el botón <span class="btnname">Aplicar «Solo operación»</span> (pide la contraseña). Nunca puede revocar al Main principal, reportarlo perdido, eliminarlo ni quitarle los permisos de Main (desde la 2.9.2).</li>
+            <li>Mientras no guardes permisos, el segundo Main puede todo <b>menos el reinicio global y vincular otro PC Main</b>. Su recuadro aparece abierto con el aviso «aún no tiene permisos guardados» y el botón <span class="btnname">Aplicar «Solo operación»</span> (pide la contraseña). Nunca puede revocar al Main principal, reportarlo perdido, eliminarlo ni quitarle los permisos de Main.</li>
             <li><b>Si el proveedor transfiere el Main principal</b> a otro equipo, los permisos guardados se borran: el segundo Main que quede vuelve a «sin permisos guardados» hasta que el nuevo principal los elija.</li>
           </ul>
-          <div class="note"><b>Intentos de la contraseña administrativa (2.14.21).</b> Tras <b>5 errores seguidos</b>, la contraseña queda bloqueada <b>1 minuto</b> en ese equipo; cada bloqueo siguiente dobla la espera (2, 4, 8 minutos…), hasta <b>15 minutos como máximo</b>. Mientras dura, ni la contraseña correcta entra. Al acertar, el contador vuelve a cero. Cada bloqueo queda en la auditoría. Es un <b>límite del equipo</b>, no del servidor: se guarda en el almacenamiento local del navegador (<code>localStorage</code>) y se puede saltar borrando los datos del sitio, así que no reemplaza una contraseña larga y difícil.</div>
-          <div class="tip">La contraseña administrativa la cambia solo el Main principal (2.9.3). Si se daña o se pierde el PC del dueño, contacta a soporte: el proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos.</div>
-          <div class="note"><b>Cuando un PC Main deja de serlo (2.9.2).</b> Si el dueño le quita los permisos de Main, ese equipo lo nota al instante y se reinicia como equipo de operación. Si lo revoca, queda bloqueado con una sola opción: <span class="btnname">Restablecer este equipo</span>, que borra sus datos y lo deja como equipo nuevo para pedir acceso otra vez. Si le quedan ventas sin enviar, antes ofrece descargarlas a Excel.</div>
+          <div class="note"><b>Intentos de la contraseña administrativa.</b> Tras <b>5 errores seguidos</b>, la contraseña queda bloqueada <b>1 minuto</b> en ese equipo; cada bloqueo siguiente dobla la espera (2, 4, 8 minutos…), hasta <b>15 minutos como máximo</b>. Mientras dura, ni la contraseña correcta entra. Al acertar, el contador vuelve a cero. Cada bloqueo queda en la auditoría. Es un <b>límite de ese equipo</b>: no reemplaza una contraseña larga y difícil.</div>
+          <div class="tip">Si se daña o se pierde el PC del dueño, contacta a soporte: el proveedor designa como principal al segundo PC Main o a otro equipo autorizado. Se conserva lo que ya estaba sincronizado; lo que solo estaba en el PC dañado no se recupera sin un respaldo.</div>
+          <div class="note"><b>Cuando un PC Main deja de serlo.</b> Si el dueño le quita los permisos de Main, ese equipo lo nota al instante y se reinicia como equipo de operación. Si lo revoca, queda bloqueado con una sola opción: <span class="btnname">Restablecer este equipo</span>, que borra sus datos y lo deja como equipo nuevo para pedir acceso otra vez. Si le quedan ventas sin enviar, antes ofrece descargarlas a Excel.</div>
           <h3>Seguridad y operación</h3>
-          <p>Arriba, los dos <b>perfiles rápidos</b> llenan el formulario (revisa y pulsa <span class="btnname">Guardar política</span>). Debajo, la política está en <b>cuatro bloques</b> (2.14.23):</p>
+          <p>Arriba, los dos <b>perfiles rápidos</b> llenan el formulario (revisa y pulsa <span class="btnname">Guardar política</span>). Debajo, la política está en <b>cuatro bloques</b>:</p>
           <ul>
             <li><b>Quién cobra:</b> «Los equipos nuevos se autorizan con Cobro directo» (no cambia los equipos ya autorizados). El Cobro directo se da equipo por equipo en Equipos y personal → Dispositivos; los equipos sin Cobro directo cobran con el módulo «Solicitudes de cobro».</li>
             <li><b>Cuándo cuenta el dinero en la caja:</b> «Separar el cobro de los meseros de la entrega a caja»: el efectivo que cobran los equipos con Cobro directo cuenta en la caja cuando el PC Main lo recibe. Requiere el módulo Caja: con la Caja apagada, la casilla queda deshabilitada y conserva su valor. Debajo, los medios digitales que también requieren entrega.</li>
@@ -979,14 +1150,15 @@
               <li>Instalar como app, y el estado de la sincronización con <span class="btnname">Reparar sincronización</span>.</li>
             </ul>
           </div>
-          <h3>Datos y respaldos (2.11.2)</h3>
-          <p>Todo lo de importar, exportar y respaldar está aquí, en este orden. La pestaña Venta ya no tiene estos botones: es solo para vender.</p>
+          <h3 id="datos-respaldos">Datos y respaldos</h3>
+          <div class="note"><b>Los respaldos los hace tu negocio, desde el PC Main.</b> El proveedor no guarda copias por ti ni te envía archivos. Y lo que un equipo todavía no ha sincronizado está <b>solo en ese equipo</b>: si se daña, se pierde o se borran sus datos, no hay otra copia.</div>
+          <p>Todo lo de importar, exportar y respaldar está aquí, en este orden.</p>
           <ol>
             <li><span class="btnname">Agregar productos desde Excel</span> y <span class="btnname">Descargar plantilla</span>. Al final de esa ventana está la opción avanzada «Reemplazar todo el catálogo», con sus advertencias (respaldo previo y escribir REEMPLAZAR).</li>
             <li><span class="btnname">Exportar Excel</span>: productos, ventas y caja, y según tu tipo de negocio, propinas, mesas, inventario, recetas, clientes y entregas. Lo que no pertenece a tu tipo no sale; un módulo de tu tipo que apagaste sale si tiene datos; una hoja o columna sin datos no sale. Sin Mesas, «mesero» se dice «vendedor». También está en Historial.</li>
-            <li><span class="btnname">Descargar respaldo JSON</span>: copia completa del negocio. Guárdala fuera del equipo.</li>
+            <li><span class="btnname">Descargar respaldo JSON</span>: copia completa de lo que tiene este PC Main (de las ventas, las que están en el equipo). Guárdala fuera del equipo. Si sale <b>«Respaldo INCOMPLETO»</b>, ese archivo no sirve para restaurar todo: revisa el espacio libre del equipo y hazlo otra vez.</li>
             <li><b>Espacio y respaldo de este equipo</b> (ver abajo).</li>
-            <li><span class="btnname">Restaurar respaldo JSON…</span>, al final y con su advertencia: agrega lo que falte del respaldo (no borra ni reemplaza) y solo funciona con un respaldo del mismo tipo de negocio.</li>
+            <li><span class="btnname">Restaurar respaldo JSON…</span>, al final y con su advertencia: agrega lo que falte del respaldo (no borra ni reemplaza) y solo funciona con un respaldo de <b>este mismo negocio</b> y del mismo tipo. Si el respaldo está incompleto o es de antes de un reinicio de datos, la app lo advierte: léelo antes de seguir.</li>
           </ol>
           <figure><img src="img/datos_ajustes.jpg" alt="Datos y respaldos" /><figcaption>Ajustes → Datos y respaldos: importar, exportar, respaldar y, al final, restaurar</figcaption></figure>
           <h3>Espacio y respaldo de este equipo</h3>
@@ -999,8 +1171,8 @@
             <figure><img src="img/espacio_equipo.jpg" alt="Espacio y respaldo de este equipo" /><figcaption>Uso, protección y recordatorio de respaldo</figcaption></figure>
             <figure><img src="img/avisos_almacenamiento.jpg" alt="Avisos arriba" /><figcaption>Avisos de espacio (70 %) y de respaldo</figcaption></figure>
           </div>
-          <h3 id="carpeta-respaldos">Carpeta de respaldos (2.14.2)</h3>
-          <p>En un PC Main con Chrome o Edge, los respaldos, los Excel y los cierres de caja se guardan <b>solos</b>, sin internet, en una carpeta visible del computador. Además se hace un <b>respaldo automático</b> cada día (la primera vez que abres la app) y después de cada cierre de caja.</p>
+          <h3 id="carpeta-respaldos">Carpeta de respaldos</h3>
+          <p>En un PC Main con Chrome o Edge puedes elegir una carpeta del computador. Desde entonces, la app guarda ahí los respaldos, los Excel y los cierres de caja, sin internet. Además, mientras la app se use en ese PC, guarda un respaldo automático cada día (la primera vez que la abres) y después de cada cierre de caja. <b>Esa copia queda en tu computador, no con el proveedor:</b> revisa el indicador y guarda una copia en otro lugar.</p>
           <ol>
             <li>Crea una carpeta llamada <b>Bullet POS</b> en tu Escritorio.</li>
             <li>En <span class="btnname">Ajustes → Datos y respaldos → Carpeta de respaldos</span>, pulsa <span class="btnname">Elegir carpeta de respaldos</span>, selecciónala y acepta el permiso. Si el navegador no deja usar el Escritorio completo, elige o crea una carpeta <b>dentro</b> del Escritorio.</li>
@@ -1012,7 +1184,7 @@
           </div>
           <div class="tip"><b>Copia en la nube con Google Drive para escritorio:</b> elige una carpeta dentro de Google Drive (por ejemplo <code>G:\Mi unidad\Bullet POS</code>) o activa en Drive la copia de seguridad del Escritorio. Drive sube los archivos cuando hay internet; la app no necesita conexión.</div>
           <ul>
-            <li><b>Permiso:</b> el navegador puede volver a pedir permiso al reabrir la app. Si pasa, arriba aparece <span class="btnname">Toca para reactivar la carpeta de respaldos</span> y el indicador dice «Carpeta sin permiso»: tócalo, elige «Permitir» y la app guarda lo pendiente. Si ofrece «Permitir en cada visita», elígelo.</li>
+            <li><b>Permiso:</b> el navegador puede volver a pedir permiso al reabrir la app. Si pasa, arriba aparece <span class="btnname">Toca para reactivar la carpeta de respaldos</span> y el indicador dice «Carpeta sin permiso»: tócalo, elige «Permitir» y la app guarda lo pendiente. Si ofrece «Permitir en cada visita», elígelo. Mientras falte el permiso, los archivos van a Descargas y la app lo avisa con <span class="btnname">Dar permiso</span>. El estado se ve en «Permiso de la carpeta».</li>
             <li><b>Indicador:</b> «Último respaldo: hoy 6:30 p. m. ✔»; si pasan 7 días o más, «hace N días ⚠» y al tocarlo respalda.</li>
             <li><b>Sin carpeta, en tabletas, celulares, iPad o Firefox:</b> todo se descarga a <b>Descargas</b> con nombres ordenados (<code>BulletPOS_respaldo_…</code>). El respaldo automático solo funciona en el PC Main con carpeta.</li>
             <li>En <span class="btnname">Caja → Imprimir cierre</span>, <span class="btnname">Guardar Excel</span> guarda el cierre elegido en «Cierres de caja».</li>
@@ -1020,14 +1192,14 @@
           </ul>
           <h3>Opciones avanzadas y zona de riesgo</h3>
           <ul>
-            <li><b>Reiniciar datos de operación:</b> borra ventas, caja, turnos, mesas, movimientos de inventario y deudas de clientes en todos los equipos; conserva productos, existencias, clientes y recetas (ver <a href="#reconfigurar">Reiniciar o cambiar el tipo de negocio</a>). Pide la contraseña y el nombre del negocio, y guarda antes las copias. No se puede deshacer, salvo restaurando el respaldo.</li>
-            <li><span class="btnname">Quitar Bullet POS de este equipo</span>: borra lo que la app guardó en el equipo antes de desinstalarla.</li>
+            <li><b>Reiniciar datos de operación:</b> borra ventas, caja, turnos, mesas, movimientos de inventario y deudas de clientes en todos los equipos; conserva productos, existencias, clientes y recetas (ver <a href="#reconfigurar">Reiniciar o cambiar el tipo de negocio</a>). <b>No se puede recuperar desde la app.</b></li>
+            <li><span class="btnname">Quitar Bullet POS de este equipo</span>: borra lo que la app guardó en el equipo antes de desinstalarla. No toca la nube y no lo permite si hay ventas sin enviar. Si dice que no se pudo, cierra las demás pestañas de Bullet POS, toca <span class="btnname">Recargar</span> e inténtalo otra vez.</li>
           </ul>
         </section>
 
         <section class="sec" id="configurar">
           <h2><span class="n">16</span> Cómo configurar tu negocio y evitar errores</h2>
-          <p class="lead">Elige tu forma de trabajar, ajusta cada opción con el valor recomendado y evita las combinaciones que causan problemas. Describe la pantalla de la versión 2.15.0.</p>
+          <p class="lead">Elige tu forma de trabajar, ajusta cada opción con el valor recomendado y evita las combinaciones que causan problemas.</p>
           <h3 id="cfg-forma">Elige tu forma de trabajar</h3>
           <p>Primera pregunta: <b>¿cuadran el efectivo cada día?</b> Si la respuesta es sí, deja la Caja encendida y usa la columna que se parezca a tu negocio. Si no, puedes trabajar con «Sin Caja» (ver <a href="#caja-modulo">Usar o no la Caja</a>).</p>
           <div class="tw"><table>
@@ -1049,7 +1221,7 @@
               <tr><td>Política de caja</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main con «Caja compartida»; si no, flexible</td><td>Con Caja, flexible</td><td>Con Caja, estricta solo si hay un segundo PC Main con «Caja compartida»; si no, flexible</td></tr>
               <tr><td>Secundarios pueden fiar (Clientes → Configuración)</td><td>—</td><td>—</td><td>No</td><td>—</td></tr>
               <tr><td>Permisos del segundo PC Main</td><td>Administrador</td><td>Administrador</td><td>Administrador</td><td>Administrador</td></tr>
-              <tr><td>Caja compartida en el segundo PC Main (2.15.0)</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td></tr>
+              <tr><td>Caja compartida en el segundo PC Main</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td><td>Solo si hay internet estable</td><td>Sí, con internet estable y política estricta</td></tr>
             </tbody>
           </table></div>
           <p class="sub">Todos los valores de la tabla son los <b>recomendados</b>. «—»: no aplica. Si no cuadran el efectivo, en lugar de las dos filas de Caja usa «Sin Caja».</p>
@@ -1079,12 +1251,12 @@
               <tr><td>Activar el módulo Caja</td><td>Abre y cierra caja con base, esperado y diferencia. Se guarda al instante.</td><td>Encendido si cuadran el efectivo</td><td>Apágalo solo si nunca cuadran caja.</td><td>Apagada no hay cierre ni esperado, y la entrega a caja deja de aplicarse.</td><td>Solo el PC Main principal, con la contraseña y conexión</td></tr>
               <tr><td>Política de caja</td><td>Caja → Configuración de caja: Sin Caja, flexible (se vende con la caja cerrada y la venta queda «Sin caja») o estricta (el efectivo exige la caja abierta).</td><td>Ver la tabla anterior</td><td>Estricta cuando alguien abre la caja siempre antes de vender.</td><td>Estricta sin nadie que abra la caja: no se cobra en efectivo.</td><td>Solo el PC Main principal</td></tr>
               <tr><td colspan="6"><b>Comprobante</b></td></tr>
-              <tr><td>Datos del negocio y WhatsApp</td><td>Lo que sale en el ticket y en el mensaje. Se guardan en el equipo donde los configuras.</td><td>Completos en el PC Main que imprime</td><td>Al cambiar de datos del negocio.</td><td>Configurarlos en un equipo y cobrar en otro: el ticket sale incompleto.</td><td>El PC Main principal o el segundo con «Negocio y seguridad»</td></tr>
-              <tr><td>{saldo} en WhatsApp</td><td>Envía la deuda del cliente en el mensaje.</td><td>Apagado</td><td>Solo si el cliente acepta recibirlo.</td><td>El saldo es información privada.</td><td>Un PC Main</td></tr>
+              <tr><td>Datos del negocio y WhatsApp</td><td>Lo que sale en el encabezado, el ticket y el mensaje. Se comparten con todos los equipos.</td><td>Completos y compartidos</td><td>Al cambiar de datos del negocio.</td><td>Sin compartirlos, cada equipo muestra los que tenía.</td><td>Solo el PC Main principal</td></tr>
+              <tr><td>{saldo} en WhatsApp</td><td>Envía la deuda del cliente en el mensaje.</td><td>Apagado</td><td>Solo si el cliente acepta recibirlo.</td><td>El saldo es información privada.</td><td>Solo el PC Main principal</td></tr>
               <tr><td colspan="6"><b>Equipos y permisos</b></td></tr>
               <tr><td>Permisos del segundo PC Main</td><td>Qué puede hacer el segundo PC Main.</td><td>Administrador</td><td>«Solo operación» si lo usa un empleado.</td><td>«Todo permitido» deja reiniciar datos y vincular otro PC Main.</td><td>Solo el PC Main principal</td></tr>
-              <tr><td>Caja compartida (2.15.0)</td><td>El segundo PC Main abre y cierra la caja, registra movimientos, arqueos y correcciones y confirma entregas. La configuración sigue siendo del principal.</td><td>Marcada si el segundo PC Main también cuadra caja y hay internet estable</td><td>Desmárcala si ese equipo ya no debe tocar la caja (se puede con la caja abierta: el principal la cierra).</td><td>Abrir y cerrar caja exige internet en todos los equipos, también en el principal. Sin las reglas 2.19 publicadas, el segundo PC Main recibe errores de permisos.</td><td>Solo el PC Main principal, con la contraseña</td></tr>
-              <tr><td>Secundarios pueden fiar / registrar abonos / crear clientes</td><td>Clientes → Configuración.</td><td>Fiar: no · Abonos: sí · Crear: sí</td><td>Fiar en tablets solo si hay cupos y turnos.</td><td>Fiado sin control de quién lo dio.</td><td>Un PC Main con permiso de Clientes</td></tr>
+              <tr><td>Caja compartida</td><td>El segundo PC Main abre y cierra la caja, registra movimientos, arqueos y correcciones y confirma entregas. También es necesaria para ver Clientes y abonos. La configuración sigue siendo del principal.</td><td>Marcada si el segundo PC Main también cuadra caja y hay internet estable</td><td>Desmárcala si ese equipo ya no debe tocar la caja (se puede con la caja abierta: el principal la cierra).</td><td>Abrir y cerrar caja exige internet en todos los equipos, también en el principal.</td><td>Solo el PC Main principal, con la contraseña</td></tr>
+              <tr><td>Secundarios pueden fiar / crear clientes</td><td>Clientes → Configuración. Los abonos no se registran en los secundarios.</td><td>Fiar: no · Crear: sí</td><td>Fiar en tablets solo si hay cupos y turnos.</td><td>Fiado sin control de quién lo dio.</td><td>El PC Main principal, o el segundo con «Clientes y fiado» y «Caja compartida»</td></tr>
             </tbody>
           </table></div>
           <figure><img src="img/ajustes_caja.jpg" alt="Tarjeta Caja en Ajustes" /><figcaption>La tarjeta «Caja»: activar el módulo, la nota y dónde se elige la política de caja (datos de ejemplo)</figcaption></figure>
@@ -1093,16 +1265,16 @@
           <ol>
             <li><b>Cobro directo sin «Separar el cobro de la entrega», con Caja encendida:</b> el efectivo que cobra un equipo se suma a la caja sin que nadie lo haya recibido. Es normal si todos cobran en el mismo cajón; es un riesgo si el efectivo lo guarda cada mesero.</li>
             <li><b>Caja encendida, política flexible y nadie abre la caja:</b> las ventas en efectivo quedan «Sin caja».</li>
-            <li><b>Política estricta con un solo PC Main, o con un segundo PC Main sin «Caja compartida»:</b> solo el principal abre la caja. Si se daña o no está, no se cobra en efectivo hasta que soporte designe otro principal; un segundo PC Main sin el permiso solo cobra con la excepción «Cobrar sin caja», con contraseña. Con «Caja compartida» (2.15.0) el segundo PC Main también abre la caja, pero solo con internet: sin conexión en los dos equipos tampoco se abre.</li>
+            <li><b>Política estricta con un solo PC Main, o con un segundo PC Main sin «Caja compartida»:</b> solo el principal abre la caja. Si se daña o no está, no se cobra en efectivo hasta que soporte designe otro principal; un segundo PC Main sin el permiso solo cobra con la excepción «Cobrar sin caja», con contraseña. Con «Caja compartida» el segundo PC Main también abre la caja, pero solo con internet: sin conexión en los dos equipos tampoco se abre.</li>
             <li><b>«Solicitudes de cobro» apagado con equipos sin Cobro directo:</b> esos equipos no pueden cobrar.</li>
             <li><b>Turno obligatorio con aprobación del PC Main y equipos que trabajan sin internet:</b> no pueden iniciar turno.</li>
             <li><b>Equipos secundarios con más de 72 horas sin verificar (15 o 30 días):</b> un equipo perdido sigue vendiendo hasta que venza; «Perdido» solo actúa cuando el equipo se conecta.</li>
             <li><b>Caja apagada con equipos con Cobro directo:</b> «Separar el cobro de la entrega» no hace nada y las ventas no tienen sesión de caja.</li>
-            <li><b>Segundo PC Main con todos los permisos:</b> puede reiniciar los datos de operación y vincular otro PC Main (nunca quitar al principal). «Todo permitido» no incluye «Caja compartida» (2.15.0): si además la marcas, ese equipo también abre, cierra y opera la caja, y abrir y cerrar exige internet en todos los equipos.</li>
+            <li><b>Segundo PC Main con todos los permisos:</b> puede reiniciar los datos de operación y vincular otro PC Main (nunca quitar al principal). «Todo permitido» no incluye «Caja compartida»: si además la marcas, ese equipo también abre, cierra y opera la caja, y abrir y cerrar exige internet en todos los equipos.</li>
             <li><b>Perfil «Negocio con meseros» en equipos que ya tenían Cobro directo:</b> siguen cobrando directo; el perfil no se lo quita.</li>
             <li><b>Cobro directo en equipos secundarios sin PIN:</b> quien tome el equipo puede cobrar; el control es el nombre de quien abrió el turno, no un PIN.</li>
             <li><b>Quitar el Cobro directo a un equipo:</b> la app lo bloquea al instante, pero el servidor todavía acepta sus ventas durante 24 horas.</li>
-            <li><b>«Caja compartida» con internet inestable (2.15.0):</b> sin conexión, ningún PC Main abre ni cierra la caja, y el segundo PC Main no registra nada en ella. Si el internet falla seguido, deja la caja solo en el principal.</li>
+            <li><b>«Caja compartida» con internet inestable:</b> sin conexión, ningún PC Main abre ni cierra la caja, y el segundo PC Main no registra nada en ella. Si el internet falla seguido, deja la caja solo en el principal.</li>
           </ol>
           <p><b>Otros cuidados</b></p>
           <ul>
@@ -1119,12 +1291,12 @@
                 <li>Responde: ¿cuadran el efectivo cada día? Elige tu columna en <a href="#cfg-forma">Elige tu forma de trabajar</a>.</li>
                 <li>Contraseña administrativa propia (no la inicial).</li>
                 <li>Tipo de negocio y módulos (Ajustes → Negocio).</li>
-                <li>Datos del comprobante en el PC Main que imprime.</li>
+                <li>Datos del negocio y logo en el PC Main principal, y pulsa <span class="btnname">Compartir estos datos con todos los equipos</span>.</li>
                 <li>Autoriza los equipos y decide el Cobro directo de cada uno (Dispositivos).</li>
                 <li>Seguridad y operación: perfil rápido, revisa los cuatro bloques y pulsa <span class="btnname">Guardar política</span>.</li>
                 <li>Tarjeta Caja y política de caja.</li>
                 <li>Segundo PC Main: permisos «Administrador».</li>
-                <li>Carpeta de respaldos en el PC Main.</li>
+                <li>Carpeta de respaldos en el PC Main. Los respaldos los haces tú: el proveedor no guarda copias.</li>
                 <li>Una venta de prueba en cada equipo y un cierre de caja de prueba.</li>
               </ol>
             </div>
@@ -1145,7 +1317,7 @@
           <ul>
             <li><b>Un equipo cobra sin pasar por el PC Main:</b> tiene Cobro directo (en Dispositivos lo dice). Si no debe cobrar, pulsa <span class="btnname">Quitar cobro directo</span> y revisa que «Equipos nuevos con Cobro directo» esté apagada. Si «Separar la entrega» está encendida, su efectivo aparece en Entregas pendientes: confírmalo cuando lo recibas.</li>
             <li><b>Hay entregas pendientes al cerrar la caja:</b> el aviso de cierre las muestra. Recibe el dinero y pulsa <span class="btnname">Confirmar entrega</span> antes de cerrar. Si no llegó, cierra igual: siguen pendientes y entran en la caja que esté abierta cuando se confirmen.</li>
-            <li><b>Se pierde o se daña el PC Main principal:</b> escribe a soporte. El proveedor designa como principal al segundo PC Main o a otro equipo autorizado, sin perder datos. Mientras tanto, los demás equipos siguen vendiendo dentro de su tiempo sin verificar.</li>
+            <li><b>Se pierde o se daña el PC Main principal:</b> escribe a soporte. El proveedor designa como principal al segundo PC Main o a otro equipo autorizado. Se conserva lo que ya estaba sincronizado. Mientras tanto, los demás equipos siguen vendiendo dentro de su tiempo sin verificar.</li>
             <li><b>La Caja está encendida y nadie la abre:</b> con la política flexible, las ventas quedan «Sin caja» y no entran en ningún cierre; con la estricta, el efectivo no se cobra. Abre la caja en el PC Main principal. Si el negocio no cuadra caja, apaga el módulo en la tarjeta Caja.</li>
             <li><b>Un equipo aparece «Desconectado»:</b> en Supervisión de sincronización mira su último reporte y sus pendientes. Si reportó hace menos de 30 minutos y no tiene pendientes, es solo informativo. Si no, abre la app en ese equipo con internet. Si se perdió, usa <span class="btnname">Revocar</span> o <span class="btnname">Perdido</span>.</li>
           </ul>
@@ -1158,7 +1330,7 @@
             <tr><td><b>Política de caja</b></td><td>Sin Caja, flexible o estricta: si se puede cobrar en efectivo con la caja cerrada.</td></tr>
             <tr><td><b>Turno</b></td><td>El periodo en que una persona trabaja en un equipo secundario; las ventas quedan a su nombre.</td></tr>
             <tr><td><b>PC Main principal</b></td><td>El primer PC Main, del dueño. Administra la Caja, la contraseña y los permisos.</td></tr>
-            <tr><td><b>Segundo PC Main</b></td><td>Otro PC Main con los permisos que le da el principal. Opera la caja solo con «Caja compartida» (2.15.0); su configuración es siempre del principal.</td></tr>
+            <tr><td><b>Segundo PC Main</b></td><td>Otro PC Main con los permisos que le da el principal. Opera la caja solo con «Caja compartida»; su configuración es siempre del principal.</td></tr>
             <tr><td><b>Caja compartida</b></td><td>Permiso del segundo PC Main para operar la caja (abrir, cerrar, movimientos, arqueos, correcciones y entregas), siempre con internet.</td></tr>
           </table></div>
         </section>
@@ -1168,14 +1340,31 @@
           <p class="lead">Qué pasa cuando se va el internet, por qué se bloquea un equipo, por cuánto tiempo y qué hacer si uno se apaga, se daña o se pierde.</p>
           <h3>Trabajar sin internet</h3>
           <ul>
-            <li>La app <b>sigue vendiendo sin internet</b>. Las ventas se guardan en el equipo y se envían solas al volver la conexión, sin perderse ni duplicarse.</li>
+            <li>La app <b>sigue vendiendo sin internet</b>. Las ventas se guardan en el equipo y se envían solas al volver la conexión.</li>
+            <li><b>Lo que no se ha enviado está solo en ese equipo.</b> No borres los datos del navegador, no desinstales la app ni cambies de equipo hasta que el indicador diga que no falta nada.</li>
             <li>Las mesas compartidas y las solicitudes de cobro necesitan internet para verse en los otros equipos.</li>
-            <li>El indicador de sincronización de arriba muestra cuántas ventas u operaciones faltan por enviar: «2 venta(s) pendiente(s)», o «3 operación(es) pendiente(s)» cuando lo que falta no son ventas (2.14.23).</li>
+            <li>El indicador de sincronización de arriba muestra cuántas ventas u operaciones faltan por enviar: «2 venta(s) pendiente(s)», o «3 operación(es) pendiente(s)» cuando lo que falta no son ventas.</li>
+            <li><b>Caja sin internet:</b> el PC Main principal puede abrir, mover y cerrar la caja sin internet, si nadie más tiene «Caja compartida». Al volver la conexión se envía todo en orden. Si otro equipo abrió una caja mientras tanto, la tuya queda en <a href="#caja-revision">Caja en revisión</a>.</li>
           </ul>
+          <h3 id="conexion">Si la app no logra conectarse</h3>
+          <p>El indicador dice «Sincronización no disponible» y la causa. Puedes seguir vendiendo. La app lo intenta sola cada cierto tiempo; para no esperar:</p>
+          <ol>
+            <li>Toca el indicador de sincronización.</li>
+            <li>En la tarjeta <b>«Conexión con Firebase»</b> (la nube donde se guardan los datos) verás el último intento y cuándo es el siguiente.</li>
+            <li>Pulsa <span class="btnname">Reintentar ahora</span>. Si funciona, sale «Conexión con Firebase restablecida».</li>
+          </ol>
+          <div class="tw"><table>
+            <tr><th>Lo que dice</th><th>Qué hacer</th></tr>
+            <tr><td>«Sin internet»</td><td>Revisa el wifi o los datos del equipo.</td></tr>
+            <tr><td>«El servidor no responde»</td><td>Espera unos minutos y pulsa <span class="btnname">Reintentar ahora</span>.</td></tr>
+            <tr><td>«Firebase rechazó el acceso»</td><td>Escribe a soporte y envía el código que aparece.</td></tr>
+            <tr><td>«Se alcanzó el máximo de intentos de hoy. Se volverá a intentar mañana.»</td><td>Sigue vendiendo y escribe a soporte si mañana continúa.</td></tr>
+          </table></div>
+          <figure><img src="img/conexion_firebase.jpg" alt="Tarjeta Conexión con Firebase" /><figcaption>Sincronización: la causa, el siguiente intento y «Reintentar ahora» (datos de ejemplo)</figcaption></figure>
           <h3>Tres bloqueos distintos</h3>
           <div class="tw"><table>
             <tr><th>Bloqueo</th><th>Cuándo pasa</th><th>Cómo se sale</th></tr>
-            <tr><td><b>Por inactividad (PIN, solo PC Main)</b></td><td>Nadie usa el PC Main durante unos minutos: 1, 2, 5 o 10, o nunca. Perfil pequeño: 5 min; con meseros: 2 min.</td><td>Escribiendo el PIN. No se pierde nada.</td></tr>
+            <tr><td><b>Por inactividad (PIN, solo PC Main)</b></td><td>Nadie usa el PC Main durante unos minutos: 1, 2, 5 o 10, o nunca. Perfil pequeño: 5 min; con meseros: 2 min.</td><td>Escribiendo el PIN. El bloqueo no borra nada.</td></tr>
             <tr><td><b>Plazo sin conexión vencido</b></td><td>El equipo lleva más del plazo elegido sin confirmar su autorización con internet.</td><td>Conectándolo a internet: se desbloquea solo en pocos minutos, o con <span class="btnname">Verificar ahora</span>.</td></tr>
             <tr><td><b>Bloqueado por el PC Main</b></td><td>El PC Main lo revocó, lo reportó perdido o lo eliminó de la lista.</td><td>Solo el PC Main, autorizándolo de nuevo.</td></tr>
           </table></div>
@@ -1198,7 +1387,7 @@
             <li><b>Su turno queda abierto.</b> Ciérralo con <span class="btnname">Cerrar turno administrativamente</span> (Caja → Turnos, o desde el reinicio global). Si el equipo vuelve y envía ventas, llegan como <b>ventas tardías</b> para revisarlas.</li>
             <li>Según el caso:
               <ul>
-                <li><b>Se perdió o lo robaron:</b> <span class="btnname">Reportar perdido</span>. Se bloquea apenas tenga internet, borra los datos del negocio si lo pides y ofrece cerrar sus turnos. Si le quedaban ventas sin enviar, las conserva bloqueadas: no se borra lo que no llegó.</li>
+                <li><b>Se perdió o lo robaron:</b> <span class="btnname">Perdido</span>, en Dispositivos. Se bloquea apenas tenga internet, borra los datos del negocio si lo pides y ofrece cerrar sus turnos. Si le quedaban ventas sin enviar, las conserva bloqueadas: no se borra lo que no llegó.</li>
                 <li><b>Se dañó o se reemplaza:</b> <span class="btnname">Revocar</span>, con motivo. Puedes darle <b>24 horas</b> para enviar lo pendiente (recomendado) y pedir que <b>borre sus datos</b> cuando ya no le quede nada por enviar.</li>
                 <li><b>No volverá a usarse:</b> después de revocarlo, <span class="btnname">Eliminar</span> lo quita de la lista y cierra sus turnos abiertos. Si ese equipo vuelve a abrir la app, se bloquea y aparece como solicitud nueva.</li>
               </ul>
@@ -1213,8 +1402,9 @@
             <li>No compartas el PIN del PC Main: protege la caja, las anulaciones y los ajustes.</li>
             <li>La contraseña administrativa solo la conoce el dueño.</li>
             <li>Administradores: usen un PIN de 6 dígitos.</li>
-            <li>Si un equipo se pierde, repórtalo de inmediato en Dispositivos.</li>
-            <li>Haz un respaldo JSON cada semana y guárdalo fuera del equipo.</li>
+            <li>Si un equipo se pierde, repórtalo de inmediato: Ajustes → Equipos y personal → Dispositivos → «Perdido».</li>
+            <li>Al cambiar de persona en el PC Main, toca «👤 Nombre»: así cada venta queda a nombre de quien la hizo.</li>
+            <li>Haz un respaldo JSON cada semana desde el PC Main y guárdalo fuera del equipo. Nadie más lo hace por ti.</li>
             <li>Cierra la caja todos los días y revisa las diferencias.</li>
             <li>Antes de desinstalar, usa «Quitar Bullet POS de este equipo».</li>
             <li>No compartas el link de activación en grupos ni redes.</li>
@@ -1234,10 +1424,16 @@
           <details class="faq"><summary>«N ventas llegaron después de un cierre»</summary><p>Revísalas en Caja → Turnos → «Por revisar» y márcalas como revisadas.</p></details>
           <details class="faq"><summary>El lector de código de barras no agrega</summary><p>Que no haya un campo con el cursor activo, que el producto tenga ese código y que el lector esté en modo teclado con Enter al final.</p></details>
           <details class="faq"><summary>Diferencia en el cierre de caja</summary><p>Revisa los movimientos de caja, las entregas pendientes y las ventas tardías, y escribe la observación.</p></details>
-          <details class="faq"><summary>«Sin licencia» o «Licencia vencida»</summary><p>Contacta a soporte para renovarla. Tus datos no se pierden.</p></details>
+          <details class="faq"><summary>«Sin licencia» o «Licencia vencida»</summary><p>Contacta a soporte para renovarla. La licencia vencida no borra tus datos.</p></details>
           <details class="faq"><summary>Sincronización con errores</summary><p>Toca el indicador → «Revisar / reintentar». En el PC Main: Ajustes → Ayuda y app → «Reparar sincronización». Si sigue, «Reportar un problema».</p></details>
           <details class="faq"><summary>Aparece «Equipo eliminado (…)» con un turno abierto</summary><p>Es un turno que quedó abierto de un equipo que ya se eliminó. Ciérralo con «Cerrar turno administrativamente» desde Caja → Turnos o desde el reinicio global.</p></details>
           <details class="faq"><summary>«Este PC Main no tiene permiso para…»</summary><p>Es el segundo PC Main y el Main principal no le habilitó esa función. El dueño la habilita en Ajustes → Equipos y personal → Permisos.</p></details>
+          <details class="faq"><summary>¿El proveedor guarda copias de mi negocio?</summary><p>No. Los respaldos los haces tú desde el PC Main (ver <a href="#datos-respaldos">Datos y respaldos</a>). Lo que un equipo no ha sincronizado está solo en ese equipo.</p></details>
+          <details class="faq"><summary>Arriba dice «Sin persona»</summary><p>Alguien entró al PC Main con la contraseña administrativa y no con su PIN. Toca «👤 Sin persona» y entra con tu PIN.</p></details>
+          <details class="faq"><summary>No encuentro una venta vieja</summary><p>El PC Main muestra las de los últimos 60 días. En el principal, usa Historial → «Descargar historial del servidor» (ver <a href="#historial-servidor">Ventas de hace más de 60 días</a>).</p></details>
+          <details class="faq"><summary>Un celular ya no muestra los saldos ni deja registrar abonos</summary><p>Es normal: los saldos y los abonos se manejan en el PC Main (ver <a href="#clientes">Clientes y fiado</a>).</p></details>
+          <details class="faq"><summary>«No se pudo guardar…» o «Libera espacio en el disco»</summary><p>El equipo no pudo guardar lo que estabas haciendo y te dice qué quedó sin registrar. Libera espacio en el equipo, recarga la app y vuelve a intentarlo. Si sigue, escribe a soporte.</p></details>
+          <details class="faq"><summary>«Bullet POS se actualizó en otra pestaña: recarga esta página»</summary><p>Esa pestaña quedó con datos viejos del equipo. Toca «Recargar».</p></details>
           <details class="faq"><summary>Cambié de celular</summary><p>Instala la app en el nuevo con el link de activación y pide que lo autoricen. Al viejo, revócalo o usa «Quitar Bullet POS de este equipo».</p></details>
           <details class="faq"><summary>¿Cómo se vincula un equipo nuevo?</summary><p>El equipo nuevo muestra un código de 8 letras. En el PC Main: Ajustes → Equipos y personal → Dispositivos, escribe ese código en «Agregar un dispositivo nuevo», ponle un nombre y autorízalo. Solo un PC Main puede autorizar, y la licencia limita la cantidad de dispositivos activos.</p></details>
         </section>
@@ -1264,11 +1460,15 @@
             <tr><td><b>Solicitud de cobro</b></td><td>Pedido de un mesero para que el PC Main cobre.</td></tr>
             <tr><td><b>Entrega a caja</b></td><td>Dinero que el mesero entrega y el PC Main confirma.</td></tr>
             <tr><td><b>Link de activación</b></td><td>Enlace que conecta un equipo a su negocio.</td></tr>
-            <tr><td><b>Respaldo JSON</b></td><td>Archivo con la copia completa del negocio.</td></tr>
+            <tr><td><b>Respaldo JSON</b></td><td>Archivo de copia que haces tú desde el PC Main y que la app puede restaurar.</td></tr>
+            <tr><td><b>Sincronización</b></td><td>Envío y recepción de datos con la nube. Lo que no se ha sincronizado está solo en el equipo.</td></tr>
+            <tr><td><b>Firebase</b></td><td>El servicio de Google donde se guardan en la nube los datos del negocio.</td></tr>
+            <tr><td><b>Caja en revisión</b></td><td>Operaciones de caja que un equipo guardó y no pudo enviar con seguridad.</td></tr>
+            <tr><td><b>Venta tardía</b></td><td>Venta hecha antes del cierre de la caja que llegó después.</td></tr>
             <tr><td><b>Auditoría</b></td><td>Registro de lo que se hizo, quién y cuándo. No se puede borrar.</td></tr>
           </table></div>
         </section>
-        <footer>Bullet POS · Manual de usuario · versión 2.15.0 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
+        <footer>Bullet POS · Manual de usuario · versión 2.15.23 · 15 de diciembre de 2026 · © 2025-2026 thebulletes-web. Todos los derechos reservados.</footer>
       </main>
     </div>
     <div id="lb" onclick="closeLb()"><img alt="" /><p></p></div>
