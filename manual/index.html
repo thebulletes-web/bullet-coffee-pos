@@ -211,7 +211,7 @@
             <tr><th>Concepto</th><th>Qué es</th></tr>
             <tr><td><b>PC Main</b></td><td>El equipo del administrador, normalmente la caja principal. Administra productos, precios, caja, personal, equipos y ajustes. Puede haber <b>hasta 2</b>.</td></tr>
             <tr><td><b>Equipo secundario</b></td><td>Celular o tablet del personal. Vende y atiende mesas según los permisos que le dé el PC Main. No ve la pestaña Ajustes.</td></tr>
-            <tr><td><b>PIN</b></td><td>Número de 4 a 6 dígitos de cada persona de administración para entrar al PC Main. Los equipos de los meseros no usan PIN.</td></tr>
+            <tr><td><b>PIN</b></td><td>Número de 4 a 6 dígitos de cada persona. El de administración abre los PC Main; el de un mesero solo sirve en los equipos con perfil Mesero.</td></tr>
             <tr><td><b>Contraseña administrativa</b></td><td>Clave del negocio para lo delicado: cerrar caja, anular, autorizar equipos, cambiar la política. <b>Solo la conoce el dueño.</b></td></tr>
             <tr><td><b>Licencia</b></td><td>Permite vender mientras está vigente. Si vence, puedes consultar el historial, sacar respaldos y Excel, y cerrar caja, pero no hacer ventas nuevas.</td></tr>
           </table></div>
@@ -254,7 +254,7 @@
           <ol>
             <li>Abre el mismo link de activación en cada celular o tablet e instala la app.</li>
             <li>El equipo nuevo muestra un <b>código de 8 letras</b>. En el PC Main: <span class="btnname">Ajustes → Equipos y personal → Dispositivos</span>, escribe ese código en «Agregar un dispositivo nuevo», ponle un nombre y pulsa <span class="btnname">Autorizar dispositivo</span>. (También aparece en la lista como Pendiente, con el mismo código.) Las solicitudes que nadie autoriza se borran solas a las 48 horas.</li>
-            <li>Los equipos de los meseros no piden PIN: al iniciar el turno se escribe el nombre de quien atiende.</li>
+            <li>Los equipos con perfil Mesero piden el PIN de quien atiende. Las tablets y celulares con cobro no piden PIN: al iniciar el turno se escribe el nombre de quien atiende.</li>
           </ol>
           <h3>2.4 Segundo PC Main (opcional)</h3>
           <ol>
@@ -295,7 +295,7 @@
 
         <section class="sec" id="pin">
           <h2><span class="n">4</span> PIN y bloqueo del PC Main</h2>
-          <p class="lead">El PIN protege solo los PC Main (caja, anulaciones, ajustes y equipos). Los equipos de los meseros no usan PIN.</p>
+          <p class="lead">El PIN de administración protege los PC Main (caja, anulaciones, ajustes y equipos). El PIN de un mesero solo dice quién atiende en un equipo con perfil Mesero: nunca abre un PC Main.</p>
           <div class="two">
             <figure><img src="img/bloqueo.jpg" alt="Pantalla de bloqueo en el PC Main" /><figcaption>Bloqueo en el PC Main</figcaption></figure>
             <div>
@@ -305,7 +305,7 @@
                 <li>Si tienes la app abierta en dos pestañas, se bloquean juntas, y solo cuando ninguna se usa.</li>
                 <li>Tras 5 PIN equivocados hay que esperar 60 segundos.</li>
                 <li><b>¿Olvidaste tu PIN?</b> En la pantalla de bloqueo toca <span class="btnname">Olvidé mi PIN</span>, escribe la contraseña administrativa y crea un PIN nuevo. También se cambia en <span class="btnname">Personal y PIN → Restablecer PIN</span>.</li>
-                <li><b>Equipos de los meseros:</b> no piden PIN ni se bloquean. Al iniciar el turno, cada persona escribe (o elige) su nombre, y sus pedidos quedan a ese nombre.</li>
+                <li><b>Equipos con perfil Mesero:</b> piden el PIN de quien atiende, y sus pedidos quedan a ese nombre. Las tablets y celulares con cobro no piden PIN: al iniciar el turno, cada persona escribe (o elige) su nombre.</li>
               </ul>
             </div>
           </div>
@@ -1097,7 +1097,7 @@
             <li><b>Versión de cada equipo:</b> «Versión vieja» significa que hay que abrir la app en ese equipo, con internet, y tocar <span class="btnname">Actualizar ahora</span>.</li>
             <li><b>Ponerle nombre a un equipo:</b> si un equipo no tiene nombre, el PC Main principal puede pulsar <span class="btnname">Cambiar nombre</span>, escribirlo (por ejemplo, «Caja 2») y guardar. Necesita internet. Sus ventas anteriores se verán con ese nombre. Un equipo que ya tiene nombre no se puede renombrar.</li>
             <li><b>Equipos perdidos o que ya no se usan:</b> en la lista de dispositivos, <span class="btnname">Revocar</span> quita el acceso, <span class="btnname">Perdido</span> marca un equipo extraviado y <span class="btnname">Eliminar</span> lo quita de la lista sin borrar sus ventas ni la auditoría. <span class="btnname">Limpiar dispositivos inactivos</span> quita de una vez los revocados y los pendientes; los que tengan advertencias se quedan, para revisarlos uno por uno.</li>
-            <li><b>Personal y PIN:</b> las personas de administración que entran a los PC Main: agregar, restablecer PIN, desactivar y eliminar. Cada persona entra al PC Main con su PIN y lo que haga queda a su nombre. Los equipos de los meseros no usan PIN; si quedan registros de meseros de antes, se borran con <span class="btnname">Borrar registros de meseros</span>. Si una fila sale sin botones y dice «Este registro tiene un identificador no válido…», es una protección: escribe a soporte.</li>
+            <li><b>Personal y PIN:</b> dos listas. <b>Administración:</b> las personas que entran a los PC Main. <b>Meseros:</b> las que entran en los equipos con perfil Mesero; se agregan con <span class="btnname">Agregar mesero</span>, y su PIN no abre los PC Main. En las dos: agregar, restablecer PIN, desactivar y eliminar. Lo que haga cada persona queda a su nombre. Con <span class="btnname">Pasar a mesero</span>, una persona de administración deja de abrir los PC Main y conserva su PIN. Un mesero marcado «Revísalo» se creó antes en una tablet: su PIN sirve; confírmalo con <span class="btnname">Está bien</span>, restablece su PIN o desactívalo. Si una fila sale sin botones y dice «Este registro tiene un identificador no válido…», es una protección: escribe a soporte.</li>
             <li><b>Corregir el nombre de una persona:</b> en «Personal y PIN», pulsa <span class="btnname">Cambiar nombre</span>, escribe el nuevo y acepta. Necesita internet. Conserva su PIN y su acceso. Las ventas anteriores conservan el nombre con que se registraron; por eso, en el filtro de Historial pueden salir los dos nombres.</li>
             <li><b>Marcar al dueño:</b> en «Personal y PIN», el PC Main principal pulsa <span class="btnname">Cambiar el dueño a …</span> en su persona. Así, el segundo PC Main no puede cambiar su PIN, desactivarla ni eliminarla. Solo puede haber un dueño: si la app dice que hay varios, pulsa <span class="btnname">Dejar solo a …</span>.</li>
             <li><b>Administración principal:</b> cambiar la contraseña administrativa (solo el PC Main principal; se escribe dos veces) y autorizar o revocar el segundo PC Main.</li>
@@ -1136,7 +1136,7 @@
             <tr><td>Turnos</td><td>Opcionales, sin aprobación</td><td>Obligatorios y aprobados por el PC Main</td></tr>
             <tr><td>Entrega a caja</td><td>Automática</td><td>Separada</td></tr>
             <tr><td>Sin conexión</td><td>3 días en secundarios / 7 en el Main</td><td>8 h / 24 h</td></tr>
-            <tr><td>PIN</td><td colspan="2">Solo en los PC Main. Los equipos de los meseros no usan PIN.</td></tr>
+            <tr><td>PIN</td><td colspan="2">El de administración, en los PC Main. El de un mesero, en los equipos con perfil Mesero.</td></tr>
             <tr><td>Bloqueo del PC Main</td><td>5 min</td><td>2 min</td></tr>
           </table></div>
           <h3 id="ajustes-caja">Tarjeta Caja</h3>
@@ -1246,7 +1246,7 @@
               <tr><td>Aprobación del PC Main</td><td>Iniciar turno espera a que el PC Main lo apruebe; sin internet no se puede iniciar.</td><td>Sí con meseros</td><td>Si los secundarios trabajan sin internet.</td><td>Sin internet nadie empieza turno.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
               <tr><td colspan="6"><b>Sin conexión y bloqueo</b></td></tr>
               <tr><td>Secundarios / PC Main: tiempo máximo sin verificar</td><td>Cuánto puede vender un equipo sin conectarse. Al pasar, debe conectarse.</td><td>Ver la tabla anterior</td><td>Más largo si el internet falla seguido; más corto si hay celulares que salen del local.</td><td>Muy largo: un equipo perdido sigue vendiendo hasta que venza.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
-              <tr><td>Bloqueo con PIN por inactividad</td><td>Solo en los PC Main (los secundarios no usan PIN).</td><td>2 o 5 minutos</td><td>Nunca lo desactives en un PC a la vista de otros.</td><td>Sin bloqueo, cualquiera opera como administrador.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
+              <tr><td>Bloqueo con PIN por inactividad</td><td>Solo en los PC Main (los demás equipos no se bloquean por inactividad).</td><td>2 o 5 minutos</td><td>Nunca lo desactives en un PC a la vista de otros.</td><td>Sin bloqueo, cualquiera opera como administrador.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
               <tr><td>Observación obligatoria por diferencia</td><td>Al cerrar la caja, una diferencia de ese valor o más exige escribir una observación. 0 = nunca.</td><td>$ 5.000</td><td>Súbelo si manejas mucho efectivo.</td><td>En 0, las diferencias quedan sin explicación.</td><td>Un PC Main con permiso «Negocio y seguridad», con la contraseña</td></tr>
               <tr><td colspan="6"><b>Caja</b> (tarjeta propia)</td></tr>
               <tr><td>Activar el módulo Caja</td><td>Abre y cierra caja con base, esperado y diferencia. Se guarda al instante.</td><td>Encendido si cuadran el efectivo</td><td>Apágalo solo si nunca cuadran caja.</td><td>Apagada no hay cierre ni esperado, y la entrega a caja deja de aplicarse.</td><td>Solo el PC Main principal, con la contraseña y conexión</td></tr>
