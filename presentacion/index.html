@@ -134,6 +134,7 @@
       .final { text-align: center; }
       .final .lead { margin: 0 auto 26px; }
       footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 26px 20px 90px; }
+      footer .contact { margin: 0 0 10px; color: var(--ink); font-size: 15px; }
       footer .privacy-note { max-width: 760px; margin: 0 auto 10px; line-height: 1.5; }
       footer a { color: var(--brand-strong); }
       .fab { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: 0 10px 26px #0004; }
@@ -147,6 +148,7 @@
         .bar .btn { margin-left: auto; }
       }
       @media (max-width: 760px) {
+        .btn { white-space: normal; text-align: center; }
         body { font-size: 16px; }
         .hero { padding: 36px 0 60px; }
         .hero .wrap, .tour, .price { grid-template-columns: 1fr; }
@@ -160,7 +162,6 @@
         .price { padding: 26px 22px; }
         .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
         .tabs button { flex: none; }
-        .bar .btn span.t { display: none; }
         .fab { display: none; }
         footer { padding-bottom: 30px; }
       }
@@ -177,7 +178,7 @@
           <a href="#precio">Precio</a>
           <a href="#preguntas">Preguntas</a>
         </nav>
-        <a class="btn wa small js-wa" href="#" target="_blank" rel="noopener"><i class="ico ic-chat" aria-hidden="true"></i><span class="t">Pedir una demostración</span><span class="m">WhatsApp</span></a>
+        <a class="btn wa small" href="https://bulletpos.com/#demo" target="_blank" rel="noopener">Probar el demo</a>
       </div>
     </header>
 
@@ -187,14 +188,14 @@
           <h1>El punto de venta que <em>sigue vendiendo</em> aunque se caiga el internet</h1>
           <p>Bullet POS reúne en un solo lugar las ventas, las mesas, los meseros, la caja y el costo de cada producto. Funciona en el PC de la caja y en los celulares de tu equipo.</p>
           <div class="ctas">
-            <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><i class="ico ic-chat" aria-hidden="true"></i>Pedir una demostración</a>
-            <a class="btn ghost" href="#recorrido">Ver cómo funciona</a>
+            <a class="btn wa" href="https://bulletpos.com/#demo" target="_blank" rel="noopener">Probar el demo</a>
+            <a class="btn ghost js-wa" href="#" target="_blank" rel="noopener"><i class="ico ic-chat" aria-hidden="true"></i>Escríbenos por WhatsApp</a>
           </div>
           <div class="chips"><span class="chip">Cafés, restaurantes y tiendas</span><span class="chip">PC, tablet y celular</span><span class="chip">Funciona sin internet</span></div>
         </div>
         <div class="shots">
           <img class="pc" src="img/venta.jpg" alt="Pantalla de venta de Bullet POS en el PC" />
-          <img class="phone" src="img/m_venta.jpg" alt="Bullet POS en el celular de un mesero" />
+          <img class="phone" src="img/m_venta.jpg" alt="Bullet POS en el celular" />
         </div>
       </div>
     </section>
@@ -232,8 +233,8 @@
           <div>
             <h3>Vender en segundos</h3>
             <ul>
-              <li>Productos por categoría, buscador y lector de código de barras.</li>
-              <li>Efectivo con cálculo del vuelto, tarjeta, Nequi, Daviplata, transferencia o pago dividido.</li>
+              <li>Productos con foto y favoritos, por categoría, con buscador y lector de código de barras.</li>
+              <li>Efectivo con cálculo del vuelto, tarjeta, Nequi, Daviplata, transferencia, o hasta 4 medios en la misma venta.</li>
               <li>Propina sugerida o personalizada.</li>
               <li>Descuento en porcentaje sobre la venta (también cortesías), con motivo y permiso propio.</li>
               <li>Comprobante con tu logo y tus datos: impreso (58 mm, 80 mm, carta o A4), en PDF o por WhatsApp con tu propio mensaje.</li>
@@ -242,13 +243,17 @@
         </div>
 
         <div class="panel tour" id="p-mesas" role="tabpanel">
-          <figure><img src="img/mesas.jpg" alt="Mesas" /><figcaption>Mesas abiertas con su consumo</figcaption></figure>
+          <figure><img src="img/mesas.jpg" alt="Mesas" /><figcaption>Mesas por zonas, con su consumo y el tiempo que llevan</figcaption></figure>
           <div>
             <h3>Mesas y meseros, conectados</h3>
             <ul>
               <li>El mesero toma el pedido en su celular y la mesa se ve en la caja al instante.</li>
               <li>Abonos, mover la cuenta a otra mesa y cobrar cuando el cliente pida.</li>
               <li>Si lo prefieres, el mesero envía la cuenta y solo la caja cobra.</li>
+              <li>Pedidos directos a la pantalla de la cocina o la barra, con notas.</li>
+              <li>Mesas por zonas, como las tienes en tu local.</li>
+              <li>El mapa de tu local, con cada mesa en su sitio.</li>
+              <li>Varias mesas en una sola cuenta, para los grupos grandes.</li>
               <li>Turnos por persona, con su resumen al cerrar.</li>
             </ul>
           </div>
@@ -304,7 +309,7 @@
           <div>
             <h3>Tú tienes el control</h3>
             <ul>
-              <li>Tú autorizas cada equipo con su código; si uno se pierde, lo bloqueas al instante.</li>
+              <li>Tú autorizas cada equipo; si uno se pierde, lo bloqueas desde la caja.</li>
               <li>Un segundo PC para tu administrador, con los permisos que tú elijas.</li>
               <li>La caja es tuya: por defecto solo el PC Main principal la opera; el segundo Main la maneja solo si tú le das «Caja compartida». La configuración de la caja sigue siendo solo tuya.</li>
               <li>Las acciones delicadas piden contraseña y quedan registradas: quién, qué y cuándo.</li>
@@ -349,10 +354,10 @@
         <h2>Tu información, segura y siempre disponible</h2>
         <p class="lead">Pensado para que un mal día (sin internet, un celular perdido, un error de un empleado) no te cueste el negocio.</p>
         <div class="grid g3">
-          <div class="card"><div class="ic ic-offline" aria-hidden="true"></div><h3>Sin internet, sin pausa</h3><p>Sigues vendiendo; todo se sincroniza al volver la conexión, sin ventas duplicadas.</p></div>
-          <div class="card"><div class="ic ic-lock" aria-hidden="true"></div><h3>La caja, protegida</h3><p>El PC de la caja se abre con PIN y se bloquea solo si nadie lo usa. Tu negocio arranca con una contraseña propia, que cambias desde el primer día. Los meseros entran sin PIN y atienden más rápido.</p></div>
+          <div class="card"><div class="ic ic-offline" aria-hidden="true"></div><h3>Sin internet, sin pausa</h3><p>Sigues vendiendo; todo se sincroniza al volver la conexión. Cada venta se envía una sola vez. <b>Hasta 7 días sin internet</b>, según el plazo que elijas. Después, la app espera a que conectes ese equipo. Conéctate y abre la app al menos cada 2 o 3 días.</p></div>
+          <div class="card"><div class="ic ic-lock" aria-hidden="true"></div><h3>La caja, protegida</h3><p>El PC de la caja se abre con PIN y se bloquea solo si nadie lo usa. Cada mesero tiene su propio PIN, que no abre la caja. Lo más delicado lo protege la contraseña del dueño.</p></div>
           <div class="card"><div class="ic ic-log" aria-hidden="true"></div><h3>Todo queda registrado</h3><p>Anulaciones, correcciones, cierres y cambios guardan quién los hizo y cuándo.</p></div>
-          <div class="card"><div class="ic ic-device" aria-hidden="true"></div><h3>Equipo perdido, equipo bloqueado</h3><p>Lo reportas y deja de funcionar; sus datos se borran al conectarse.</p></div>
+          <div class="card"><div class="ic ic-device" aria-hidden="true"></div><h3>Equipo perdido, equipo bloqueado</h3><p>Lo reportas y deja de funcionar en cuanto se conecte. También puedes pedir que se borren sus datos.</p></div>
           <div class="card"><div class="ic ic-users" aria-hidden="true"></div><h3>Permisos para tu equipo</h3><p>Tú decides qué puede hacer tu administrador y qué no.</p></div>
           <div class="card"><div class="ic ic-save" aria-hidden="true"></div><h3>Respaldos y Excel</h3><p>En el computador principal, los respaldos, los Excel y los cierres de caja se guardan solos en una carpeta de tu Escritorio, con un respaldo automático cada día y en cada cierre, sin internet. Si esa carpeta está en Google Drive, se suben solos a la nube.</p></div>
         </div>
@@ -365,9 +370,9 @@
         <h2>Listo en tres pasos</h2>
         <p class="lead">Sin instalar programas complicados: se abre desde el navegador y se instala como una app.</p>
         <div class="grid g3 steps">
-          <div class="card step"><h3>Te activamos</h3><p>Preparamos tu negocio y te enviamos un link de activación.</p></div>
-          <div class="card step"><h3>Instalas</h3><p>Abres el link en el PC de la caja y en los celulares o tablets de tu equipo.</p></div>
-          <div class="card step"><h3>Empiezas a vender</h3><p>Cada equipo muestra un código: lo escribes en la caja para autorizarlo. Cargas tus productos (o los importas desde Excel) y listo.</p></div>
+          <div class="card step"><h3>Te activamos</h3><p>Preparamos tu negocio y te enviamos un enlace de activación.</p></div>
+          <div class="card step"><h3>Instalas</h3><p>Instalas la app en el PC de la caja. Los celulares y tablets se suman con un código QR.</p></div>
+          <div class="card step"><h3>Empiezas a vender</h3><p>Autorizas cada equipo desde la caja, cargas tus productos (o los importas desde Excel) y listo.</p></div>
         </div>
         <div class="card" style="margin-top: 18px">
           <h3 style="margin-top: 0">Lo que necesitas</h3>
@@ -382,11 +387,11 @@
           <div>
             <p class="kicker" style="color: #9db6f5">Precio</p>
             <h2>Un plan a la medida de tu negocio</h2>
-            <p>El precio depende de cuántos equipos vas a usar y de los módulos que necesites (mesas, solicitudes de cobro, propinas, inventario, recetas). Incluye:</p>
+            <p>El precio depende de cuántos equipos vas a usar y de lo que necesite tu negocio. Incluye:</p>
             <ul>
               <li>Activación y configuración inicial.</li>
               <li>Actualizaciones de la app.</li>
-              <li>Soporte por WhatsApp y correo.</li>
+              <li>Atención por WhatsApp (solo mensajes) y correo.</li>
             </ul>
           </div>
           <div class="box">
@@ -402,16 +407,16 @@
       <div class="wrap" style="max-width: 860px">
         <p class="kicker">Preguntas frecuentes</p>
         <h2>Lo que suelen preguntarnos</h2>
-        <details class="faq"><summary>¿Qué pasa si se va el internet?</summary><p>Sigues vendiendo normalmente. Las ventas quedan guardadas en el equipo y se envían solas cuando vuelve la conexión, sin duplicarse.</p></details>
+        <details class="faq"><summary>¿Qué pasa si se va el internet?</summary><p>Sigues vendiendo y cobrando. Las ventas quedan guardadas en el equipo y se envían solas cuando vuelve la conexión. Cada venta se envía una sola vez.</p></details>
         <details class="faq"><summary>¿Qué equipos necesito?</summary><p>Un PC o tablet para la caja y, si quieres, celulares o tablets para los meseros, con un navegador actualizado (Chrome, Edge o Safari). La impresora térmica y el lector de código de barras son opcionales.</p></details>
         <details class="faq"><summary>¿Sirve como factura electrónica?</summary><p>No. Bullet POS entrega un comprobante de venta, pero no reemplaza la factura electrónica de la DIAN. Si tu negocio está obligado a facturar electrónicamente, debes hacerlo con un proveedor autorizado.</p></details>
         <details class="faq"><summary>¿Cuántos meseros o equipos puedo tener?</summary><p>Los que necesites según tu plan. Además del PC de la caja, puedes tener un segundo PC para tu administrador.</p></details>
         <details class="faq"><summary>¿Sirve si no tengo cafetería ni restaurante?</summary><p>Sí. Al configurarlo eliges tu tipo de negocio (cafetería, restaurante, bar, tienda de ropa, minimercado u otro). La app queda configurada para él: muestra solo lo que usas y habla como tu negocio: por ejemplo, una tienda no ve mesas ni propinas y dice «vendedor» en lugar de «mesero», también en los comprobantes y en Excel. Los módulos de tu tipo se encienden o apagan cuando quieras, sin perder nada. Si más adelante cambias de tipo de negocio, conservas tus productos con sus precios, las existencias y los clientes; antes se guarda en Excel lo que te deben.</p></details>
         <details class="faq"><summary>¿Puedo cargar mis productos desde Excel?</summary><p>Sí. Puedes importar tu lista de productos desde Excel, o crearlos uno por uno.</p></details>
-        <details class="faq"><summary>¿Qué pasa si un empleado pierde el celular?</summary><p>Lo reportas como perdido desde la caja: el celular deja de funcionar y sus datos se borran al conectarse.</p></details>
+        <details class="faq"><summary>¿Qué pasa si un empleado pierde el celular?</summary><p>Lo reportas como perdido desde la caja: deja de funcionar en cuanto se conecte a internet, y puedes pedir que se borren sus datos.</p></details>
         <details class="faq"><summary>¿Dónde quedan mis respaldos?</summary><p>En el computador principal eliges una carpeta (por ejemplo «Bullet POS» en el Escritorio) y la app guarda ahí, sola y sin internet, los respaldos, los Excel y los cierres de caja, además de un respaldo automático cada día. Si la carpeta está dentro de Google Drive para escritorio, Drive los sube a la nube. En tabletas y celulares van a Descargas.</p></details>
-        <details class="faq"><summary>¿Cómo renuevo la licencia?</summary><p>Desde la app: en Ajustes, «Renovar / Pagar» muestra el valor, la referencia y los datos para pagar por Nequi o Daviplata, y abre WhatsApp con el mensaje listo para enviar el comprobante. Cuando confirmamos el pago, la licencia se renueva sola, sin reinstalar nada.</p></details>
-        <details class="faq"><summary>¿Puedo verlo funcionando antes?</summary><p>Sí. Escríbenos por WhatsApp y te hacemos una demostración.</p></details>
+        <details class="faq"><summary>¿Cómo renuevo la licencia?</summary><p>Desde la app: en Administración → Negocio, «Renovar / Pagar» muestra el valor, la referencia y los datos para pagar por Nequi o Daviplata, y abre WhatsApp con el mensaje listo para enviar el comprobante. Cuando confirmamos el pago, renovamos tu licencia y la app se actualiza sin reinstalar.</p></details>
+        <details class="faq"><summary>¿Puedo verlo funcionando antes?</summary><p>Sí. <a href="https://bulletpos.com/#demo" target="_blank" rel="noopener">Prueba el demo</a> o <a class="js-wa" href="#" target="_blank" rel="noopener">escríbenos por WhatsApp</a> y te ayudamos.</p></details>
       </div>
     </section>
 
@@ -424,8 +429,9 @@
     </section>
 
     <footer>
-      <p class="privacy-note">Privacidad: Bullet POS (responsable: Lukas Gutiérrez Montoya, Manizales) usa los datos que nos das, por ejemplo al escribirnos por WhatsApp o al contratar, solo para atenderte, prestar el servicio, facturar y gestionar tu licencia; no los vende. Puedes conocerlos, corregirlos o pedir que se borren escribiendo a thebulletes@gmail.com o al WhatsApp 302 412 3271.</p>
-      Bullet POS · © 2025-2026 thebulletes-web. Todos los derechos reservados. · Contacto: WhatsApp 302 412 3271 · <a href="../legal/politica-datos-v1.1.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>
+      <p class="privacy-note">Privacidad: Bullet POS usa los datos que nos das, por ejemplo al escribirnos por WhatsApp o al contratar, solo para atenderte, prestar el servicio, facturar y gestionar tu licencia; no los vende. Puedes conocerlos, corregirlos o pedir que se borren escribiendo a soporte@bulletpos.com o al WhatsApp 302 412 3271. Quién es el responsable y cuáles son tus derechos está en la <a href="../legal/politica-datos-v1.1.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</p>
+      <p class="contact">Atención por WhatsApp (solo mensajes) y correo: <a class="js-wa" href="#" target="_blank" rel="noopener">302 412 3271</a> · <a href="mailto:soporte@bulletpos.com">soporte@bulletpos.com</a></p>
+      © 2025-2026 Bullet POS. Todos los derechos reservados. · <a href="../legal/politica-datos-v1.1.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>
     </footer>
     <a class="btn wa fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><i class="ico ic-chat" aria-hidden="true"></i>WhatsApp</a>
     <div id="lb" onclick="this.classList.remove('show')"><img alt="" /></div>
@@ -434,8 +440,6 @@
       // Enlace de WhatsApp (Colombia +57) con un mensaje inicial.
       var WA = "https://wa.me/573024123271?text=" + encodeURIComponent("Hola, quiero conocer Bullet POS para mi negocio.");
       document.querySelectorAll(".js-wa").forEach(function (a) { a.href = WA; });
-      document.querySelectorAll(".bar .btn .m").forEach(function (s) { s.style.display = "none"; });
-      if (matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".bar .btn .m").forEach(function (s) { s.style.display = ""; });
       // Pestañas del recorrido.
       var tabs = document.querySelectorAll(".tabs button");
       tabs.forEach(function (b) {
